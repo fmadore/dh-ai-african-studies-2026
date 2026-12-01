@@ -34,7 +34,7 @@
     "check:epub": "node scripts/export-paper-epub.mjs --check"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@sveltejs/adapter-static": "^4.0.1",
