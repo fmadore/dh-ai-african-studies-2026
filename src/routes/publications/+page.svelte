@@ -105,15 +105,17 @@
 						class="link-secondary"
 						href="https://doi.org/{positionPaperMeta.doi}"
 						target="_blank"
-						rel="noopener noreferrer">{positionPaperMeta.doi}</a
+						rel="noopener noreferrer"
 					>
+						{positionPaperMeta.doi}
+					</a>
 				</p>
 			{/if}
 			<div class="paper-action">
 				<AppButton href={resolveAppPath('/position-paper/read')}>Read the position paper</AppButton>
-				<AppButton variant="secondary" href={resolveAppPath('/position-paper')}
-					>Publication details and downloads</AppButton
-				>
+				<AppButton variant="secondary" href={resolveAppPath('/position-paper')}>
+					Publication details and downloads
+				</AppButton>
 			</div>
 		</section>
 		<section class="conference" aria-labelledby="related-publications-title">
@@ -128,9 +130,9 @@
 			<article>
 				<p class="text-label text-accent">Journal article · English</p>
 				<h3>
-					<a href="https://doi.org/10.1162/AFAR.a.847" target="_blank" rel="noopener noreferrer"
-						>Are We Ready Not to Know, to Unlearn, and to Learn Anew?</a
-					>
+					<a href="https://doi.org/10.1162/AFAR.a.847" target="_blank" rel="noopener noreferrer">
+						Are We Ready Not to Know, to Unlearn, and to Learn Anew?
+					</a>
 				</h3>
 				<p class="byline">Susan Elizabeth Gagliardi</p>
 				<p class="text-caption">
@@ -146,8 +148,10 @@
 					class="read-link"
 					href="https://doi.org/10.1162/AFAR.a.847"
 					target="_blank"
-					rel="noopener noreferrer">Read the article <span aria-hidden="true">↗</span></a
+					rel="noopener noreferrer"
 				>
+					Read the article <span aria-hidden="true">↗</span>
+				</a>
 			</article>
 		</section>
 
@@ -173,9 +177,9 @@
 				<div class="feature-copy">
 					<p class="text-label text-accent">Bulletin article · English</p>
 					<h3>
-						<a href={bulletinUrl} target="_blank" rel="noopener noreferrer"
-							>From Conversation to Co-authorship</a
-						>
+						<a href={bulletinUrl} target="_blank" rel="noopener noreferrer">
+							From Conversation to Co-authorship
+						</a>
 					</h3>
 					<p class="subtitle">
 						A Workshop on Digital Humanities and AI in African Studies, {workshopInfo.dates.full},
@@ -190,9 +194,9 @@
 						writing project, bringing researchers into conversation across digital humanities, AI
 						and African studies.
 					</p>
-					<a class="read-link" href={bulletinUrl} target="_blank" rel="noopener noreferrer"
-						>Read the article <span aria-hidden="true">↗</span></a
-					>
+					<a class="read-link" href={bulletinUrl} target="_blank" rel="noopener noreferrer">
+						Read the article <span aria-hidden="true">↗</span>
+					</a>
 				</div>
 			</article>
 
@@ -225,9 +229,9 @@
 							{report.venue} · <time datetime={report.datetime}>{report.date}</time>
 						</p>
 						<p class="prose-serif-sm">{report.description}</p>
-						<a class="read-link" href={report.url} target="_blank" rel="noopener noreferrer"
-							>{report.action} <span aria-hidden="true">↗</span></a
-						>
+						<a class="read-link" href={report.url} target="_blank" rel="noopener noreferrer">
+							{report.action} <span aria-hidden="true">↗</span>
+						</a>
 					</article>
 				{/each}
 			</div>
@@ -246,9 +250,9 @@
 				</h3>
 				<p class="byline">Vincent Hiribarren &amp; Frédérick Madore</p>
 				<p class="prose-serif-sm">
-					Presented in the session <span lang="fr"
-						>« Humanités numériques (DH) et IA dans les études africaines »</span
-					>
+					Presented in the session <span lang="fr">
+						« Humanités numériques (DH) et IA dans les études africaines »
+					</span>
 					at the <span lang="fr">9èmes Rencontres des études africaines en France (REAF)</span>.
 				</p>
 			</article>

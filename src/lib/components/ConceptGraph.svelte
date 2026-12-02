@@ -511,9 +511,9 @@
 				<p>The interactive graph could not be loaded.</p>
 				<p>All concepts and connections are available in the text directory below.</p>
 				<!-- A new document clears failed module imports retained by some browsers. -->
-				<button class="graph-retry" onclick={() => window.location.reload()}
-					>Reload page and retry</button
-				>
+				<button class="graph-retry" onclick={() => window.location.reload()}>
+					Reload page and retry
+				</button>
 			</div>
 		{:else if !simulationReady}
 			<div class="loading-overlay">

@@ -160,22 +160,24 @@
 							href={workshopInfo.location.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary">{workshopInfo.location.full}</a
+							class="link-secondary"
 						>
+							{workshopInfo.location.full}
+						</a>
 					</span>
 				</div>
 
 				<!-- Lead with the published workshop outcome. -->
 				<div class="gap-md flex flex-col sm:flex-row">
 					<div class="animate-hero-cta">
-						<AppButton href={resolveAppPath('/position-paper/read')} size="xl"
-							>Read the position paper</AppButton
-						>
+						<AppButton href={resolveAppPath('/position-paper/read')} size="xl">
+							Read the position paper
+						</AppButton>
 					</div>
 					<div class="animate-hero-cta-2">
-						<AppButton variant="secondary" href={resolveAppPath('/concepts')} size="xl"
-							>Explore the concept map</AppButton
-						>
+						<AppButton variant="secondary" href={resolveAppPath('/concepts')} size="xl">
+							Explore the concept map
+						</AppButton>
 					</div>
 				</div>
 			</div>
@@ -192,9 +194,9 @@
 				<!-- The two people-shaped facts above are the only ones with nowhere
 				     to go; this is their destination. -->
 				<p class="hero-facts__more">
-					<a href={participantsHref} class="link-secondary tap-target"
-						>Meet the {participantCount} participants</a
-					>
+					<a href={participantsHref} class="link-secondary tap-target">
+						Meet the {participantCount} participants
+					</a>
 				</p>
 			</div>
 		</div>

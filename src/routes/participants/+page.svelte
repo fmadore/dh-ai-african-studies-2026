@@ -248,8 +248,10 @@
 													href={participant.website}
 													target="_blank"
 													rel="noopener noreferrer"
-													class="link-secondary text-body-sm">Personal website</a
+													class="link-secondary text-body-sm"
 												>
+													Personal website
+												</a>
 											{/if}
 										</div>
 									{/if}
@@ -317,15 +319,17 @@
 																	href={participant.website}
 																	target="_blank"
 																	rel="noopener noreferrer"
-																	class="link-secondary">{participant.name}</a
+																	class="link-secondary"
 																>
+																	{participant.name}
+																</a>
 															{:else}
 																{participant.name}
 															{/if}
 														</span>
-														<span class="participant-card__affiliation block truncate"
-															>{participant.affiliation}</span
-														>
+														<span class="participant-card__affiliation block truncate">
+															{participant.affiliation}
+														</span>
 													</span>
 												</li>
 											{/each}

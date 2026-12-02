@@ -45,9 +45,9 @@
 					title="{font.value.charAt(0).toUpperCase() + font.value.slice(1)} font"
 					onclick={() => (readerPrefs.fontFamily = font.value)}
 				>
-					<span class="sr-only">Set font to {font.value}</span><span aria-hidden="true"
-						>{font.label}</span
-					>
+					<span class="sr-only">Set font to {font.value}</span><span aria-hidden="true">
+						{font.label}
+					</span>
 				</button>
 			{/each}
 		</div>

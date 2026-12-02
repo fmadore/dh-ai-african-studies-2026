@@ -43,9 +43,9 @@
 					{:else}
 						<p>No connections in this export.</p>
 					{/if}
-					<a href={`${resolveAppPath('/references')}?q=${encodeURIComponent(node.label)}`}
-						>Find “{node.label}” in the bibliography</a
-					>
+					<a href={`${resolveAppPath('/references')}?q=${encodeURIComponent(node.label)}`}>
+						Find “{node.label}” in the bibliography
+					</a>
 				</details>
 			</li>
 		{/each}

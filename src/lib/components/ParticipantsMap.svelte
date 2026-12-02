@@ -313,11 +313,11 @@
 		<button type="button" class="map-retry tap-target" onclick={() => attempt++}>Retry map</button>
 	</div>
 {/if}
-<noscript
-	><p class="map-notice">
+<noscript>
+	<p class="map-notice">
 		The interactive map requires JavaScript. The complete participant directory is below.
-	</p></noscript
->
+	</p>
+</noscript>
 
 <style>
 	.map-notice {

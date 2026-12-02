@@ -77,8 +77,10 @@
 					data-level={item.level}
 					href="#{item.id}"
 					aria-current={activeId === item.id ? 'true' : undefined}
-					onclick={(e) => handleLinkClick(e, item.id)}>{item.text}</a
+					onclick={(e) => handleLinkClick(e, item.id)}
 				>
+					{item.text}
+				</a>
 			</li>
 		{/each}
 	</ul>

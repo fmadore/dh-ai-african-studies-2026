@@ -52,9 +52,9 @@
 <PageHero title="Photos" width="wide" size="compact">
 	<p class="text-body-sm">
 		{photos.length} images from the workshop, {when}. Photography by
-		<a href={mediaCredit.url} target="_blank" rel="noopener noreferrer" class="link-secondary"
-			>{mediaCredit.name}</a
-		>.
+		<a href={mediaCredit.url} target="_blank" rel="noopener noreferrer" class="link-secondary">
+			{mediaCredit.name}
+		</a>.
 	</p>
 </PageHero>
 

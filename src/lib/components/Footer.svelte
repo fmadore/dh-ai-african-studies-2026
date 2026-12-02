@@ -110,8 +110,10 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						class="link-secondary"
-						title={siteLicence.fullName}>{siteLicence.name}</a
-					>: {siteLicence.summary}
+						title={siteLicence.fullName}
+					>
+						{siteLicence.name}
+					</a>: {siteLicence.summary}
 					{siteLicence.exception}
 				</p>
 			</div>
@@ -123,15 +125,19 @@
 				href="https://www.frederickmadore.com/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="link-subtle">Frédérick Madore</a
+				class="link-subtle"
 			>
+				Frédérick Madore
+			</a>
 			and
 			<a
 				href="https://www.vincenthiribarren.com/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="link-subtle">Vincent Hiribarren</a
+				class="link-subtle"
 			>
+				Vincent Hiribarren
+			</a>
 		</p>
 	</div>
 </footer>
