@@ -178,8 +178,10 @@
 							href={photo.photographerUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="lightbox-credit-link">{photo.photographer}</a
+							class="lightbox-credit-link"
 						>
+							{photo.photographer}
+						</a>
 					{:else}
 						Photo: {photo.photographer}
 					{/if}

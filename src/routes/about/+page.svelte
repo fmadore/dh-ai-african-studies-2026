@@ -81,8 +81,10 @@
 							href={person.website}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary">{person.name}</a
+							class="link-secondary"
 						>
+							{person.name}
+						</a>
 					{:else}
 						{person.name}
 					{/if}
@@ -118,26 +120,34 @@
 							href="https://www.slavevoyages.org/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary"><em>Transatlantic Slave Trade Database</em></a
-						>, to more recent projects like the
+							class="link-secondary"
+						>
+							<em>Transatlantic Slave Trade Database</em>
+						</a>, to more recent projects like the
 						<a
 							href="https://open.bu.edu/handle/2144/1896"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary"><em>African Ajami Library</em></a
-						>,
+							class="link-secondary"
+						>
+							<em>African Ajami Library</em>
+						</a>,
 						<a
 							href="https://openrestitution.africa/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary"><em>Open Restitution Africa</em></a
-						>, and
+							class="link-secondary"
+						>
+							<em>Open Restitution Africa</em>
+						</a>, and
 						<a
 							href="https://archivi.ng/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary"><em>Archivi.ng</em></a
-						>. AI tools, particularly large language models, add new possibilities for textual
+							class="link-secondary"
+						>
+							<em>Archivi.ng</em>
+						</a>. AI tools, particularly large language models, add new possibilities for textual
 						analysis and cross-cultural research.
 					</p>
 
@@ -157,8 +167,10 @@
 									href={mediaCredit.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="link-secondary">{mediaCredit.name}</a
-								>.
+									class="link-secondary"
+								>
+									{mediaCredit.name}
+								</a>.
 							</figcaption>
 						</figure>
 					{/if}
@@ -175,8 +187,10 @@
 							href="https://doi.org/10.1080/13696815.2018.1555749"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary">digital saviour complex</a
-						>," where Northern-led projects reproduce colonial dynamics even while claiming to
+							class="link-secondary"
+						>
+							digital saviour complex
+						</a>," where Northern-led projects reproduce colonial dynamics even while claiming to
 						democratise access. This workshop took these critiques seriously.
 					</p>
 				</div>
@@ -195,8 +209,10 @@
 						produce tangible outputs. Daily synthesis sessions connected insights across the three
 						work streams, feeding directly into the <a
 							href={resolveAppPath('/position-paper')}
-							class="link-secondary">position paper</a
-						>.
+							class="link-secondary"
+						>
+							position paper
+						</a>.
 					</p>
 					<WorkStreamCards />
 				</div>

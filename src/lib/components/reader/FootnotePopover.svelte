@@ -52,8 +52,8 @@
 		{/if}
 	{/snippet}
 	{#snippet footer(close)}
-		<a class="footnote-popover-panel__link link-secondary" href={bibLink} onclick={close}
-			>View in bibliography →</a
-		>
+		<a class="footnote-popover-panel__link link-secondary" href={bibLink} onclick={close}>
+			View in bibliography →
+		</a>
 	{/snippet}
 </ReaderPopover>

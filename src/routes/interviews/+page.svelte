@@ -58,9 +58,9 @@
 >
 	<p class="text-caption">
 		Filmed by
-		<a href={mediaCredit.url} target="_blank" rel="noopener noreferrer" class="link-secondary"
-			>{mediaCredit.name}</a
-		>
+		<a href={mediaCredit.url} target="_blank" rel="noopener noreferrer" class="link-secondary">
+			{mediaCredit.name}
+		</a>
 	</p>
 </PageHero>
 
@@ -91,8 +91,10 @@
 							href={captionsUrl(interview)}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="link-secondary">Captions on YouTube</a
+							class="link-secondary"
 						>
+							Captions on YouTube
+						</a>
 					</p>
 				</article>
 			{/each}

@@ -122,8 +122,10 @@
 				href="https://obsidian.md"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="link-secondary">Obsidian</a
+				class="link-secondary"
 			>
+				Obsidian
+			</a>
 			vault built from the workshop's
 			<a href={referencesHref} class="link-secondary">bibliography</a>.
 		</p>
@@ -132,9 +134,9 @@
 			removed concepts that did not meet the expansion threshold; it did not re-extract the private
 			reading vault. Connections represent links between notes, not the strength of evidence or
 			agreement in the literature.
-			<a href={graphDownloadHref} download="workshop-concept-graph.json" class="link-secondary"
-				>Download the concept graph with provenance (JSON)</a
-			>.
+			<a href={graphDownloadHref} download="workshop-concept-graph.json" class="link-secondary">
+				Download the concept graph with provenance (JSON)
+			</a>.
 		</p>
 	</div>
 </section>

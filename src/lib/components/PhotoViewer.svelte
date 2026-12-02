@@ -214,9 +214,9 @@
 		<div class="empty-state__icon">
 			<ImageOutline class="size-icon-md" />
 		</div>
-		<Heading tag="h4" class="body-text-strong text-lg font-medium"
-			>No photos match this selection</Heading
-		>
+		<Heading tag="h4" class="body-text-strong text-lg font-medium">
+			No photos match this selection
+		</Heading>
 		<P class="body-text-muted mx-auto max-w-xs text-sm">
 			Every photograph from the workshop is in the full gallery.
 		</P>

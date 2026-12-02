@@ -150,8 +150,10 @@
 						<AppButton
 							variant="secondary"
 							href={resolveAssetPath('/documents/position-paper.epub')}
-							download="position-paper.epub">Download EPUB</AppButton
+							download="position-paper.epub"
 						>
+							Download EPUB
+						</AppButton>
 					{/if}
 
 					<PdfDownloadButton
@@ -173,8 +175,10 @@
 										href={row.href}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="link-secondary">{row.detail}</a
+										class="link-secondary"
 									>
+										{row.detail}
+									</a>
 								{:else}
 									{row.detail}
 								{/if}

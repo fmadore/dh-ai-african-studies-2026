@@ -104,12 +104,14 @@
 				href={workshopInfo.location.url}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="link-secondary">{workshopInfo.location.venue}, {workshopInfo.location.city}</a
+				class="link-secondary"
 			>
+				{workshopInfo.location.venue}, {workshopInfo.location.city}
+			</a>
 		</span>
-		<span class="text-caption meta-caption"
-			>Schedule as run · last edited {scheduleLastUpdated}</span
-		>
+		<span class="text-caption meta-caption">
+			Schedule as run · last edited {scheduleLastUpdated}
+		</span>
 	</div>
 </PageHero>
 
@@ -148,8 +150,9 @@
 						<p class="day-outcome">
 							<span class="text-label text-accent">What came of it</span>
 							{day.outcome}
-							<a href={photosHref(day.photoCategory)} class="link-secondary">Photos from this day</a
-							>
+							<a href={photosHref(day.photoCategory)} class="link-secondary">
+								Photos from this day
+							</a>
 							· <a href={interviewsHref} class="link-secondary">Participant interviews</a>
 						</p>
 					{/if}
@@ -164,9 +167,9 @@
 							<li class="day-row day-row--quiet avoid-break">
 								<span class="day-row__time">{start}</span>
 								<p class="text-body-sm">
-									{item.title}{#if item.rooms?.length}<span class="text-subtle-ink"
-											>&nbsp;· {item.rooms.join(', ')}</span
-										>{/if}
+									{item.title}{#if item.rooms?.length}<span class="text-subtle-ink">
+											&nbsp;· {item.rooms.join(', ')}
+										</span>{/if}
 								</p>
 							</li>
 						{:else}
@@ -202,8 +205,9 @@
 															target="_blank"
 															rel="noopener noreferrer"
 															class="link-secondary"
-															>{isMapLink(detail) ? 'View on Google Maps' : detail}</a
 														>
+															{isMapLink(detail) ? 'View on Google Maps' : detail}
+														</a>
 													{:else}
 														{detail}
 													{/if}
@@ -271,8 +275,10 @@
 						href={workshopInfo.location.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="link-secondary">{workshopInfo.location.venue}</a
+						class="link-secondary"
 					>
+						{workshopInfo.location.venue}
+					</a>
 				</dd>
 				<dd class="text-body-sm">
 					{workshopInfo.location.city}, {workshopInfo.location.country}

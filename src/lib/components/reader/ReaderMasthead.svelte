@@ -54,8 +54,10 @@
 						class="link-secondary"
 						href="https://doi.org/{meta.doi}"
 						target="_blank"
-						rel="noopener noreferrer">{meta.doi}</a
+						rel="noopener noreferrer"
 					>
+						{meta.doi}
+					</a>
 				</dd>
 			</div>
 		{/if}
@@ -88,9 +90,9 @@
 		/>
 		<figcaption class="text-caption">
 			Some of the workshop participants at Xplanatorium Herrenhausen. Photo by
-			<a class="link-secondary" href={mediaCredit.url} target="_blank" rel="noopener noreferrer"
-				>{mediaCredit.name}</a
-			>.
+			<a class="link-secondary" href={mediaCredit.url} target="_blank" rel="noopener noreferrer">
+				{mediaCredit.name}
+			</a>.
 		</figcaption>
 	</figure>
 </header>
