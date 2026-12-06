@@ -239,23 +239,63 @@
 
 		<section class="conference" aria-labelledby="conference-title">
 			<div>
-				<h2 id="conference-title" class="heading-section">Conference contribution</h2>
-				<p class="text-caption"><time datetime="2026-06-30">30 June 2026</time> · Paris, France</p>
+				<h2 id="conference-title" class="heading-section">Conference contributions</h2>
+				<p class="prose-serif-sm">Sessions that carried the workshop’s discussions further.</p>
 			</div>
-			<article>
-				<p class="text-label text-accent">REAF 2026 · French</p>
-				<h3 lang="fr">
-					Retour sur une note de synthèse analysant la relation entre Humanités Numériques, l’IA et
-					les Études Africaines (Hanovre, février 2026)
-				</h3>
-				<p class="byline">Vincent Hiribarren &amp; Frédérick Madore</p>
-				<p class="prose-serif-sm">
-					Presented in the session <span lang="fr">
-						« Humanités numériques (DH) et IA dans les études africaines »
-					</span>
-					at the <span lang="fr">9èmes Rencontres des études africaines en France (REAF)</span>.
-				</p>
-			</article>
+			<div class="contributions">
+				<article>
+					<p class="text-label text-accent">ASA 2026 · English</p>
+					<h3>Digital Humanities Projects and African Studies in the Age of AI</h3>
+					<p class="text-caption">
+						<time datetime="2026-12-03">3 December 2026</time> · New Orleans, United States
+					</p>
+					<p class="byline">
+						Cassandra Mark-Thiesen, Devon Golaszewski, James Yékú, Sarah McKee &amp; Kọ́lá Túbọ̀sún
+					</p>
+					<p class="chairs">Co-chairs: Susan Elizabeth Gagliardi &amp; Oumou Sidibe</p>
+					<p class="prose-serif-sm">
+						At the February 2026 DH&amp;AI in African Studies workshop in Hannover, Germany,
+						co-organized by Frederick Madore and Vincent Hiribarren, nearly thirty participants with
+						professional and academic experience in digital humanities (DH) and / or artificial
+						intelligence (AI) reflected on their ongoing projects. The group thought about how each
+						DH project entails different objectives and specific audiences and also how the
+						particularities of a project shape nuanced considerations of ownership, technical
+						expertise, and sustainability. The group addressed the precarious nature of endangered
+						archives and emphasized the urgency of digital preservation strategies attuned to the
+						granular contexts of African cultural and historical records. We also reflected on
+						African epistemological approaches to AI and considered how digital initiatives often
+						intersect with persistent digital inequalities and access issues. The group emphasized a
+						critical need for data sovereignty and robust AI governance as well as engaged attention
+						to ethical dilemmas inherent in algorithmic bias and AI models.
+					</p>
+					<p class="prose-serif-sm">
+						Inspired by our participation in the workshop, we have designed a three-part studio
+						session. During the first two sessions, presenters will reflect on these topics in the
+						context of their own experiences with DH and / or AI projects. The presenters become
+						facilitators in the third session, leading participants in reflecting on what their own
+						DH or AI projects in African studies might look like and important considerations to
+						keep in mind. Participants will identify next steps they can take within the next year
+						even if they have no funding available for their projects.
+					</p>
+				</article>
+				<article>
+					<p class="text-label text-accent">REAF 2026 · French</p>
+					<h3 lang="fr">
+						Retour sur une note de synthèse analysant la relation entre Humanités Numériques, l’IA
+						et les Études Africaines (Hanovre, février 2026)
+					</h3>
+					<p class="text-caption">
+						<time datetime="2026-06-30">30 June 2026</time> · Paris, France
+					</p>
+					<p class="byline">Vincent Hiribarren &amp; Frédérick Madore</p>
+					<p class="prose-serif-sm">
+						Presented in the session <span lang="fr">
+							« Humanités numériques (DH) et IA dans les études africaines »
+						</span>
+						at the <span lang="fr">9èmes Rencontres des études africaines en France (REAF)</span>.
+					</p>
+				</article>
+			</div>
 		</section>
 	</div>
 </div>
@@ -420,6 +460,15 @@
 	}
 	.conference .text-caption {
 		margin-top: var(--space-sm);
+	}
+	.contributions > article + article {
+		margin-top: var(--space-2xl);
+		padding-top: var(--space-2xl);
+		border-top: 1px solid var(--border-default);
+	}
+	.chairs {
+		font-size: var(--text-sm);
+		color: var(--text-secondary);
 	}
 	@media (max-width: 700px) {
 		.feature,
