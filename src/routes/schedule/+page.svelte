@@ -128,7 +128,7 @@
 		>
 			{#snippet tabTitle(tab)}
 				{@const day = tab as DayTab}
-				<div class="gap-xs sm:gap-sm px-sm py-xs flex flex-col items-center sm:flex-row">
+				<div class="gap-xs px-sm py-xs flex flex-col items-center sm:flex-row">
 					<span class="font-semibold">{day.label}</span>
 					<span class="text-subtle-ink hidden sm:inline">•</span>
 					<span class="text-body-sm hidden sm:inline">{day.theme}</span>

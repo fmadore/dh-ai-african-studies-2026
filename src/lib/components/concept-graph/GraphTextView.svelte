@@ -1,24 +1,20 @@
 <script lang="ts">
 	import type { ConceptGraphData } from '#lib/types/concept-graph';
 	import { resolveAppPath } from '#lib/utils/paths';
+	import { buildAdjacency } from './graph-selection';
 
 	let { data, open = false }: { data: ConceptGraphData; open?: boolean } = $props();
 	let nodes = $derived(data.nodes.toSorted((a, b) => a.label.localeCompare(b.label)));
 	let entries = $derived.by(() => {
-		// Local index rebuilt by this derivation; no reactive mutations escape it.
-		// eslint-disable-next-line svelte/prefer-svelte-reactivity
-		const connections = new Map<string, Set<string>>();
-		for (const edge of data.edges) {
-			const source = typeof edge.source === 'string' ? edge.source : edge.source.id;
-			const target = typeof edge.target === 'string' ? edge.target : edge.target.id;
-			if (!connections.has(source)) connections.set(source, new Set());
-			if (!connections.has(target)) connections.set(target, new Set());
-			connections.get(source)!.add(target);
-			connections.get(target)!.add(source);
-		}
+		const adjacency = buildAdjacency(data.edges);
+		const byId = new Map(nodes.map((node) => [node.id, node]));
+		// Same distinct neighbours as the graph's detail panel, listed by label.
 		return nodes.map((node) => ({
 			node,
-			neighbors: nodes.filter((candidate) => connections.get(node.id)?.has(candidate.id))
+			neighbors: [...(adjacency.get(node.id) ?? [])]
+				.map((id) => byId.get(id))
+				.filter((neighbor) => neighbor !== undefined)
+				.sort((a, b) => a.label.localeCompare(b.label))
 		}));
 	});
 </script>

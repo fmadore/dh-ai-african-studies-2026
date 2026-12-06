@@ -37,6 +37,10 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+# Load the shared helper also when this file is imported from the tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_json import atomic_write_json  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCES_FILE = ROOT / 'src/lib/data/references.json'
 LEDGER_FILE = ROOT / 'scripts/reference-discovery-ledger.json'
@@ -573,14 +577,7 @@ def load_json(path, default):
 
 
 def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    contents = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + '\n'
-    with tempfile.NamedTemporaryFile('w', encoding='utf-8', newline='\n', dir=path.parent,
-                                     prefix=f'.{path.name}.', delete=False) as stream:
-        stream.write(contents)
-        temporary = Path(stream.name)
-    os.replace(temporary, path)
+    atomic_write_json(path, data)
 
 
 def load_ledger(path=LEDGER_FILE):

@@ -1,0 +1,15 @@
+# Check out text files with LF on every platform. Prettier enforces
+# endOfLine "lf", so CRLF checkouts (Windows core.autocrlf=true) fail
+# `npm run format:check` on files that are actually fine.
+* text=auto eol=lf
+
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.epub binary
+*.woff binary
+*.woff2 binary

@@ -21,7 +21,7 @@ async function waitForServer() {
 	let lastError;
 	for (let attempt = 0; attempt < 40; attempt += 1) {
 		try {
-			const response = await fetch(baseUrl);
+			const response = await fetch(baseUrl, { signal: AbortSignal.timeout(5000) });
 			if (response.ok) return;
 			lastError = new Error(`Preview server returned ${response.status}`);
 		} catch (error) {

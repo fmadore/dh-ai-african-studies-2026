@@ -140,7 +140,9 @@ BASE_PATH=/dh-ai-african-studies-2026 npm run test:e2e
 
 Install Chromium and WebKit once with `npm run test:e2e:install`. On Windows, set
 `BASE_PATH` in the shell environment before running the commands instead of the inline
-POSIX assignment shown above. The production validation workflow runs formatting, lint,
+POSIX assignment shown above. In Git Bash, write `BASE_PATH=//dh-ai-african-studies-2026`:
+MSYS rewrites a single leading slash into a Windows path (`C:/Program Files/Git/…`),
+which SvelteKit rejects as an invalid base path. The production validation workflow runs formatting, lint,
 types, offline transformations, EPUB freshness/conformance, static content, link/bundle
 checks and browser journeys before uploading the exact tested build for deployment.
 WebKit covers reader/navigation journeys; Chromium covers desktop and mobile, themes,
@@ -211,17 +213,28 @@ src/
 ├── routes/
 │   ├── +layout.svelte  # Global layout
 │   ├── +page.svelte    # Homepage
+│   ├── +error.svelte   # 404 page (served via the 404.html fallback)
 │   ├── about/          # About page
-│   ├── participants/   # Participants directory
-│   ├── position-paper/ # Position paper page
-│   ├── references/     # Bibliography page
-│   └── schedule/       # Workshop schedule
+│   ├── concepts/       # D3 concept map (+ embed/, data.json)
+│   ├── interviews/     # Participant video interviews
+│   ├── participants/   # Participants directory and map
+│   ├── photos/         # Photo gallery
+│   ├── position-paper/ # Paper landing page and read/ reader
+│   ├── publications/   # Publications & reports
+│   ├── references/     # Bibliography page (+ data.json)
+│   ├── schedule/       # Workshop schedule
+│   └── sitemap.xml/    # Sitemap generated at build time
 └── app.css             # Global styles & design system
 scripts/
 ├── fetch_references.py       # Zotero API data fetcher (needs ZOTERO_API_KEY)
+├── discover_references.py    # ACL Anthology + arXiv candidate harvest and ledger
+├── atomic_json.py            # Shared atomic writer for committed JSON files
 ├── python.mjs                # Runs a Python script with python3 / python / $PYTHON
 ├── extract_concept_graph.py  # Builds concept-graph.json from Obsidian notes
 ├── optimize_images.mjs       # Resizes/compresses participant + photo images
+├── image-pipeline.mjs        # Image settings, manifest and atomic writes
+├── export-paper-epub.mjs     # Renders the paper and hands it to the packager
+├── package-paper-epub.py     # Builds the reproducible EPUB archive
 └── make_og_image.mjs         # Builds the 1200x630 social card (npm run og:image)
 static/
 ├── images/

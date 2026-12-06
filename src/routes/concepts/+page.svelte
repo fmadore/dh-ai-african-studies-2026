@@ -9,7 +9,7 @@
 	import type { PageData } from './$types';
 
 	// Graph data and its build-time stats arrive as prerendered page data from
-	// +page.server.ts, so the 128 KB JSON stays out of the route's JS chunk.
+	// +page.server.ts, so the graph JSON (over 130 KB) stays out of the route's JS chunk.
 	let { data }: { data: PageData } = $props();
 	let graph = $derived(data.graph as ConceptGraphData);
 

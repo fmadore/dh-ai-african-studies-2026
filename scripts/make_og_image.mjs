@@ -21,6 +21,7 @@
 
 import sharp from 'sharp';
 import { stat } from 'node:fs/promises';
+import { atomicWrite } from './image-pipeline.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -162,7 +163,8 @@ await sharp(photo)
 		{ input: footer.buffer, left: PAD_X, top: footerTop }
 	])
 	.jpeg({ quality: 88, mozjpeg: true })
-	.toFile(OUTPUT);
+	.toBuffer()
+	.then((bytes) => atomicWrite(OUTPUT, bytes));
 
 const out = await sharp(OUTPUT).metadata();
 const { size } = await stat(OUTPUT);

@@ -108,11 +108,11 @@ class GraphTests(unittest.TestCase):
         from unittest.mock import patch
         output = self.vault / 'graph.json'
         output.write_text('existing', encoding='utf-8')
-        with patch.object(graph.os, 'replace', side_effect=OSError('disk failure')):
+        with patch('os.replace', side_effect=OSError('disk failure')):
             with self.assertRaises(OSError):
                 graph.write_graph(output, {'nodes': [], 'edges': []})
         self.assertEqual(output.read_text(), 'existing')
-        self.assertEqual(list(self.vault.glob('tmp*')), [])
+        self.assertEqual(list(self.vault.glob('.graph.json.*')), [])
 
 
 if __name__ == '__main__':

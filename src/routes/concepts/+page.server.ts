@@ -7,7 +7,7 @@ import { toConceptGraphData } from '#lib/utils/concept-graph-data';
 const NON_THEMATIC_GROUPS = new Set(['Cross-cutting', 'Extended']);
 
 /**
- * Runs at prerender time, so the 128 KB graph JSON ships as page data instead
+ * Runs at prerender time, so the graph JSON (over 130 KB) ships as page data instead
  * of being compiled into the route's JS chunk. The stats are derived here for
  * the same reason — they are build-time facts about a static dataset.
  */

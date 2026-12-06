@@ -462,15 +462,6 @@
 		background: var(--bg-raised);
 		box-shadow: var(--shadow-md);
 	}
-	.reader-toc__heading {
-		font-family: var(--font-family-display);
-		font-size: var(--text-xs);
-		font-weight: var(--font-weight-semibold);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--text-muted);
-		margin-block-end: var(--space-sm);
-	}
 	.reader-toc__list {
 		list-style: none;
 		padding: 0;
@@ -648,8 +639,7 @@
 	.reader-toc,
 	.reader-toc-mobile,
 	.reader-progress-bar,
-	.anchor-copy-button,
-	.reader-toolbar-rail {
+	.anchor-copy-button {
 		display: none !important;
 	}
 	.reader-prose {

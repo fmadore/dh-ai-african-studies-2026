@@ -154,9 +154,12 @@ def build_epub(data, photo):
             archive.writestr(info, content, compresslevel=9)
     payload = buffer.getvalue()
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        assert archive.testzip() is None
-        assert archive.infolist()[0].filename == 'mimetype'
-        assert archive.infolist()[0].compress_type == zipfile.ZIP_STORED
+        # Explicit checks, not assert: `python -O` would strip those.
+        if archive.testzip() is not None:
+            raise RuntimeError('EPUB archive failed its integrity check')
+        first = archive.infolist()[0]
+        if first.filename != 'mimetype' or first.compress_type != zipfile.ZIP_STORED:
+            raise RuntimeError('EPUB must start with an uncompressed mimetype entry')
     return payload
 
 

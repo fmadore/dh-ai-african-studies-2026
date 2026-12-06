@@ -503,7 +503,8 @@ Use these defined in `src/app.css` instead of arbitrary Tailwind:
 ## Validation and generated artifacts
 
 Use Node 26. `npm run test:python` and `npm run test:scripts` exercise offline data
-transformations. Test the build with `BASE_PATH=/dh-ai-african-studies-2026`;
+transformations. Test the build with `BASE_PATH=/dh-ai-african-studies-2026` (in Git Bash
+`BASE_PATH=//dh-ai-african-studies-2026`, or MSYS turns it into a Windows path);
 all browser navigation must use `sitePath` from `tests/e2e/helpers.ts`.
 `npm run test:static` checks that programme, directory and reader content survive
 without hydration. Production deploy depends on the full validation job.

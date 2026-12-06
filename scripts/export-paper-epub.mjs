@@ -34,8 +34,12 @@ try {
 			maxBuffer: 1024 * 1024
 		}
 	);
-	if (result.error)
+	if (result.error?.code === 'ENOENT')
 		throw new Error('Python 3 is required. Set EPUB_PYTHON (or PYTHON) to its executable path.', {
+			cause: result.error
+		});
+	if (result.error)
+		throw new Error(`EPUB packaging could not run: ${result.error.message}`, {
 			cause: result.error
 		});
 	if (result.stdout) process.stdout.write(result.stdout);

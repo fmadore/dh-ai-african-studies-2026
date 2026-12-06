@@ -11,11 +11,14 @@ import json
 import os
 from pathlib import Path
 import sys
-import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+# Load the shared helper also when this file is imported from the tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_json import atomic_write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / 'src/lib/data/references.json'
@@ -234,24 +237,7 @@ def merge_references(csl_data, zotero_data):
 
 
 def atomic_write(output, data):
-    """Serialize first, then replace from the same filesystem after a full write."""
-    contents = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + '\n'
-    output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n',
-                                         dir=output.parent, prefix=f'.{output.name}.', suffix='.tmp', delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write(contents)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if output.exists():
-            temporary.chmod(output.stat().st_mode & 0o777)
-        os.replace(temporary, output)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    atomic_write_json(output, data)
 
 
 def fetch_references(config, output=OUTPUT_FILE, *, allow_empty=False,

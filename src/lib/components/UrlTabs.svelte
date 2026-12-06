@@ -62,11 +62,12 @@
 	}
 
 	function activate(tabId: string) {
-		void goto(tabUrl(tabId), {
+		// A superseded or failed navigation leaves the current tab in place.
+		goto(tabUrl(tabId), {
 			replace: true,
 			reset: false,
 			state: page.state
-		});
+		}).catch(() => {});
 	}
 
 	function onKeydown(event: KeyboardEvent, index: number) {

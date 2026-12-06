@@ -20,10 +20,13 @@ import argparse
 import re
 import json
 import hashlib
-import os
-import tempfile
 from pathlib import Path
+import sys
 from collections import defaultdict, Counter
+
+# Load the shared helper also when this file is imported from the tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_json import atomic_write_json  # noqa: E402
 
 SCRIPT_DIR = Path(__file__).parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -439,20 +442,8 @@ def prune_snapshot(data: dict, source_digest: str) -> dict:
 
 
 def write_graph(output: Path, data: dict) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
-                                         dir=output.parent, delete=False) as file:
-            temporary = Path(file.name)
-            json.dump(data, file, indent=2, ensure_ascii=False)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(temporary, output)
-    finally:
-        if temporary and temporary.exists():
-            temporary.unlink()
+    # Key order is the snapshot's own; sorting would reorder the committed file.
+    atomic_write_json(output, data, sort_keys=False)
 
 
 def main():
