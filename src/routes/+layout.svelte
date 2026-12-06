@@ -7,10 +7,12 @@
 
 	let { children } = $props();
 
-	let isEmbed = $derived(page.url.pathname.endsWith('/embed'));
+	// Route ids, not pathnames: an unknown URL ending in /embed renders the
+	// 404 page (route id null) and must keep the site chrome.
+	let isEmbed = $derived(page.route.id === '/concepts/embed');
 	/* The dot mesh is direct visual competition for the concept map's own
 	   node-link stage, so that one page runs without it. */
-	let suppressMesh = $derived(page.url.pathname.replace(/\/$/, '').endsWith('/concepts'));
+	let suppressMesh = $derived(page.route.id === '/concepts');
 </script>
 
 {#if isEmbed}

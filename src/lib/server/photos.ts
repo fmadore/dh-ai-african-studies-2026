@@ -78,13 +78,18 @@ async function indexWorkshopPhotos(): Promise<Photo[]> {
 
 		try {
 			const buffer = await readFile(filePath);
-			const exif = await exifr.parse(buffer, [
-				'DateTimeOriginal',
-				'CreateDate',
-				'ExifImageWidth',
-				'ExifImageHeight',
-				'Orientation'
-			]);
+			// translateValues: false keeps Orientation numeric (1–8); by default
+			// exifr turns it into a label such as 'Rotate 90 CW'.
+			const exif = await exifr.parse(buffer, {
+				pick: [
+					'DateTimeOriginal',
+					'CreateDate',
+					'ExifImageWidth',
+					'ExifImageHeight',
+					'Orientation'
+				],
+				translateValues: false
+			});
 			const dateTaken = exif?.DateTimeOriginal ?? exif?.CreateDate;
 			if (dateTaken instanceof Date) {
 				category = getCategoryFromDate(dateTaken);
@@ -139,13 +144,18 @@ async function indexWorkshopPhotos(): Promise<Photo[]> {
 		})
 	);
 
-	// Sort chronologically (EXIF capture time), falling back to day + filename
-	// so mixed filename schemes (camera vs. phone) don't interleave wrongly.
+	// Sort by day, then EXIF capture time, then filename, so mixed filename
+	// schemes (camera vs. phone) don't interleave wrongly.
 	const kept = results.filter((r) => r !== null);
 	kept.sort((a, b) => {
 		const dayDiff = a.photo.category.localeCompare(b.photo.category);
 		if (dayDiff !== 0) return dayDiff;
-		if (a.takenAt !== null && b.takenAt !== null) return a.takenAt - b.takenAt;
+		// A strict order: EXIF-dated photos first, by time, then the rest; the
+		// id breaks ties. Comparing times only when both have one is not
+		// transitive, which leaves the order to the engine's sort.
+		if ((a.takenAt === null) !== (b.takenAt === null)) return a.takenAt === null ? 1 : -1;
+		if (a.takenAt !== null && b.takenAt !== null && a.takenAt !== b.takenAt)
+			return a.takenAt - b.takenAt;
 		return a.photo.id.localeCompare(b.photo.id);
 	});
 

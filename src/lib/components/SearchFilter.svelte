@@ -26,7 +26,7 @@
 		type="search"
 		{placeholder}
 		size="lg"
-		class="search-filter__input py-3! pl-12! text-base!"
+		class="search-filter__input py-3! pl-[3rem]! text-base!"
 		left={leftIcon}
 	/>
 </div>

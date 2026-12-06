@@ -35,8 +35,10 @@
 		scroll-behavior: smooth;
 	}
 
-	/* Anything that can be an anchor target clears the sticky header */
-	[id] {
+	/* Anything that can be an anchor target clears the sticky header, as do
+	   elements scripts scroll to with scrollIntoView ([data-scroll-target]) */
+	[id],
+	[data-scroll-target] {
 		scroll-margin-top: var(--scroll-offset);
 	}
 

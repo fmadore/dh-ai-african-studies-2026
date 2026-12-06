@@ -7,12 +7,34 @@
 		/** Position within the graph stage, in CSS pixels. */
 		x: number;
 		y: number;
+		/** Stage size, so the tooltip stays inside it near the edges. */
+		boundsWidth: number;
+		boundsHeight: number;
 	}
 
-	let { node, x, y }: Props = $props();
+	let { node, x, y, boundsWidth, boundsHeight }: Props = $props();
+
+	const OFFSET = 14;
+	const MARGIN = 4;
+	let width = $state(0);
+	let height = $state(0);
+
+	/* Beside the pointer by default; flipped to its left near the right edge,
+	   and held inside the stage vertically. */
+	let left = $derived(
+		x + OFFSET + width > boundsWidth - MARGIN ? Math.max(MARGIN, x - OFFSET - width) : x + OFFSET
+	);
+	let top = $derived(
+		Math.max(MARGIN, Math.min(y - 10, Math.max(MARGIN, boundsHeight - height - MARGIN)))
+	);
 </script>
 
-<div class="graph-tooltip" style="left: {x + 14}px; top: {y - 10}px;">
+<div
+	class="graph-tooltip"
+	style="left: {left}px; top: {top}px;"
+	bind:offsetWidth={width}
+	bind:offsetHeight={height}
+>
 	<div class="tooltip-label">{node.label}</div>
 	<div class="tooltip-meta">
 		<span class="tooltip-dot" style="background-color: {GROUP_COLORS[node.group]}"></span>
@@ -45,6 +67,8 @@
 		font-weight: var(--font-weight-semibold);
 		color: var(--text-primary);
 		line-height: var(--leading-snug);
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	.tooltip-meta {

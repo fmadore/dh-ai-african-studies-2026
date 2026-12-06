@@ -57,6 +57,12 @@ describe('citation exports', () => {
 		expect(ris).toContain('DA  - 2024/02/09');
 		expect(ris).toMatch(/ER {2}- $/);
 	});
+
+	it('escapes volume, issue and pages too', () => {
+		const bibtex = generateBibtex([{ ...reference, volume: 'S_2', issue: 'Supplement_1' }]);
+		expect(bibtex).toContain('volume = {S\\_2}');
+		expect(bibtex).toContain('number = {Supplement\\_1}');
+	});
 });
 
 describe('BibTeX keys', () => {

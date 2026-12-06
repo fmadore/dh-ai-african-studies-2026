@@ -154,9 +154,6 @@
 	.gap-xs {
 		gap: var(--space-xs);
 	}
-	.gap-sm {
-		gap: var(--space-sm);
-	}
 	.gap-md {
 		gap: var(--space-md);
 	}

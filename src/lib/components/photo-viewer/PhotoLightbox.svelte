@@ -126,7 +126,7 @@
 				onclick={onprevious}
 				aria-label="Previous photo"
 			>
-				<ChevronLeftOutline class="h-6 w-6" />
+				<ChevronLeftOutline class="h-[1.5rem] w-[1.5rem]" />
 			</button>
 		{/if}
 
@@ -160,7 +160,7 @@
 				onclick={onnext}
 				aria-label="Next photo"
 			>
-				<ChevronRightOutline class="h-6 w-6" />
+				<ChevronRightOutline class="h-[1.5rem] w-[1.5rem]" />
 			</button>
 		{/if}
 	</div>

@@ -102,10 +102,6 @@
 		border-color: color-mix(in srgb, var(--group-color, var(--accent)) 40%, transparent);
 	}
 
-	:global(.dark) .filter-btn.active {
-		background: color-mix(in srgb, var(--group-color, var(--accent)) 15%, var(--bg-page));
-	}
-
 	.filter-btn-all {
 		--group-color: var(--color-secondary-500);
 	}

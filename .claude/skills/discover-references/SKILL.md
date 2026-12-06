@@ -50,8 +50,9 @@ report that nothing new was found and stop.
 version is in the same harvest (same title, or same first author and a reworded title), and
 lists under `acl_upgrades` in `manifest.json` every ACL paper that publishes an arXiv preprint
 already in the bibliography or proposed in Zotero. Those are not triaged; tell the user about
-each one and offer to swap it in Zotero (add the ACL version, from a CSL-JSON record the script
-can generate, and retire the preprint). Never change the published collection without the
+each one and offer to swap it in Zotero (add the ACL version from the CSL-JSON file named in
+the entry's `zotero_source`, and retire the preprint). A truncated arXiv pass (result cap,
+outage) is listed under `warnings`: say so, since that harvest is incomplete. Never change the published collection without the
 user's go-ahead.
 
 ## 3. Triage (parallel Haiku agents)

@@ -126,13 +126,11 @@
 		<div
 			id="reader-toc-mobile-panel"
 			class="reader-toc-mobile__panel"
+			data-viewport-overlay
 			in:slide={{ duration: prefersReducedMotion() ? 0 : 200 }}
 			out:fade={{ duration: prefersReducedMotion() ? 0 : 150 }}
 		>
-			<nav
-				class="card-surface surface-padding-sm reader-toc-mobile-inner"
-				aria-label="Table of contents"
-			>
+			<nav class="card-surface surface-padding-sm" aria-label="Table of contents">
 				{@render tocList()}
 			</nav>
 		</div>

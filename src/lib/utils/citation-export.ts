@@ -178,13 +178,13 @@ export function generateBibtex(refs: CslReference[]): string {
 				if (fullDate) fields.push(`  date = {${fullDate}}`);
 			}
 			if (ref.volume) {
-				fields.push(`  volume = {${ref.volume}}`);
+				fields.push(`  volume = {${escapeBibtex(String(ref.volume))}}`);
 			}
 			if (ref.issue) {
-				fields.push(`  number = {${ref.issue}}`);
+				fields.push(`  number = {${escapeBibtex(String(ref.issue))}}`);
 			}
 			if (ref.page) {
-				fields.push(`  pages = {${ref.page}}`);
+				fields.push(`  pages = {${escapeBibtex(String(ref.page))}}`);
 			}
 			if (ref.publisher) {
 				fields.push(`  publisher = {${escapeBibtex(ref.publisher)}}`);

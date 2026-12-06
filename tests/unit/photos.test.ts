@@ -68,6 +68,34 @@ describe('build-time photo index', () => {
 		]);
 		expect(photos[0]).toMatchObject({ width: 3000, height: 4000 });
 		expect(mocks.readFile).toHaveBeenCalledTimes(3);
+		// Real exifr returns Orientation as a label unless values stay untranslated.
+		expect(mocks.parse).toHaveBeenCalledWith(
+			expect.anything(),
+			expect.objectContaining({ translateValues: false })
+		);
+	});
+
+	it('orders a day with EXIF times first, then filenames, consistently', async () => {
+		mocks.readdir.mockResolvedValue([
+			'20260218_c.jpg',
+			'20260218_a.jpg',
+			'20260218_late.jpg',
+			'20260218_early.jpg'
+		]);
+		mocks.parse.mockImplementation(async (buffer: Buffer) => {
+			const name = buffer.toString();
+			if (name.endsWith('early.jpg')) return { DateTimeOriginal: new Date(2026, 1, 18, 9) };
+			if (name.endsWith('late.jpg')) return { DateTimeOriginal: new Date(2026, 1, 18, 17) };
+			return null;
+		});
+		const { loadWorkshopPhotos } = await import('#lib/server/photos');
+		const photos = await loadWorkshopPhotos();
+		expect(photos.map((photo) => photo.id)).toEqual([
+			'20260218_early',
+			'20260218_late',
+			'20260218_a',
+			'20260218_c'
+		]);
 	});
 
 	it('allows a failed directory scan to be retried', async () => {

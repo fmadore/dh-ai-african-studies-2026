@@ -26,6 +26,11 @@ const PARAMS = {
 	sort: 'sort'
 } as const;
 
+/** A hand-edited or shared URL may repeat a value or leave one empty. */
+function distinctValues(params: URLSearchParams, key: string): string[] {
+	return [...new Set(params.getAll(key).filter((value) => value.trim() !== ''))];
+}
+
 function isSort(value: string | null): value is ReferenceSort {
 	return SORT_OPTIONS.some((option) => option.value === value);
 }
@@ -87,10 +92,10 @@ export class ReferenceFilterState {
 	/** Adopt whatever the query string specifies; anything absent keeps its default. */
 	readFrom(params: URLSearchParams) {
 		this.searchQuery = params.get(PARAMS.search) ?? '';
-		this.selectedTypes = params.getAll(PARAMS.types);
-		this.selectedYears = params.getAll(PARAMS.years);
-		this.selectedTags = params.getAll(PARAMS.tags);
-		this.selectedLanguages = params.getAll(PARAMS.languages);
+		this.selectedTypes = distinctValues(params, PARAMS.types);
+		this.selectedYears = distinctValues(params, PARAMS.years);
+		this.selectedTags = distinctValues(params, PARAMS.tags);
+		this.selectedLanguages = distinctValues(params, PARAMS.languages);
 		const sort = params.get(PARAMS.sort);
 		this.selectedSort = isSort(sort) ? sort : DEFAULT_SORT;
 	}

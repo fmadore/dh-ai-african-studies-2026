@@ -93,6 +93,27 @@
 	let filteredNodes = $derived(simNodes.filter((n) => activeGroups.has(n.group)));
 	let filteredNodeIds = $derived(new Set(filteredNodes.map((n) => n.id)));
 
+	/* The toolbar's counts read the source data until D3 has built the
+	   simulation, so the prerendered and no-JS page never says "0 of 0". */
+	let displayCounts = $derived.by(() => {
+		if (simNodes.length > 0) {
+			return {
+				filtered: filteredNodes.length,
+				total: simNodes.length,
+				edges: filteredEdges.length
+			};
+		}
+		const visible = data.nodes.filter((n) => activeGroups.has(n.group));
+		const ids = new Set(visible.map((n) => n.id));
+		const endpoint = (end: string | ConceptNode) => (typeof end === 'string' ? end : end.id);
+		return {
+			filtered: visible.length,
+			total: data.nodes.length,
+			edges: data.edges.filter((e) => ids.has(endpoint(e.source)) && ids.has(endpoint(e.target)))
+				.length
+		};
+	});
+
 	$effect(() => {
 		const nodes = filteredNodes;
 		if (nodes.length === 0) {
@@ -477,7 +498,6 @@
 
 <div
 	class="concept-graph-wrapper"
-	class:embedded
 	class:is-fullscreen={fullscreen.active}
 	class:is-expanded={fullscreen.expanded}
 	data-viewport-overlay={fullscreen.expanded ? '' : undefined}
@@ -488,9 +508,9 @@
 		<GraphFilters
 			groups={ALL_GROUPS}
 			{activeGroups}
-			filteredNodeCount={filteredNodes.length}
-			totalNodeCount={simNodes.length}
-			filteredEdgeCount={filteredEdges.length}
+			filteredNodeCount={displayCounts.filtered}
+			totalNodeCount={displayCounts.total}
+			filteredEdgeCount={displayCounts.edges}
 			ontoggle={toggleGroup}
 			onactivateall={activateAllGroups}
 		/>
@@ -498,11 +518,7 @@
 	</div>
 
 	<!-- Graph canvas -->
-	<div
-		class="graph-canvas card-surface"
-		class:has-selection={selectedNode !== null}
-		bind:this={stageEl}
-	>
+	<div class="graph-canvas card-surface" bind:this={stageEl}>
 		<p id={graphInstructionsId} class="sr-only">
 			Use the arrow keys to move between concepts. Press Enter or Space to show a concept's details.
 		</p>
@@ -632,7 +648,13 @@
 		<!-- Hover tooltip -->
 		<!-- Not while the mobile sheet is open: it only repeats the sheet's header. -->
 		{#if hoveredNode && !draggedNode && !(asSheet && selectedNode)}
-			<GraphTooltip node={hoveredNode} x={tooltipX} y={tooltipY} />
+			<GraphTooltip
+				node={hoveredNode}
+				x={tooltipX}
+				y={tooltipY}
+				boundsWidth={containerWidth}
+				boundsHeight={containerHeight}
+			/>
 		{/if}
 	</div>
 

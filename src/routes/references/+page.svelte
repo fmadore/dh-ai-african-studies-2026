@@ -24,7 +24,7 @@
 	const seo = createSeoMeta({
 		title: 'References',
 		description:
-			'A curated bibliography of works at the intersection of Digital Humanities, Artificial Intelligence, and African Studies, compiled for the Charting New Territory workshop.',
+			'A curated bibliography on Digital Humanities, AI and African Studies, compiled for the Charting New Territory workshop in Hanover.',
 		path: '/references',
 		keywords: [
 			'Bibliography',
@@ -47,7 +47,7 @@
 	let { data }: { data: PageData } = $props();
 
 	// The lean index, derived at prerender time in +page.server.ts — the full
-	// 437 KB of CSL records never enters the client bundle.
+	// CSL records (over 500 KB) never enter the client bundle.
 	let references = $derived(data.referenceIndex);
 
 	/**
@@ -184,8 +184,8 @@
 	/*
 	 * Card transitions are for small, legible changes: a keyword toggled, a
 	 * card or two in or out. Switching to "All", turning a page, or a keystroke
-	 * that swaps most of the list would start dozens of slides at once (228 for
-	 * "All") and make every keystroke re-animate the column, so those snap.
+	 * that swaps most of the list would start dozens of slides at once (every
+	 * record for "All") and make every keystroke re-animate the column, so those snap.
 	 * The pre-effect runs before the list re-renders, so the transitions below
 	 * read the verdict for the change they belong to.
 	 */
@@ -229,7 +229,8 @@
 		filters.readFrom(new URLSearchParams(params.toString()));
 		const size = params.get('per');
 		pageSize = DEFAULT_PAGE_SIZE;
-		if (size !== null && (PAGE_SIZE_OPTIONS as readonly number[]).includes(Number(size))) {
+		// `?per=` is empty, not 0 ("All"): Number('') would read it as 0.
+		if (size?.trim() && (PAGE_SIZE_OPTIONS as readonly number[]).includes(Number(size))) {
 			pageSize = Number(size);
 		}
 		const requested = Number.parseInt(params.get('page') ?? '', 10);
@@ -422,6 +423,7 @@
 						role="region"
 						aria-labelledby="reference-results-heading"
 						tabindex="-1"
+						data-scroll-target
 						bind:this={resultsEl}
 					>
 						{#each pagedReferences as ref (ref.id)}

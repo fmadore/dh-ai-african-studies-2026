@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import http.client
 import io
 import json
 from pathlib import Path
@@ -173,6 +174,42 @@ class AclTests(unittest.TestCase):
             self.assertIn('rail-1.4', discovery.download_acl_dump(path, opener=unchanged))
             self.assertEqual(unchanged.requests[0].get_header('If-none-match'), '"v1"')
 
+    def test_a_broken_download_keeps_the_cached_dump_and_leaves_no_temp_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'dump.bib.gz'
+            discovery.download_acl_dump(
+                path, opener=Opener(Response(gzip.compress(BIB.encode('utf-8')), {'ETag': '"v1"'})))
+            broken = Opener(Response(b'<html>Server error</html>', {'ETag': '"v2"'}),
+                            Response(b'', {'ETag': '"v2"'}),
+                            Response(gzip.compress(b''), {'ETag': '"v2"'}),
+                            Response(gzip.compress(BIB.encode('utf-8'))[:200], {'ETag': '"v2"'}))
+            sleeps = []
+            with self.assertRaises(discovery.DiscoveryError):
+                discovery.download_acl_dump(path, opener=broken, sleep=sleeps.append)
+            self.assertEqual(len(sleeps), discovery.ACL_RETRIES)
+            self.assertEqual(sorted(p.name for p in Path(directory).iterdir()),
+                             ['dump.bib.gz', 'dump.bib.gz.etag'])
+            self.assertEqual((Path(directory) / 'dump.bib.gz.etag').read_text(encoding='utf-8'), '"v1"')
+            self.assertIn('rail-1.4', gzip.decompress(path.read_bytes()).decode('utf-8'))
+
+    def test_a_transient_download_error_is_retried(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'dump.bib.gz'
+            busy = urllib.error.HTTPError('u', 503, 'Unavailable', {}, None)
+            opener = Opener(busy, Response(gzip.compress(BIB.encode('utf-8'))))
+            sleeps = []
+            self.assertIn('rail-1.4', discovery.download_acl_dump(path, opener=opener, sleep=sleeps.append))
+            self.assertEqual(sleeps, [discovery.ACL_BACKOFF_SECONDS])
+
+    def test_escaped_braces_do_not_unbalance_a_value(self):
+        text = r'{An abstract with \} and \{ inside}, next'
+        value, end = discovery._read_value(text, 0)
+        self.assertEqual(value, r'An abstract with \} and \{ inside')
+        self.assertEqual(text[end:], ', next')
+        quoted = r'"Quoted \" and \} here", next'
+        value, end = discovery._read_value(quoted, 0)
+        self.assertEqual(value, r'Quoted \" and \} here')
+
 
 class ArxivTests(unittest.TestCase):
     def test_pages_until_the_cutoff_year(self):
@@ -210,6 +247,31 @@ class ArxivTests(unittest.TestCase):
     def test_an_error_page_is_not_an_empty_result(self):
         with self.assertRaises(discovery.DiscoveryError):
             discovery.parse_arxiv_feed('<feed xmlns="http://www.w3.org/2005/Atom"></feed>')
+
+    def test_a_malformed_date_skips_one_entry_not_the_rest(self):
+        page1 = atom([{'id': '2601.00001', 'published': 'unknown', 'title': 'Hausa without a date'},
+                      {'id': '2601.00002', 'published': '2026-01-04', 'title': 'Evaluating LLMs on Hausa'}], 3)
+        page2 = atom([{'id': '2601.00003', 'published': '2025-06-01', 'title': 'Yoruba speech corpus'}], 3)
+        opener = Opener(Response(page1), Response(page2))
+        found = list(discovery.arxiv_candidates(2020, opener=opener, sleep=lambda *_: None,
+                                                log=lambda *_: None))
+        self.assertEqual([c.id for c in found], ['arxiv:2601.00002', 'arxiv:2601.00003'])
+
+    def test_hitting_the_result_cap_is_reported(self):
+        page = atom([{'id': '2601.00001', 'published': '2026-01-05', 'title': 'Swahili corpus'}], 5)
+        warnings = []
+        found = list(discovery.arxiv_candidates(2020, opener=Opener(Response(page)), sleep=lambda *_: None,
+                                                max_results=1, log=lambda *_: None, warnings=warnings))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn('capped at 1', warnings[0])
+
+    def test_a_dropped_connection_is_retried(self):
+        page = atom([{'id': '2601.00001', 'published': '2026-01-05', 'title': 'Swahili corpus'}], 1)
+        opener = Opener(http.client.IncompleteRead(b'partial'), Response(page))
+        sleeps = []
+        entries, _ = discovery.fetch_arxiv_page(0, opener=opener, sleep=sleeps.append)
+        self.assertEqual((len(entries), sleeps), (1, [discovery.ARXIV_BACKOFF_SECONDS]))
 
 
 class SelectionTests(unittest.TestCase):
@@ -250,17 +312,50 @@ class SelectionTests(unittest.TestCase):
         kept, dropped = discovery.drop_preprint_twins([preprint, other, acl])
         self.assertEqual(([c.id for c in kept], dropped), (['arxiv:2605.09999', 'acl:2026.x-1.2'], 1))
 
+    def test_authorless_papers_are_never_twins(self):
+        acl = candidate('acl:2026.x-1.5', 'Nsanku: Benchmarking LLM Translation for 43 Ghanaian Languages')
+        preprint = candidate('arxiv:2605.04209', 'Nsanku: an LLM translation benchmark for 43 Ghanaian languages',
+                             source='arXiv')
+        acl.authors, preprint.authors = [], []
+        kept, dropped = discovery.drop_preprint_twins([preprint, acl])
+        self.assertEqual(dropped, 0)
+        self.assertEqual(len(kept), 2)
+
+    def test_acl_upgrades_get_a_csl_file_in_the_manifest(self):
+        published = discovery.acl_candidates(BIB, 2020)
+        [paper] = list(published)
+        upgrade = {'id': paper.id, 'title': paper.title, 'url': paper.url,
+                   'preprint_title': 'x', 'preprint': 'bibliography'}
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = discovery.write_run([], {}, 10, Path(directory) / 'run', since=2020,
+                                           totals={'acl_upgrades': [upgrade]},
+                                           upgrade_candidates=[paper])
+            record = Path(manifest['acl_upgrades'][0]['zotero_source'])
+            self.assertTrue(record.is_file())
+            self.assertEqual(json.loads(record.read_text(encoding='utf-8')), json.loads(paper.zotero_source))
+
     def test_acl_versions_of_listed_or_proposed_preprints_are_reported(self):
         published = candidate('acl:2026.x-1.3', 'AfriVox: A Benchmark of In-the-Wild African Speech')
         unrelated = candidate('acl:2026.x-1.4', 'Hausa Morphology Revisited')
         references = [{'title': 'AfriVox: a benchmark of in-the-wild African speech',
-                       'URL': 'https://arxiv.org/abs/2605.03590'}]
+                       'URL': 'https://arxiv.org/abs/2605.03590', 'author': [{'family': 'B', 'given': 'A'}]}]
         ledger = {'entries': {'arxiv:2601.1': {'status': 'proposed', 'title': 'Hausa morphology revisited',
                                                'zotero_key': 'K1'},
                               'arxiv:2601.2': {'status': 'rejected', 'title': 'Something else'}}}
         upgrades = discovery.acl_upgrades([published, unrelated], references, ledger)
         self.assertEqual([(u['id'], u['preprint']) for u in upgrades],
                          [('acl:2026.x-1.3', 'bibliography'), ('acl:2026.x-1.4', 'proposed as arxiv:2601.1 (Zotero K1)')])
+
+    def test_acl_upgrades_skip_known_papers_and_other_first_authors(self):
+        published = candidate('acl:2026.x-1.3', 'AfriVox: A Benchmark of In-the-Wild African Speech')
+        references = [{'title': 'AfriVox: a benchmark of in-the-wild African speech',
+                       'URL': 'https://arxiv.org/abs/2605.03590', 'author': [{'family': 'Other', 'given': 'X'}]}]
+        ledger = {'entries': {}}
+        self.assertEqual(discovery.acl_upgrades([published], references, ledger), [])
+        references[0]['author'] = [{'family': 'B', 'given': 'A'}]
+        # Once the ACL version is in the bibliography or the ledger, it is not reported again.
+        self.assertEqual(discovery.acl_upgrades([published], references, ledger, {'acl:2026.x-1.3'}), [])
+        self.assertEqual(len(discovery.acl_upgrades([published], references, ledger)), 1)
 
     def test_ranks_title_matches_then_recency_and_caps(self):
         items = [candidate('a', 'A', year=2026, score=3), candidate('b', 'B', year=2021, score=30),
@@ -346,6 +441,15 @@ class RecordTests(unittest.TestCase):
                                             'date': entries['acl:1']['date'], 'score': 5})
         self.assertEqual(discovery.ledger_titles({'entries': entries})['kept'], 'acl:old')
 
+    def test_queue_numbers_follow_split_and_removed_queues(self):
+        self.decide(1, [{'id': 'acl:1', 'decision': 'include', 'score': 5, 'reason': 'Core.', 'tags': ['Wolof']},
+                        {'id': 'acl:2', 'decision': 'exclude', 'score': 2, 'reason': 'Narrow.'}])
+        self.decide(2, [{'id': 'acl:3', 'decision': 'exclude', 'score': 1, 'reason': 'No.'}])
+        for name in ('zotero-queue-01a.json', 'zotero-queue-01b.json', 'zotero-queue-03.json'):
+            discovery.write_json(self.run / name, [])
+        result = discovery.queue(self.args, log=lambda *_: None)
+        self.assertTrue(result['queue'].endswith('zotero-queue-04.json'))
+
     def test_queue_waits_for_every_batch(self):
         self.decide(1, [{'id': 'acl:1', 'decision': 'exclude', 'score': 1, 'reason': 'No.'},
                         {'id': 'acl:2', 'decision': 'exclude', 'score': 1, 'reason': 'No.'}])
@@ -381,8 +485,9 @@ class HarvestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             references = root / 'references.json'
-            references.write_text(json.dumps([{'title': 'X', 'tags': ['Wolof', 'AI']},
-                                              {'title': 'Y', 'tags': ['AI']}]), encoding='utf-8')
+            references.write_text(json.dumps([{'title': 'X', 'tags': ['Wolof', 'AI', 'Lu']},
+                                              {'title': 'Y', 'tags': ['Wolof', 'Lu', 'Non lu']}]),
+                                  encoding='utf-8')
             args = argparse.Namespace(
                 references=references, ledger=root / 'ledger.json', sources={'acl'}, since=2020,
                 max=10, batch_size=1, run_dir=root / 'run', cache_dir=root / 'cache')
@@ -392,7 +497,10 @@ class HarvestTests(unittest.TestCase):
             batch = json.loads((root / 'run/batch-01.json').read_text(encoding='utf-8'))
             self.assertEqual(batch[0]['id'], 'acl:2026.rail-1.4')
             vocabulary = json.loads((root / 'run/vocabulary.json').read_text(encoding='utf-8'))
-            self.assertEqual(vocabulary, {'AI': 2, 'Wolof': 1})
+            # Reading-status tags are dropped and the file keeps frequency order.
+            self.assertEqual(list(vocabulary.items()), [('Wolof', 2), ('AI', 1)])
+            raw = (root / 'run/vocabulary.json').read_text(encoding='utf-8')
+            self.assertLess(raw.index('"Wolof"'), raw.index('"AI"'))
 
     def test_an_arxiv_outage_keeps_the_acl_harvest(self):
         with tempfile.TemporaryDirectory() as directory:

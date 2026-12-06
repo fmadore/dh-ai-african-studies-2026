@@ -5,13 +5,12 @@
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import { reveal } from '#lib/utils/reveal';
-	import type { ConceptGraphData } from '#lib/types/concept-graph';
 	import type { PageData } from './$types';
 
 	// Graph data and its build-time stats arrive as prerendered page data from
 	// +page.server.ts, so the graph JSON (over 130 KB) stays out of the route's JS chunk.
 	let { data }: { data: PageData } = $props();
-	let graph = $derived(data.graph as ConceptGraphData);
+	let graph = $derived(data.graph);
 
 	const referencesHref = resolveAppPath('/references');
 	const graphDownloadHref = resolveAppPath('/concepts/data.json');

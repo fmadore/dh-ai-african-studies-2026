@@ -2,7 +2,7 @@
 	interface Props {
 		src?: string;
 		alt: string;
-		size?: 'sm' | 'md' | 'lg';
+		size?: 'sm' | 'md';
 	}
 
 	let { src, alt, size = 'md' }: Props = $props();
@@ -20,8 +20,7 @@
 	// block. A portrait is a fixed object, not a spacing step.
 	const sizeClasses: Record<NonNullable<Props['size']>, string> = {
 		sm: 'participant-avatar--sm',
-		md: 'participant-avatar--md',
-		lg: 'participant-avatar--lg'
+		md: 'participant-avatar--md'
 	};
 </script>
 
@@ -69,18 +68,6 @@
 	:global(.participant-avatar--md) {
 		width: 6rem;
 		height: 6rem;
-	}
-
-	:global(.participant-avatar--lg) {
-		width: 6rem;
-		height: 6rem;
-	}
-
-	@media (min-width: 768px) {
-		:global(.participant-avatar--lg) {
-			width: 7rem;
-			height: 7rem;
-		}
 	}
 
 	.participant-avatar--fallback {

@@ -106,7 +106,7 @@ class ReferenceRefreshTests(unittest.TestCase):
         fixture = HTTPFixture(
             Response({'items': [csl('CCC', DOI='10.123/test'), csl('AAA')]}, headers),
             Response([csl('BBB')], headers),
-            Response([zotero('BBB'), zotero('CCC', tags=[{'tag': 'Z'}, {'tag': 'Non lu'}, {'tag': 'A'}, {'tag': 'Z'}])], headers),
+            Response([zotero('BBB'), zotero('CCC', tags=[{'tag': 'Z'}, {'tag': 'Non lu'}, {'tag': 'Lu'}, {'tag': 'À lire'}, {'tag': 'A'}, {'tag': 'Z'}])], headers),
             Response([zotero('AAA', DOI='10.456/override', url='https://example.test/article')], headers),
         )
         self.assertEqual(self.run_refresh(fixture, limit=2), 3)
