@@ -47,11 +47,6 @@
 	--color-gray-950: #0c0a09;
 
 	/* Status palette (used by semantic status tokens below) */
-	--color-warning-500: #d97706;
-	--color-warning-400: #f59e0b;
-	--color-warning-300: #fbbf24;
-	--color-warning-100: #fef3c7;
-	--color-warning-900: #78350f;
 	--color-error-600: #b91c1c;
 	--color-error-500: #dc2626;
 	--color-error-400: #ef4444;
@@ -113,7 +108,11 @@
 	--space-4xl: clamp(3rem, 2.5rem + 2.5vw, 4.5rem);
 	--space-5xl: clamp(4rem, 3.3rem + 3.5vw, 6rem);
 
-	/* Match Tailwind numeric spacing to the fluid scale where we override */
+	/* Match Tailwind numeric spacing to the fluid scale where we override.
+	   Caution: these redefine every Tailwind utility on steps 6, 8, 12 and 16
+	   (p-8, w-6, pl-12, h-16…), which come out smaller than their names say.
+	   For a fixed size (an icon, an input's inset for one) use an arbitrary
+	   value such as w-[1.5rem] instead. */
 	--spacing-6: clamp(0.875rem, 0.8rem + 0.15vw, 1.125rem);
 	--spacing-8: clamp(1.25rem, 1.1rem + 0.35vw, 1.625rem);
 	--spacing-12: clamp(1.75rem, 1.55rem + 0.6vw, 2.25rem);
@@ -179,7 +178,6 @@
 	   hundredths, and this tone carries 12–13px captions and credit lines. */
 	--text-subtle: var(--color-gray-600);
 	--text-disabled: var(--color-gray-400);
-	--text-inverse: var(--color-gray-50);
 	--text-on-accent: #ffffff;
 	--text-link: var(--color-secondary-700);
 	--text-link-hover: var(--color-secondary-800);
@@ -223,7 +221,6 @@
 	/* ---------- Section rhythm ---------- */
 	--section-gap-tight: var(--space-3xl);
 	--section-gap: var(--space-4xl);
-	--section-gap-loose: var(--space-5xl);
 
 	/* ---------- Layout chrome ---------- */
 	--header-height: 4.5rem;
@@ -248,15 +245,9 @@
 	--accent-muted: var(--color-secondary-500);
 	--accent-soft: var(--color-secondary-100);
 	--brand: var(--color-primary-600);
-	--brand-muted: var(--color-primary-500);
-	--brand-soft: var(--color-primary-50);
 
 	/* Semantic status — auto dark-mode via .dark override below */
-	--warning: var(--color-warning-500);
-	--warning-soft: var(--color-warning-100);
-	--warning-on-soft: var(--color-warning-900);
 	--danger: var(--color-error-500);
-	--danger-hover: var(--color-error-600);
 
 	/* Shadows — one set, warm-tinted and deliberately shallow. Depth on this
 	   site comes from surface steps and bands, not from lift. */
@@ -279,7 +270,6 @@
 	   the 4.5:1 AA floor for the small text these tones are used for. */
 	--text-subtle: var(--color-gray-450);
 	--text-disabled: var(--color-gray-600);
-	--text-inverse: var(--color-gray-900);
 	--text-on-accent: #ffffff;
 	--text-link: var(--color-secondary-300);
 	--text-link-hover: var(--color-secondary-200);
@@ -311,14 +301,7 @@
 	--accent-muted: var(--color-secondary-500);
 	--accent-soft: rgba(13, 148, 136, 0.16);
 	--brand: var(--color-primary-400);
-	--brand-muted: var(--color-primary-500);
-	--brand-soft: rgba(224, 93, 68, 0.14);
-
-	--warning: var(--color-warning-400);
-	--warning-soft: rgba(245, 158, 11, 0.15);
-	--warning-on-soft: var(--color-warning-300);
 	--danger: var(--color-error-400);
-	--danger-hover: var(--color-error-300);
 
 	/* No white hairline rings any more — the surface steps above carry the
 	   separation, so shadows only need to describe depth. */

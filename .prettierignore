@@ -11,6 +11,12 @@ package-lock.json
 # Generated / data files
 src/lib/data/references.json
 scripts/reference-discovery-ledger.json
+src/lib/data/concept-graph.json
+
+# Local Impeccable state (git-excluded via .git/info/exclude)
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
 
 # Environment
 .env

@@ -35,7 +35,10 @@ export interface ReferenceFilters {
 
 /* The helpers are structural so they serve both the full CSL records and the
  * lean ReferenceListItem index the page actually renders from. */
-type Filterable = Pick<CslReference, 'title' | 'author' | 'type' | 'issued' | 'tags' | 'language'>;
+type Filterable = Pick<
+	CslReference,
+	'title' | 'author' | 'editor' | 'type' | 'issued' | 'tags' | 'language'
+>;
 type Sortable = Pick<CslReference, 'issued' | 'title' | 'author' | 'editor'>;
 
 /*
@@ -48,9 +51,15 @@ const searchTextCache = new WeakMap<Filterable, string>();
 function searchText(ref: Filterable): string {
 	let text = searchTextCache.get(ref);
 	if (text === undefined) {
-		// Title, author, keyword: what the search field's placeholder promises
+		// Title, author, keyword: what the search field's placeholder promises.
+		// Editors count as authors here: an edited volume has no other creator.
 		text = foldForSearch(
-			[ref.title, ...(ref.author?.map(formatPersonName) ?? []), ...(ref.tags ?? [])].join(' ')
+			[
+				ref.title,
+				...(ref.author?.map(formatPersonName) ?? []),
+				...(ref.editor?.map(formatPersonName) ?? []),
+				...(ref.tags ?? [])
+			].join(' ')
 		);
 		searchTextCache.set(ref, text);
 	}
@@ -95,14 +104,25 @@ export function filterReferences<T extends Filterable>(
 export type ReferenceSort = 'newest' | 'oldest' | 'title' | 'author';
 
 export function sortReferences<T extends Sortable>(references: T[], sort: string): T[] {
-	const numericYear = (ref: Sortable) => ref.issued?.['date-parts']?.[0]?.[0] ?? 0;
+	const numericYear = (ref: Sortable): number | null => {
+		const year = Number(ref.issued?.['date-parts']?.[0]?.[0]);
+		return Number.isFinite(year) && year > 0 ? year : null;
+	};
+	/** Undated works go last in either direction rather than heading "oldest". */
+	const byYear = (a: Sortable, b: Sortable, direction: 1 | -1) => {
+		const yearA = numericYear(a);
+		const yearB = numericYear(b);
+		if (yearA === null || yearB === null)
+			return (yearA === null ? 1 : 0) - (yearB === null ? 1 : 0);
+		return direction * (yearA - yearB);
+	};
 
 	return [...references].sort((a, b) => {
 		switch (sort) {
 			case 'newest':
-				return numericYear(b) - numericYear(a);
+				return byYear(a, b, -1);
 			case 'oldest':
-				return numericYear(a) - numericYear(b);
+				return byYear(a, b, 1);
 			case 'title':
 				return (a.title || '').localeCompare(b.title || '');
 			case 'author':

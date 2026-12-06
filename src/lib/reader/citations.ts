@@ -207,10 +207,12 @@ const CITATION_PART =
 /**
  * Signal phrases that introduce a citation — "(see, for example, Gikunda
  * 2023)". They sit where the first author's name would be, so they have to come
- * off before the name list is split.
+ * off before the name list is split. A trailing `\b` would fail after the
+ * dot of "cf." or "e.g." and backtrack to leave the dot behind, so a phrase
+ * ending in a dot is complete as it is.
  */
 const SIGNAL_PHRASE =
-	/^(?:see\s+also|see|cf\.?|compare|for\s+example|for\s+instance|e\.?\s*g\.?|i\.?\s*e\.?|especially|esp\.?|notably|but\s+see|among\s+others|also|reviewed\s+in|discussed\s+in|summarised\s+in)\b[\s,;:]*/i;
+	/^(?:see\s+also|see|cf\.?|compare|for\s+example|for\s+instance|e\.?\s*g\.?|i\.?\s*e\.?|especially|esp\.?|notably|but\s+see|among\s+others|also|reviewed\s+in|discussed\s+in|summarised\s+in)(?:(?<=\.)|\b)[\s,;:]*/i;
 
 /**
  * Split an author list into individual names, and report how many leading

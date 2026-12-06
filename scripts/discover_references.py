@@ -23,6 +23,7 @@ import argparse
 from dataclasses import dataclass, field
 import datetime
 import gzip
+import http.client
 import json
 import os
 from pathlib import Path
@@ -40,6 +41,7 @@ import xml.etree.ElementTree as ET
 # Load the shared helper also when this file is imported from the tests.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atomic_json import atomic_write_json  # noqa: E402
+from fetch_references import READING_STATUS_TAGS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCES_FILE = ROOT / 'src/lib/data/references.json'
@@ -56,6 +58,8 @@ ARXIV_PAGE_SIZE = 500
 ARXIV_BACKOFF_SECONDS = 30
 ARXIV_MAX_WAIT_SECONDS = 300
 ARXIV_MAX_RESULTS = 3000
+ACL_RETRIES = 3
+ACL_BACKOFF_SECONDS = 20
 ABSTRACT_LIMIT = 1800
 MAX_AUTHORS = 12
 
@@ -111,7 +115,10 @@ ARXIV_TERMS = ('Africa', 'African', 'Swahili', 'Yoruba', 'Hausa', 'Igbo', 'Amhar
                'Oromo', 'Somali', 'isiZulu', 'Zulu', 'Xhosa', 'Wolof', 'Bambara', 'Kinyarwanda',
                'Luganda', 'Lingala', 'Shona', 'Twi', 'Akan', 'Ewe', 'Fon', 'Setswana', 'Sesotho',
                'Sepedi', 'Fulfulde', 'Tamazight', 'Amazigh', 'Malagasy', 'Nigerian', 'Kenyan',
-               'Ethiopian', 'Ghanaian', 'Senegalese', 'Bantu', 'Ajami')
+               'Ethiopian', 'Ghanaian', 'Senegalese', 'Bantu', 'Ajami', 'Afrikaans', 'Darija',
+               # Country names too: a paper "on Nigeria" need not say "Nigerian" or "Africa".
+               'Nigeria', 'Kenya', 'Ethiopia', 'Ghana', 'Senegal', 'Egypt', 'Morocco', 'Tanzania',
+               'Uganda', 'Cameroon', 'Rwanda', 'Maghreb')
 
 ATOM = {'a': 'http://www.w3.org/2005/Atom', 'arxiv': 'http://arxiv.org/schemas/atom',
         'os': 'http://a9.com/-/spec/opensearch/1.1/'}
@@ -288,26 +295,25 @@ def parse_bibtex(text):
 
 def _read_value(text, pos):
     opener = text[pos] if pos < len(text) else ''
-    if opener == '{':
+    if opener in ('{', '"'):
+        # A backslash escapes the next character: an escaped brace in one abstract
+        # (\{, \}) must not unbalance the count and abort the whole dump.
         depth = 0
-        for index in range(pos, len(text)):
-            if text[index] == '{':
-                depth += 1
-            elif text[index] == '}':
-                depth -= 1
-                if depth == 0:
-                    return text[pos + 1:index], index + 1
-        raise DiscoveryError('Unterminated BibTeX value')
-    if opener == '"':
-        depth = 0
-        for index in range(pos + 1, len(text)):
+        index = pos if opener == '{' else pos + 1
+        while index < len(text):
             char = text[index]
+            if char == '\\':
+                index += 2
+                continue
             if char == '{':
                 depth += 1
             elif char == '}':
                 depth -= 1
-            elif char == '"' and depth == 0 and text[index - 1] != '\\':
+                if opener == '{' and depth == 0:
+                    return text[pos + 1:index], index + 1
+            elif opener == '"' and char == '"' and depth == 0:
                 return text[pos + 1:index], index + 1
+            index += 1
         raise DiscoveryError('Unterminated BibTeX value')
     bare = BIB_BARE_RE.match(text, pos)
     if not bare:
@@ -409,30 +415,57 @@ def acl_candidates(text, since_year):
         )
 
 
-def download_acl_dump(path, *, opener=urllib.request.urlopen):
-    """Fetch the dump only when it changed; return its decompressed text."""
+def download_acl_dump(path, *, opener=urllib.request.urlopen, sleep=time.sleep,
+                      retries=ACL_RETRIES):
+    """Fetch the dump only when it changed; return its decompressed text.
+
+    A download replaces the cached copy only once it decompresses cleanly, so a truncated
+    body or an HTML error page never costs the last good dump. Transient failures retry.
+    """
     path = Path(path)
     meta_path = path.with_suffix(path.suffix + '.etag')
     headers = {'User-Agent': USER_AGENT}
     if path.exists() and meta_path.exists():
         headers['If-None-Match'] = meta_path.read_text(encoding='utf-8').strip()
     request = urllib.request.Request(ACL_DUMP_URL, headers=headers)
-    try:
-        with opener(request, timeout=120) as response:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-                shutil.copyfileobj(response, stream)
-                temporary = Path(stream.name)
-            os.replace(temporary, path)
-            etag = response.headers.get('ETag')
-            if etag:
-                meta_path.write_text(etag, encoding='utf-8')
-            elif meta_path.exists():
-                meta_path.unlink()
-    except urllib.error.HTTPError as error:
-        if error.code != 304:
-            raise
-        error.close()
+    for attempt in range(retries + 1):
+        temporary = None
+        try:
+            with opener(request, timeout=120) as response:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+                    temporary = Path(stream.name)
+                    shutil.copyfileobj(response, stream)
+                with gzip.open(temporary, 'rt', encoding='utf-8') as check:
+                    text = check.read()
+                if not BIB_ENTRY_RE.search(text):
+                    # An empty body decompresses to '' without complaint.
+                    raise EOFError('the download holds no BibTeX entries')
+                os.replace(temporary, path)
+                temporary = None
+                etag = response.headers.get('ETag')
+                if etag:
+                    meta_path.write_text(etag, encoding='utf-8')
+                elif meta_path.exists():
+                    meta_path.unlink()
+                return text
+        except urllib.error.HTTPError as error:
+            error.close()
+            if error.code == 304:
+                break
+            retryable = error.code == 429 or 500 <= error.code < 600
+            failure = error
+        except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead, OSError,
+                EOFError, UnicodeDecodeError) as error:
+            # gzip.BadGzipFile is an OSError; a truncated stream raises EOFError.
+            retryable = True
+            failure = error
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+        if not retryable or attempt == retries:
+            raise DiscoveryError(f'ACL Anthology download failed: {failure}') from None
+        sleep(ACL_BACKOFF_SECONDS * 2 ** attempt)
     with gzip.open(path, 'rt', encoding='utf-8') as stream:
         return stream.read()
 
@@ -488,7 +521,7 @@ def fetch_arxiv_page(start, *, opener=urllib.request.urlopen, sleep=time.sleep, 
                 raise DiscoveryError('rate exceeded')
             return parse_arxiv_feed(body)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, DiscoveryError,
-                ET.ParseError) as error:
+                ET.ParseError, http.client.IncompleteRead, UnicodeDecodeError) as error:
             if isinstance(error, urllib.error.HTTPError):
                 retryable = error.code == 429 or 500 <= error.code < 600
                 retry_after = (error.headers or {}).get('Retry-After', '')
@@ -534,16 +567,25 @@ def arxiv_csl(entry):
 
 
 def arxiv_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time.sleep,
-                     max_results=ARXIV_MAX_RESULTS, log=print):
+                     max_results=ARXIV_MAX_RESULTS, log=print, warnings=None):
     start = 0
-    while start < max_results:
+    while True:
+        if start >= max_results:
+            message = f'arXiv results capped at {max_results}; older matches were not read'
+            log(f'  Warning: {message}')
+            if warnings is not None:
+                warnings.append(message)
+            return
         if start:
             sleep(ARXIV_DELAY_SECONDS)
         entries, total = fetch_arxiv_page(start, opener=opener, sleep=sleep)
         log(f'  arXiv: {min(start + len(entries), total)} of {total} results read')
         reached_cutoff = False
         for entry in entries:
-            year = int(entry['published'][:4]) if entry['published'][:4].isdigit() else 0
+            if not entry['published'][:4].isdigit():
+                # A malformed date says nothing about the cutoff: skip just this entry.
+                continue
+            year = int(entry['published'][:4])
             if year < since_year:
                 reached_cutoff = True
                 continue
@@ -576,8 +618,8 @@ def load_json(path, default):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def write_json(path, data):
-    atomic_write_json(path, data)
+def write_json(path, data, *, sort_keys=True):
+    atomic_write_json(path, data, sort_keys=sort_keys)
 
 
 def load_ledger(path=LEDGER_FILE):
@@ -591,6 +633,8 @@ def tag_vocabulary(references):
     counts = {}
     for item in references:
         for tag in item.get('tags', []):
+            if tag in READING_STATUS_TAGS:
+                continue
             counts[tag] = counts.get(tag, 0) + 1
     return dict(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0].casefold())))
 
@@ -648,11 +692,13 @@ def drop_preprint_twins(candidates):
     """
     acl_by_author = {}
     for candidate in candidates:
-        if candidate.source == 'ACL Anthology':
-            acl_by_author.setdefault(first_surname(candidate.authors), []).append(candidate)
+        # Authorless entries share no first author, so they are never twins.
+        if candidate.source == 'ACL Anthology' and (surname := first_surname(candidate.authors)):
+            acl_by_author.setdefault(surname, []).append(candidate)
     kept, dropped = [], 0
     for candidate in candidates:
-        twins = acl_by_author.get(first_surname(candidate.authors), []) if candidate.source == 'arXiv' else []
+        surname = first_surname(candidate.authors)
+        twins = acl_by_author.get(surname, []) if candidate.source == 'arXiv' and surname else []
         if any(similar_titles(candidate.title, acl.title, PREPRINT_TWIN_THRESHOLD) for acl in twins):
             dropped += 1
             continue
@@ -660,22 +706,34 @@ def drop_preprint_twins(candidates):
     return kept, dropped
 
 
-def acl_upgrades(candidates, references, ledger):
+def csl_first_surname(item):
+    """First author's (or, failing that, editor's) surname, folded like first_surname()."""
+    names = item.get('author') or item.get('editor') or []
+    name = names[0] if names else {}
+    return first_surname([name.get('family') or name.get('literal') or ''])
+
+
+def acl_upgrades(candidates, references, ledger, seen=frozenset()):
     """ACL papers that publish an arXiv preprint already in the bibliography or proposed.
 
     These are not triaged again: they are reported so the user can swap in the ACL version,
-    which this project prefers.
+    which this project prefers. ACL papers already in the bibliography or the ledger (`seen`
+    holds their identifiers) are skipped, so a swap made earlier is not reported again. A
+    bibliography preprint must also share the first author; ledger entries carry no authors.
     """
-    preprints = [(item.get('title', ''), 'bibliography') for item in references
+    preprints = [(item.get('title', ''), 'bibliography', csl_first_surname(item)) for item in references
                  if any(key.startswith('arxiv:') for key in identifiers_for(item.get('DOI'), item.get('URL')))]
-    preprints += [(entry['title'], f'proposed as {key}' + (f' (Zotero {entry["zotero_key"]})' if entry.get('zotero_key') else ''))
+    preprints += [(entry['title'], f'proposed as {key}' + (f' (Zotero {entry["zotero_key"]})' if entry.get('zotero_key') else ''), '')
                   for key, entry in ledger['entries'].items()
                   if key.startswith('arxiv:') and entry.get('status') == 'proposed']
     upgrades = []
     for candidate in candidates:
-        if candidate.source != 'ACL Anthology':
+        if candidate.source != 'ACL Anthology' or (candidate.identifiers | {candidate.id}) & seen:
             continue
-        for title, where in preprints:
+        author = first_surname(candidate.authors)
+        for title, where, preprint_author in preprints:
+            if preprint_author and author and preprint_author != author:
+                continue
             if similar_titles(candidate.title, title, UPGRADE_THRESHOLD):
                 upgrades.append({'id': candidate.id, 'title': candidate.title, 'url': candidate.url,
                                  'preprint_title': title, 'preprint': where})
@@ -698,7 +756,8 @@ def batch_entry(candidate, run_dir):
     return data
 
 
-def write_run(selected, vocabulary, batch_size, run_dir=RUN_DIR, *, since, totals):
+def write_run(selected, vocabulary, batch_size, run_dir=RUN_DIR, *, since, totals,
+              upgrade_candidates=()):
     run_dir = Path(run_dir)
     if run_dir.exists():
         shutil.rmtree(run_dir)
@@ -710,7 +769,13 @@ def write_run(selected, vocabulary, batch_size, run_dir=RUN_DIR, *, since, total
         write_json(run_dir / name, [batch_entry(c, run_dir) for c in selected[index:index + batch_size]])
         batches.append({'batch': name, 'decisions': f'decisions-{number:02d}.json',
                         'ids': [c.id for c in selected[index:index + batch_size]]})
-    write_json(run_dir / 'vocabulary.json', vocabulary)
+    # An ACL upgrade gets the same CSL-JSON file a triaged paper would, ready for Zotero.
+    by_id = {candidate.id: candidate for candidate in upgrade_candidates}
+    for upgrade in totals.get('acl_upgrades', []):
+        if upgrade['id'] in by_id:
+            upgrade['zotero_source'] = batch_entry(by_id[upgrade['id']], run_dir)['zotero_source']
+    # Most frequent first: triage agents read the top of this list.
+    write_json(run_dir / 'vocabulary.json', vocabulary, sort_keys=False)
     manifest = {'created': datetime.date.today().isoformat(), 'since': since,
                 'batches': batches, **totals}
     write_json(run_dir / 'manifest.json', manifest)
@@ -723,7 +788,8 @@ def harvest(args, *, opener=urllib.request.urlopen, sleep=time.sleep, log=print)
     candidates = []
     if 'acl' in args.sources:
         log('Reading the ACL Anthology dump…')
-        text = download_acl_dump(Path(args.cache_dir) / 'anthology+abstracts.bib.gz', opener=opener)
+        text = download_acl_dump(Path(args.cache_dir) / 'anthology+abstracts.bib.gz', opener=opener,
+                                 sleep=sleep)
         acl = list(acl_candidates(text, args.since))
         log(f'  ACL Anthology: {len(acl)} papers since {args.since} pass the Africa filter')
         candidates += acl
@@ -732,7 +798,8 @@ def harvest(args, *, opener=urllib.request.urlopen, sleep=time.sleep, log=print)
         log('Querying arXiv (slow: it throttles hard)…')
         arxiv = []
         try:
-            for found in arxiv_candidates(args.since, opener=opener, sleep=sleep, log=log):
+            for found in arxiv_candidates(args.since, opener=opener, sleep=sleep, log=log,
+                                          warnings=warnings):
                 arxiv.append(found)
         except DiscoveryError as error:
             # Keep the ACL harvest; what arXiv did return is still usable, and the rest of
@@ -744,18 +811,20 @@ def harvest(args, *, opener=urllib.request.urlopen, sleep=time.sleep, log=print)
     candidates, twins = drop_preprint_twins(candidates)
     if twins:
         log(f'  {twins} arXiv preprints dropped in favour of their ACL versions')
-    upgrades = acl_upgrades(candidates, references, ledger)
+    known = known_identifiers(references)
+    ledger_ids = set(ledger['entries']) | {f'title:{title}' for title in ledger_titles(ledger)}
+    upgrades = acl_upgrades(candidates, references, ledger, known | ledger_ids)
     upgrade_ids = {upgrade['id'] for upgrade in upgrades}
     for upgrade in upgrades:
         log(f'  ACL version available: {upgrade["id"]} "{upgrade["title"]}" for the arXiv preprint '
             f'{upgrade["preprint"]} ("{upgrade["preprint_title"]}")')
     selected, available, skipped = select_candidates(
-        [c for c in candidates if c.id not in upgrade_ids], known_identifiers(references),
-        set(ledger['entries']) | {f'title:{title}' for title in ledger_titles(ledger)}, args.max)
+        [c for c in candidates if c.id not in upgrade_ids], known, ledger_ids, args.max)
     totals = {'available': available, 'already_known': skipped, 'selected': len(selected),
               'warnings': warnings, 'acl_upgrades': upgrades}
     manifest = write_run(selected, tag_vocabulary(references), args.batch_size, args.run_dir,
-                         since=args.since, totals=totals)
+                         since=args.since, totals=totals,
+                         upgrade_candidates=[c for c in candidates if c.id in upgrade_ids])
     log(f'{skipped} already in the bibliography or the ledger; {available} new candidates; '
         f'{len(selected)} written in {len(manifest["batches"])} batches to {args.run_dir}')
     if available > len(selected):
@@ -855,7 +924,11 @@ def queue(args, *, log=print):
     if not rows:
         log('Every inclusion is already in Zotero.')
         return {'pending': [], 'queued': 0, 'queue': None}
-    number = len(list(run_dir.glob('zotero-queue-*.json'))) + 1
+    # Next after the highest number in use: a queue split into 01a/01b, or one removed,
+    # must not make the count reuse a number.
+    numbers = [int(match.group(1)) for path in run_dir.glob('zotero-queue-*.json')
+               if (match := re.match(r'zotero-queue-(\d+)', path.name))]
+    number = max(numbers, default=0) + 1
     queue_path = run_dir / f'zotero-queue-{number:02d}.json'
     write_json(queue_path, rows)
     log(f'{len(rows)} papers queued in {queue_path}; results go to {run_dir / f"zotero-results-{number:02d}.json"}')

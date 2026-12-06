@@ -149,7 +149,7 @@
 	</p>
 </section>
 
-<section class="band-tight padding-inline-section" bind:this={directoryEl}>
+<section class="band-tight padding-inline-section" data-scroll-target bind:this={directoryEl}>
 	<div class="content-width-wide">
 		<!-- Portrait and identity, shared by the expandable card and the static one -->
 		{#snippet cardIdentity(participant: (typeof baseParticipants)[number])}

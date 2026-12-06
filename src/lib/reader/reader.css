@@ -2,8 +2,7 @@
    POSITION PAPER READER — scoped stylesheet
    ==========================================================================
    Imported by PositionPaperReader.svelte, NOT by app.css, so that neither
-   these rules nor the reader-only webfont ship on the public site. They are
-   bundled only when the reader route exists — see scripts/paper-reader.mjs.
+   these rules nor the reader-only webfont load on any other route.
 
    Source Serif 4 is no longer imported here: app.css now ships it as the
    site's reading voice, so the reader inherits it and only Atkinson
@@ -107,7 +106,7 @@
 	   contents list is already long — so it carries no anchor button and drops
 	   to the UI face to read as a run-in label rather than a section. */
 	.reader-prose h4 {
-		font-family: var(--font-family-sans);
+		font-family: var(--font-family-body);
 		font-weight: var(--font-weight-semibold);
 		font-size: calc(var(--text-lg) * var(--reader-font-scale));
 		line-height: var(--leading-snug);
@@ -388,7 +387,8 @@
 		inset-inline: 0;
 		inset-block-start: 0;
 		block-size: 3px;
-		z-index: var(--z-sticky);
+		/* Above the sticky site header (--z-overlay), which it runs along */
+		z-index: calc(var(--z-overlay) + 1);
 		background: transparent;
 		pointer-events: none;
 	}

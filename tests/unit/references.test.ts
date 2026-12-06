@@ -73,6 +73,8 @@ describe('reference utilities', () => {
 		expect(search('ai')).toEqual(['two']);
 		expect(search('hopper')).toEqual(['two']);
 		expect(search('undefined')).toEqual([]);
+		// An edited volume has no author; its editors must still be findable.
+		expect(search('pat editor')).toEqual(['three']);
 	});
 
 	it('formats personal and institutional names without placeholders', () => {
@@ -87,6 +89,19 @@ describe('reference utilities', () => {
 
 		expect(sorted.map((ref) => ref.id)).toEqual(['one', 'two', 'three']);
 		expect(references.map((ref) => ref.id)).toEqual(['one', 'two', 'three']);
+	});
+
+	it('puts undated works last whichever way the years run', () => {
+		expect(sortReferences(references, 'newest').map((ref) => ref.id)).toEqual([
+			'one',
+			'two',
+			'three'
+		]);
+		expect(sortReferences(references, 'oldest').map((ref) => ref.id)).toEqual([
+			'two',
+			'one',
+			'three'
+		]);
 	});
 
 	it('sorts by the first author, falling back to an editor or an institution', () => {

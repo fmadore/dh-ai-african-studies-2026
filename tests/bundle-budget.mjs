@@ -75,7 +75,8 @@ const routeAssets = markup.map((html) => {
 
 const sizedAssets = await Promise.all(
 	assets.map(async (file) => ({
-		file: path.relative(buildDirectory, file),
+		// Manifest entries use '/', so key build files the same way on Windows.
+		file: path.relative(buildDirectory, file).split(path.sep).join('/'),
 		extension: path.extname(file),
 		eager: eagerNames.has(path.basename(file)),
 		gzipBytes: gzipSync(await readFile(file)).length,
@@ -103,10 +104,11 @@ const routeSizes = await Promise.all(
 		const fonts = [...files].filter((file) => /\.woff2?$/.test(file));
 		return {
 			route: path.relative(buildDirectory, htmlFiles[index]),
-			javascriptGzipBytes: javascript.reduce(
-				(sum, file) => sum + (assetSizes.get(file)?.gzipBytes || 0),
-				0
-			),
+			javascriptGzipBytes: javascript.reduce((sum, file) => {
+				const asset = assetSizes.get(file);
+				if (!asset) throw new Error(`manifest chunk missing from build: ${file}`);
+				return sum + asset.gzipBytes;
+			}, 0),
 			htmlGzipBytes: gzipSync(markup[index]).length,
 			// This is the complete referenced font inventory, not a claim that all
 			// unicode-range subsets are downloaded by every browser.

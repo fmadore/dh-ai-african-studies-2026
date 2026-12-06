@@ -1,9 +1,8 @@
 import type { PositionPaperMeta } from '#lib/reader/types';
 
 /**
- * Exported on its own so pages that only mention the date (home, about,
- * publications) don't bundle the whole record — abstract, 25 authors — to
- * print it. Every "published on" line derives from this; hand-typed dates
+ * Exported on its own so pages that only mention the date (home, about)
+ * don't bundle the whole record — abstract, 25 authors — to print it. Every "published on" line derives from this; hand-typed dates
  * drifted from the metadata once already.
  */
 export const paperPublicationDate = '2026-09-09';

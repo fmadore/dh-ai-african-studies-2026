@@ -86,4 +86,16 @@ describe('position-paper citation detection', () => {
 
 		expect(paper.citations.issues).toEqual([{ text: 'Missing 2025', reason: 'no-match' }]);
 	});
+
+	it('links past dotted signal phrases such as "cf." and "e.g.,"', () => {
+		const references = '## References\n\nMadore, Frédérick. 2022. *Title*.';
+		const paper = processPaper(
+			`One (cf. Madore 2022). Two (e.g., Madore 2022).\n\n${references}`,
+			[]
+		);
+		expect(paper.citations).toEqual({ linked: 2, issues: [] });
+		expect(paper.html).not.toMatch(/<a[^>]*>\.\s/);
+		expect(paper.html).toContain('(cf. <a');
+		expect(paper.html).toContain('(e.g., <a');
+	});
 });

@@ -126,7 +126,7 @@ export class GraphRenderer {
 		this.#positionsDirty = false;
 	}
 
-	/** Every edge in three batched strokes — one per spotlight state. */
+	/** Every edge in at most two batched strokes: the base pass, then the spotlight. */
 	#drawEdges() {
 		const ctx = this.#canvasContext;
 		if (!ctx) return;

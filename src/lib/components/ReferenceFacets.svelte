@@ -106,6 +106,13 @@
 		return tags;
 	});
 
+	/* Selected keywords are pinned into the list whether or not they match the
+	   search, so count only the matches actually shown against all matches. */
+	let shownMatchCount = $derived.by(() => {
+		const matching = new Set(matchingTags);
+		return visibleTags.filter((tag) => matching.has(tag)).length;
+	});
+
 	// The page renders one facets panel (sidebar and sheet are the same tree).
 	const searchInputId = 'reference-facets-search';
 	const sortInputId = 'reference-facets-sort';
@@ -219,7 +226,7 @@
 									type="search"
 									placeholder="Search all keywords..."
 									bind:value={keywordSearch}
-									class="facets-text-input facets-text-input--sm w-full py-1.5 pr-3 pl-8 text-xs"
+									class="facets-text-input facets-text-input--sm w-full py-1.5 pr-3 pl-[2rem] text-xs"
 								/>
 							</div>
 						</div>
@@ -238,8 +245,13 @@
 						<p class="text-subtle-ink text-xs" aria-live="polite">
 							{#if keywordSearch.trim()}
 								{#if matchingTags.length > 0}
-									Showing {visibleTags.length} of {matchingTags.length} matching keywords. Refine the
-									search to narrow the list.
+									{#if shownMatchCount < matchingTags.length}
+										Showing {shownMatchCount} of {matchingTags.length} matching keywords. Refine the search
+										to narrow the list.
+									{:else}
+										Showing all {matchingTags.length} matching
+										{matchingTags.length === 1 ? 'keyword' : 'keywords'}.
+									{/if}
 								{:else}
 									No additional keywords match this search.
 								{/if}

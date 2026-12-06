@@ -40,23 +40,11 @@
 
 		type: 'article',
 
-		keywords: [
-			'Position Paper',
+		// Same author list as citation_author and the ScholarlyArticle JSON-LD;
+		// without it, the author meta tags fell back to the two conveners.
+		authors: [...positionPaperMeta.authors],
 
-			'ZMO Programmatic Texts',
-
-			'Open Access',
-
-			'Digital Humanities',
-
-			'AI',
-
-			'African Studies',
-
-			'Policy Recommendations',
-
-			'Research Framework'
-		]
+		keywords: ['Position Paper', 'ZMO Programmatic Texts', ...positionPaperMeta.keywords]
 	});
 
 	const webPageJsonLd = createWebPageJsonLd({

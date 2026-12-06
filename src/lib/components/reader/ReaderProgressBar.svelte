@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { portal } from '#lib/utils/portal';
+
 	interface Props {
 		/** The scrollable element whose progress we track — usually the prose container. */
 		target: HTMLElement | null;
@@ -46,7 +48,10 @@
 	Decorative. It was previously a role="progressbar" whose aria-valuenow
 	changed on every scroll tick, which some screen readers announce
 	continuously; the position is already conveyed by the document itself.
+
+	Portalled to <body>: inside <main>'s stacking context (z-index 10) it sat
+	beneath the sticky site header however high its own z-index.
 -->
-<div class="reader-progress-bar" aria-hidden="true">
+<div class="reader-progress-bar" aria-hidden="true" use:portal>
 	<div class="reader-progress-bar__fill" style:--progress="{progress * 100}%"></div>
 </div>

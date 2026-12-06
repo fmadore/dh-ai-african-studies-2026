@@ -69,9 +69,9 @@
 				<div class="empty-state__icon">
 					<CameraPhotoOutline class="size-icon-lg" />
 				</div>
-				<h2 class="heading-sub">Coming Soon</h2>
+				<h2 class="heading-sub">No photos found</h2>
 				<p class="body-text-muted mx-auto max-w-md">
-					Photos from the workshop will be added here shortly.
+					The workshop photos are missing from this build of the site.
 				</p>
 			</div>
 		{/if}

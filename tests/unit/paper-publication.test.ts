@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { paperPublicationDate, positionPaperMeta } from '#lib/data/position-paper-meta';
 import { formatLongDate } from '#lib/utils/formatters';
 import { createScholarlyMeta, createScholarlyArticleJsonLd } from '#lib/utils/seo';
+import { paperScholarlyOptions } from '#lib/utils/paper-scholarly';
 
 it('exports the published issue and pagination without advertising an unavailable PDF', () => {
 	const options = { ...positionPaperMeta, abstractUrl: 'https://example.org/position-paper' };
@@ -46,7 +47,21 @@ it('prints the publication date as a calendar date in any time zone', () => {
 			expect(formatLongDate(paperPublicationDate)).toBe('9 September 2026');
 		}
 	} finally {
-		process.env.TZ = zone;
+		// Assigning undefined would store the string "undefined".
+		if (zone === undefined) delete process.env.TZ;
+		else process.env.TZ = zone;
 	}
 	expect(positionPaperMeta.publicationDate).toBe(paperPublicationDate);
+});
+
+it('advertises citation_pdf_url only once the PDF is available', () => {
+	const urls = { abstractUrl: 'https://example.org/position-paper' };
+	const pdfUrl = (meta: typeof positionPaperMeta) =>
+		createScholarlyMeta(paperScholarlyOptions(meta, urls)).find(
+			(tag) => tag.name === 'citation_pdf_url'
+		)?.content;
+	expect(pdfUrl({ ...positionPaperMeta, pdfAvailable: false })).toBeUndefined();
+	expect(pdfUrl({ ...positionPaperMeta, pdfAvailable: true })).toMatch(
+		/^https:\/\/.+\/documents\/position-paper\.pdf$/
+	);
 });

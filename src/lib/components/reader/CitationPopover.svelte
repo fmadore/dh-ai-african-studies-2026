@@ -45,7 +45,15 @@
 		// document is gone by the time the browser runs the queued scroll-to-
 		// fragment task. Doing this in a rAF callback instead would strand the
 		// jump whenever frames are not being produced, as in a background tab.
-		window.location.hash = id;
+		//
+		// Assigning the hash the page already has is a no-op, so a second jump to
+		// the same entry (after scrolling away) scrolls explicitly; the entry is
+		// still `:target`, so the highlight holds.
+		if (window.location.hash === `#${id}`) {
+			document.getElementById(id)?.scrollIntoView({ block: 'start' });
+		} else {
+			window.location.hash = id;
+		}
 	}
 </script>
 

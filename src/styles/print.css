@@ -24,7 +24,6 @@
 		--text-muted: var(--color-gray-600);
 		--text-subtle: var(--color-gray-600);
 		--text-disabled: var(--color-gray-400);
-		--text-inverse: var(--color-gray-50);
 		--text-link: var(--color-secondary-700);
 		--text-link-hover: var(--color-secondary-800);
 		--text-accent: var(--color-secondary-700);
@@ -46,10 +45,6 @@
 		--accent: var(--color-secondary-600);
 		--accent-soft: var(--color-secondary-100);
 		--brand: var(--color-primary-600);
-		--brand-soft: var(--color-primary-50);
-		--warning: var(--color-warning-500);
-		--warning-soft: var(--color-warning-100);
-		--warning-on-soft: var(--color-warning-900);
 		--danger: var(--color-error-500);
 
 		--shadow-xs: 0 1px 2px 0 rgb(var(--shadow-tint) / 0.06);

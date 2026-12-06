@@ -23,6 +23,10 @@ from atomic_json import atomic_write_json  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / 'src/lib/data/references.json'
 MAX_RETRIES = 3
+# Zotero reading-status tags are workflow metadata, not subjects. Keep in step with
+# READING_STATUS_TAGS in src/lib/utils/references.ts; matched exactly, so a subject
+# such as "Lusophone Africa" survives.
+READING_STATUS_TAGS = frozenset({'Lu', 'Non lu', 'À lire', 'To read'})
 MAX_WAIT_SECONDS = 30
 
 
@@ -223,7 +227,7 @@ def merge_references(csl_data, zotero_data):
     for source in sorted(csl_data, key=csl_key):
         item = dict(source)
         data = metadata[csl_key(item)]
-        item['tags'] = sorted({tag['tag'] for tag in data['tags'] if tag['tag'] != 'Non lu'})
+        item['tags'] = sorted({tag['tag'] for tag in data['tags'] if tag['tag'] not in READING_STATUS_TAGS})
         doi = data.get('DOI') or item.get('DOI')
         url = data.get('url') or item.get('URL')
         if doi:

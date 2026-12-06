@@ -60,4 +60,12 @@ describe('reference filter state', () => {
 		filters.readFrom(new URLSearchParams());
 		expect(filters.key).toBe(initial);
 	});
+
+	it('drops repeated and empty facet values from a shared URL', () => {
+		const filters = new ReferenceFilterState();
+		filters.readFrom(new URLSearchParams('type=book&type=book&type=&tag=AI&tag=%20&tag=AI'));
+		expect(filters.selectedTypes).toEqual(['book']);
+		expect(filters.selectedTags).toEqual(['AI']);
+		expect(filters.activeCount).toBe(2);
+	});
 });

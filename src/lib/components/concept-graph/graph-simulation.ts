@@ -127,9 +127,14 @@ export async function createGraphSimulation(
 	const zoomBehavior = d3Zoom
 		.zoom<SVGSVGElement, unknown>()
 		.scaleExtent([0.05, 5])
-		.filter((event: Event) =>
-			event.type === 'wheel' ? (event as WheelEvent).ctrlKey || (event as WheelEvent).metaKey : true
-		)
+		.filter((event: Event) => {
+			if (event.type === 'wheel')
+				return (event as WheelEvent).ctrlKey || (event as WheelEvent).metaKey;
+			// d3-zoom's own default: no secondary or middle button, no Ctrl-click
+			// (a right click on macOS), which would otherwise start a pan.
+			const { button = 0, ctrlKey = false } = event as MouseEvent;
+			return button === 0 && !ctrlKey;
+		})
 		.on('zoom', ({ transform, sourceEvent }: D3ZoomEvent<SVGSVGElement, unknown>) =>
 			options.onZoom({ x: transform.x, y: transform.y, k: transform.k }, Boolean(sourceEvent))
 		);
@@ -139,23 +144,39 @@ export async function createGraphSimulation(
 	const nodesById = new Map(nodes.map((n) => [n.id, n]));
 	const nodeOf = (el: SVGGElement) => nodesById.get(el.getAttribute('data-node-id') ?? '');
 
+	// A press only becomes a drag once the pointer moves a few pixels, so a
+	// plain click (select) neither reheats the layout nor stops the view
+	// refitting on resize.
+	const DRAG_THRESHOLD = 4; // CSS pixels
+	const moving = new Set<ConceptNode>();
+	const pressedAt = new Map<ConceptNode, { x: number; y: number }>();
+	const pointer = (event: DragEvent) => {
+		const source = event.sourceEvent as MouseEvent | TouchEvent;
+		const point = 'changedTouches' in source ? source.changedTouches[0] : source;
+		return { x: point?.clientX ?? 0, y: point?.clientY ?? 0 };
+	};
 	const dragBehavior = d3Drag
 		.drag<SVGGElement, unknown, DragSubject>()
+		.clickDistance(DRAG_THRESHOLD)
 		.subject(function () {
 			const node = nodeOf(this);
 			return node ? { x: node.x, y: node.y } : { x: 0, y: 0 };
 		})
 		.on('start', function (event: DragEvent) {
 			const node = nodeOf(this);
-			if (!node) return;
-			if (!event.active && !reducedMotion) simulation.alphaTarget(0.3).restart();
-			node.fx = node.x;
-			node.fy = node.y;
-			options.onDrag(node);
+			if (node) pressedAt.set(node, pointer(event));
 		})
 		.on('drag', function (event: DragEvent) {
 			const node = nodeOf(this);
 			if (!node) return;
+			if (!moving.has(node)) {
+				const start = pressedAt.get(node);
+				const now = pointer(event);
+				if (start && Math.hypot(now.x - start.x, now.y - start.y) < DRAG_THRESHOLD) return;
+				if (moving.size === 0 && !reducedMotion) simulation.alphaTarget(0.3).restart();
+				moving.add(node);
+				options.onDrag(node);
+			}
 			node.fx = event.x;
 			node.fy = event.y;
 			if (reducedMotion) {
@@ -164,10 +185,12 @@ export async function createGraphSimulation(
 				options.onTick();
 			}
 		})
-		.on('end', function (event: DragEvent) {
+		.on('end', function () {
 			const node = nodeOf(this);
 			if (!node) return;
-			if (!event.active) simulation.alphaTarget(0);
+			pressedAt.delete(node);
+			if (!moving.delete(node)) return;
+			if (moving.size === 0) simulation.alphaTarget(0);
 			node.fx = null;
 			node.fy = null;
 			options.onDrag(null);
