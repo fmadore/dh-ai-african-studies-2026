@@ -42,7 +42,7 @@ Requires `ZOTERO_API_KEY` in `.env` (see `.env.example`) or the environment. Run
 
 `python3` (`python` on Windows); set `PYTHON` to use another interpreter.
 
-**Discover new references (ACL Anthology + arXiv):** run the `discover-references`
+**Discover new references (ACL Anthology + arXiv + OpenAlex):** run the `discover-references`
 
 skill (`.claude/skills/`). `npm run discover:references -- harvest` collects papers
 
@@ -58,7 +58,9 @@ go to Zotero as generated CSL-JSON, never BibTeX (Zotero's BibTeX import cuts ab
 
 at `{\%}`) or arXiv URLs (arXiv throttles Zotero's fetch). ACL versions win over arXiv
 
-preprints. The
+preprints and OpenAlex copies. OpenAlex (keyless, generic User-Agent: never add a key or
+
+contact address) brings DH journals, Africanist journals, books and chapters. The
 
 site reads only the parent collection, so nothing is published until the user moves an
 
