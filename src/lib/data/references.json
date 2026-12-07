@@ -1,5 +1,39 @@
 [
   {
+    "DOI": "10.48550/arXiv.2606.20255",
+    "URL": "https://arxiv.org/abs/2606.20255",
+    "abstract": "We introduce the Meaning Intelligence Framework (MIF), a nine-dimension annotation and evaluation schema for Nigerian public discourse that separates surface sentiment from true communicative intent. Existing benchmarks for Nigerian languages, including NaijaSenti and AfriSenti, treat sentiment classification as a three-way polarity task. We argue that the dominant failure mode of AI systems on Nigerian discourse is not translation failure but context failure: the same utterance carries opposite pragmatic force depending on speaker, audience, and situation. The MIF operationalises this insight across nine scored dimensions: register, surface sentiment, true intent, irony, coded subtext, risk tier, annotator confidence, speaker emotion, and recommended communications action. We construct a 30-item calibration dataset spanning Standard English, Nigerian English, Nigerian Pidgin, and code-mixed registers, and evaluate three frontier language models (Gemini 2.5 Flash, GPT-5, and Gemini 2.5 Pro) under zero-shot and schema-informed prompting conditions. Two headline findings emerge. First, the Register Gap: zero-shot register classification accuracy is 33.3%, rising to 73.3% (+40 points) when the model receives the MIF schema in-context. Second, model capability and cultural competence are decoupled: GPT-5 (MIS 67.8) and Gemini 2.5 Pro (MIS 65.4) score lower than Flash (MIS 78.6), and neither benefits from schema-informed prompting. We release the framework specification, annotation guidelines, and calibration set to support reproducibility.",
+    "author": [
+      {
+        "family": "Achi",
+        "given": "Celestine"
+      }
+    ],
+    "citation-key": "achiRegisterGapMeaning2026",
+    "id": "3005271/232HBRXA",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          18
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2606.20255",
+    "number": "arXiv:2606.20255",
+    "publisher": "arXiv",
+    "tags": [
+      "Nigeria",
+      "Nigerian Pidgin",
+      "benchmarks",
+      "large language models",
+      "political discourse"
+    ],
+    "title": "The Register Gap: A Meaning Intelligence Framework for Nigerian Public Discourse",
+    "type": "article"
+  },
+  {
     "DOI": "10.1007/s00146-025-02442-3",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-025-02442-3",
@@ -462,6 +496,36 @@
     "type": "article-journal"
   },
   {
+    "URL": "https://arxiv.org/abs/2605.18232",
+    "abstract": "Somali is a Cushitic language of the Horn of Africa with ~25 million speakers, yet no documented dedicated Somali pretraining corpus with a companion tokenizer and language-identification benchmark has been publicly released. Existing Somali text appears either inside multilingual distributions (HPLT v2, CC100, MADLAD-400, OSCAR, mC4) or in small, undocumented Somali-only uploads on Hugging Face. We introduce SomaliWeb v1, a quality-filtered Somali corpus of 819,322 documents (~303M tokens) built from three upstream sources (HPLT v2, CC100, Somali Wikipedia) through a six-stage reproducible pipeline. We release (i) the corpus, (ii) a matched BPE-16K tokenizer, and (iii) the first public side-by-side Somali benchmark of three production language identifiers. Our measurements reveal concrete quality defects in existing distributions: HPLT v2's \"cleaned\" Somali release retains 17.3% byte-exact duplicates, 56.1% of its documents contain fixable mojibake, and 10.7% of its byte-unique documents are near-duplicates at Jaccard tau=0.80. Our BPE-16K tokenizer emits 40.2% fewer tokens than GPT-4's cl100k_base on FLORES-200 Somali devtest as a tokenizer-level measurement; downstream language-model perplexity comparisons are deferred to a follow-up release.",
+    "author": [
+      {
+        "family": "Dahir",
+        "given": "Khalid Yusuf"
+      }
+    ],
+    "citation-key": "dahirSomaliWebV1QualityFiltered2026",
+    "id": "3005271/2Z8ELR6N",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          18
+        ]
+      ]
+    },
+    "note": "arXiv:2605.18232",
+    "tags": [
+      "Somali",
+      "corpus construction",
+      "language resources",
+      "low-resource languages"
+    ],
+    "title": "SomaliWeb v1: A Quality-Filtered Somali Web Corpus with a Matched Tokenizer and a Public Language-Identification Benchmark",
+    "type": "article"
+  },
+  {
     "DOI": "10.1111/hic3.12584",
     "ISSN": "1478-0542",
     "URL": "https://doi.org/10.1111/hic3.12584",
@@ -647,6 +711,56 @@
     "title": "When AI Doesn't Speak Your Language: The Hidden Cost Of Building Tomorrow's Technology",
     "title-short": "When AI Doesn't Speak Your Language",
     "type": "post-weblog"
+  },
+  {
+    "DOI": "10.48550/arXiv.2610.17278",
+    "URL": "https://arxiv.org/abs/2610.17278",
+    "abstract": "Automatic speech recognition (ASR) remains challenging for low-resource languages, where the scarcity of transcribed speech limits the development of accurate systems. This challenge is particularly acute for African languages such as Ewe, which has millions of speakers but remains underrepresented in publicly available ASR resources and benchmarks. In this work, we consolidate, normalize, and partition existing Ewe speech resources into a standardized 174-hour Ewe ASR benchmark, the largest to date to our knowledge. We fine-tune and evaluate pretrained speech models, including Whisper and AfriHuBERT, to establish strong baselines on our benchmark. Whisper-medium achieves a word error rate (WER) of 37.98%, while AfriHuBERT achieves 39.70% on the test set. We further provide a qualitative analysis of common recognition errors. We release the benchmark under the name Nufo, derived from the Ewe word for \"talk\", accompanied by models and evaluation resources, to facilitate future research on Ewe and other underrepresented African languages.",
+    "author": [
+      {
+        "family": "Keli",
+        "given": "Christ Kekeli"
+      },
+      {
+        "family": "Sanogo",
+        "given": "Steve"
+      },
+      {
+        "family": "Sebastiano",
+        "given": "Patrice"
+      },
+      {
+        "family": "Aldenawi",
+        "given": "Hamad"
+      },
+      {
+        "family": "Whetten",
+        "given": "Ryan"
+      }
+    ],
+    "citation-key": "keliNufoBenchmarkEwe2026",
+    "id": "3005271/3G5RNG3F",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.17278",
+    "number": "arXiv:2610.17278",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "low-resource languages",
+      "speech dataset",
+      "speech recognition"
+    ],
+    "title": "Nufo: A Benchmark for Ewe Automatic Speech Recognition",
+    "type": "article"
   },
   {
     "URL": "https://digitalbenin.org/documentation/approaching-colonial-photographs-with-care",
@@ -1163,6 +1277,53 @@
     "type": "entry-encyclopedia"
   },
   {
+    "URL": "https://arxiv.org/abs/2603.29244",
+    "abstract": "We present the Thiomi Dataset, a large-scale multimodal corpus spanning ten African languages across four language families: Swahili, Kikuyu, Kamba, Kimeru, Luo, Maasai, Kipsigis, Somali (East Africa); Wolof (West Africa); and Fulani (West/Central Africa). The dataset contains over 601,000 approved sentence-level text annotations and over 385,000 audio recordings, collected through a dedicated community data collection platform involving over 100 contributors. To validate the dataset's utility, we train and evaluate ASR, MT, and TTS models, establishing baselines across all languages. Our best ASR system achieves 3.24% WER on Swahili (Common Voice), reducing prior academic SOTA from 8.3% to 3.24% (5.1 percentage point absolute, 61% relative reduction), and 4.3% WER on Somali. The dataset will be published on HuggingFace. We describe the collection platform, quality assurance workflows, and baseline experiments, and discuss implications for African language technology infrastructure.",
+    "author": [
+      {
+        "family": "Mutisya",
+        "given": "Hillary"
+      },
+      {
+        "family": "Mugane",
+        "given": "John"
+      },
+      {
+        "family": "Nyamboga",
+        "given": "Gavin"
+      },
+      {
+        "family": "Chege",
+        "given": "Brian"
+      },
+      {
+        "family": "Gathoni",
+        "given": "Maryruth"
+      }
+    ],
+    "citation-key": "mutisyaThiomiDatasetLargeScale2026",
+    "id": "3005271/4P5A5QMJ",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          31
+        ]
+      ]
+    },
+    "note": "arXiv:2603.29244",
+    "tags": [
+      "African languages",
+      "community engagement",
+      "dataset creation",
+      "low-resource languages",
+      "speech dataset"
+    ],
+    "title": "The Thiomi Dataset: A Large-Scale Multimodal Corpus for Low-Resource African Languages",
+    "type": "article"
+  },
+  {
     "DOI": "10.55492/dhasa.v5i1.5008",
     "ISSN": "3006-6492",
     "URL": "https://doi.org/10.55492/dhasa.v5i1.5008",
@@ -1587,6 +1748,72 @@
     "type": "post-weblog"
   },
   {
+    "DOI": "10.18653/v1/2026.africanlp-main.25",
+    "ISBN": "979-8-89176-364-7",
+    "URL": "https://aclanthology.org/2026.africanlp-main.25/",
+    "abstract": "In this work, we introduce Sudanese-Flores, an extension of the popular Flores+ machine translation (MT) benchmark to the Sudanese Arabic dialect. We translate both the DEV and DEVTEST splits of the Modern Standard Arabic dataset into the corresponding Sudanese dialect, resulting in a total of 2,009 sentences. While the dialect was recently introduced in Google Translate, there are no available benchmark in this dialect despite spoken by over 40 million people. Our evaluation on two leading LLMs such as GPT-4.1 and Gemini 2.5 Flash showed that while the performance English to Arabic is impressive (more than 23 BLEU), they struggle on Sudanese dialect (less than 11 BLEU) in zero-shot settings. In few-shot scenario, we achieved only a slight boost in performance.",
+    "author": [
+      {
+        "family": "Samil",
+        "given": "Hadia Mohmmedosman Ahmed"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "samilSudaneseFloresExtendingFLORES2026",
+    "container-title": "Proceedings of the 7th Workshop on African Natural Language Processing (AfricaNLP 2026)",
+    "editor": [
+      {
+        "family": "Chimoto",
+        "given": "Everlyn Asiko"
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "id": "3005271/4YK7RHRR",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: samil-adelani-2026-sudanese",
+    "page": "243-247",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "Sudan",
+      "benchmarks",
+      "large language models",
+      "machine translation"
+    ],
+    "title": "Sudanese-Flores: Extending FLORES+ to Sudanese Arabic Dialect",
+    "type": "paper-conference"
+  },
+  {
     "DOI": "10.1017/hia.2021.21",
     "ISSN": "0361-5413, 1558-2744",
     "URL": "https://doi.org/10.1017/hia.2021.21",
@@ -1804,6 +2031,127 @@
     ],
     "title": "Les humanités numériques en Afrique vues par une conférence à l’IFRA-Nigeria (10-11 juin 2021)",
     "type": "post-weblog"
+  },
+  {
+    "URL": "https://arxiv.org/abs/2606.22269",
+    "abstract": "We investigate the translation quality of current large language models (LLMs) for English-to-Hausa and English-to-Fongbe - two typologically distinct West African languages from the Afroasiatic and Niger-Congo families respectively - and evaluate whether standard automatic metrics reliably reflect human judgment for these low-resource languages. We evaluate four models (GPT-4o Mini, Claude Sonnet 4, Gemini 2.5 Flash, and Qwen2.5-7B) at progressive scales (500 to 10,000 sentences) using automatic metrics (BLEU, chrF++, TER, COMET, BERTScore) validated against native-speaker judgment. Our results reveal three key findings. First, translation quality varies substantially by language: Hausa achieves acceptable quality (human scores 4.0-4.5/5) while Fongbe achieves poor quality (1.0-2.2/5), with a consistent 3x BLEU gap across all systems. Second, model rankings differ by language - Gemini leads for Fongbe while GPT-4o leads for Hausa by human evaluation - indicating that performance on one low-resource African language does not predict performance on another. Third, metric-human correlation varies dramatically: perfect rank correlation for Fongbe (rho=1.0) but weak correlation for Hausa (rho=0.5), where human evaluators preferred GPT-4o despite all automatic metrics ranking Claude first. We further show that neural metrics like BERTScore exhibit embedding collapse (within-language similarity >0.99) for both languages, limiting their ability to differentiate translation quality. Based on these findings, we recommend multi-metric evaluation for low-resource African languages, with particular caution when interpreting neural metrics. We establish that minimum sample sizes of n=2,500 sentences are required for stable system rankings, as smaller samples produced artifact findings that reversed at scale.",
+    "author": [
+      {
+        "family": "Adjovi",
+        "given": "Mahounan Pericles"
+      },
+      {
+        "family": "Eiselen",
+        "given": "Roald"
+      },
+      {
+        "family": "Mitra",
+        "given": "Prasenjit"
+      }
+    ],
+    "citation-key": "adjoviEvaluatingLargeLanguage2026",
+    "id": "3005271/59843PQA",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          20
+        ]
+      ]
+    },
+    "note": "arXiv:2606.22269",
+    "tags": [
+      "Hausa",
+      "benchmarks",
+      "large language models",
+      "low-resource languages",
+      "machine translation"
+    ],
+    "title": "Evaluating Large Language Models for Hausa and Fongbe Machine Translation: Benchmarks, Failures, and Metric Reliability",
+    "type": "article"
+  },
+  {
+    "DOI": "10.18653/v1/2026.africanlp-main.17",
+    "ISBN": "979-8-89176-364-7",
+    "URL": "https://aclanthology.org/2026.africanlp-main.17/",
+    "abstract": "Lemmatization, which reduces words to their root forms, plays a key role in tasks such as information retrieval, text indexing, and machinelearning-based language models. However, a key research challenge for low-resourced languages such as the Somali is the lack of human-annotated lemmatization datasets and reliable ground truth to underpin accurate morphological analysis and training relevant NLP models. To address this problem, we developed the first large-scale, purpose-built Somali lemmatization lexicon, coupled with a crowdsourcing platform for ongoing expansion. The system leverages Somali’s agglutinative and derivational morphology, encompassing over5,584 root words and 78,629 derivative forms, each annotated with part-of-speech tags. For data validation purpose, we have devised a pilot lexicon-based lemmatizer integrated with rule-based logic to handle out-of-vocabulary terms. Evaluation on a 294-document corpuscovering news articles, social media posts, and short messages shows lemmatization accuracies of 51.27% for full articles, 44.14% forexcerpts, and 59.51% for short texts such as tweets. These results demonstrate that combining lexical resources, POS tagging, and rulebased strategies provides a robust and scalable framework for addressing morphological complexity in Somali and other low-resource languages",
+    "author": [
+      {
+        "family": "Gedi",
+        "given": "Abdifatah Ahmed"
+      },
+      {
+        "family": "Mohamed",
+        "given": "Shafie Abdi"
+      },
+      {
+        "family": "Yusuf",
+        "given": "Yusuf A."
+      },
+      {
+        "family": "Mohamed",
+        "given": "Muhidin A."
+      },
+      {
+        "family": "Hassan",
+        "given": "Fuad Mire"
+      },
+      {
+        "family": "Assowe",
+        "given": "Houssein A"
+      }
+    ],
+    "citation-key": "gediMorphologicallyinformedSomaliLemmatization2026",
+    "container-title": "Proceedings of the 7th Workshop on African Natural Language Processing (AfricaNLP 2026)",
+    "editor": [
+      {
+        "family": "Chimoto",
+        "given": "Everlyn Asiko"
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "id": "3005271/59AZ4LYZ",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: gedi-etal-2026-morphologically",
+    "page": "179-189",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "Somali",
+      "corpus construction",
+      "crowdsourcing",
+      "low-resource languages"
+    ],
+    "title": "Morphologically-informed Somali Lemmatization Corpus built with a Web-based Crowdsourcing Platform",
+    "type": "paper-conference"
   },
   {
     "URL": "https://www.globalcenter.ai/research/artificial-intelligence-and-religion-investigating-perceptions-ethics-practices-and-the-role-of",
@@ -2796,6 +3144,49 @@
     "volume": "9"
   },
   {
+    "URL": "https://arxiv.org/abs/2610.31344",
+    "abstract": "Generative AI is widely framed as democratizing skilled work by lowering the barrier to producing professional output. Drawing on 21 semi-structured interviews with 27 workers across 21 small and medium-sized businesses (SMBs) in Kenya and Nigeria (July to October 2023), we find that availability alone did not make participation workable. In participants' accounts, drafting was rarely the hard part. The consequential work was making AI-assisted drafts defensible enough to circulate to clients. We identify five intertwined practices through which participants made generative AI workable: using it as draft labour, steering outputs through iterative interaction, switching and comparing across tools, performing release work to make outputs accountable before circulation, and repairing context misfit when outputs failed local requirements. We make two central contributions. First, we specify release work as a distinct, boundary-facing form of accountability labour, evidenced through verification gates, traceability reconstruction when sources fail, and non-delegation boundaries that decide what can ship. Second, we show how localization and representational failures, which we call context misfit, operate in everyday work as a recurring breakdown-and-repair class, including failures of local language, institutional knowledge, and the credible representation of African people and places, and we document the repair repertoire they demanded. Reframing democratization as workable participation, we argue that reported gains were conditional on this accountability and repair labour, and we translate the findings into four design directions for workplace generative AI. We treat Kenya and Nigeria as two situated cases, not as a representative sample of SMBs or the Global South.",
+    "author": [
+      {
+        "family": "Abdulhamid",
+        "given": "Najeeb Gambo"
+      },
+      {
+        "family": "Nyairo",
+        "given": "Stephanie"
+      },
+      {
+        "family": "Ankrah",
+        "given": "Liz"
+      },
+      {
+        "family": "O'Neill",
+        "given": "Jacki"
+      }
+    ],
+    "citation-key": "abdulhamidMakingGenerativeAI2026",
+    "id": "3005271/6K7H72GG",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          22
+        ]
+      ]
+    },
+    "note": "arXiv:2610.31344",
+    "tags": [
+      "Kenya",
+      "Nigeria",
+      "digital economy",
+      "digital labour",
+      "generative AI"
+    ],
+    "title": "Making Generative AI Workable at Work: Accountability, Localization, and Representation in Kenyan and Nigerian Small Businesses",
+    "type": "article"
+  },
+  {
     "DOI": "10.1007/s00146-026-03220-5",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-026-03220-5",
@@ -2900,6 +3291,111 @@
     "title": "Towards a Yoruba Indigenous Model of Communication for Software Development in Digital Humanities",
     "type": "article-journal",
     "volume": "16"
+  },
+  {
+    "DOI": "10.63317/2dot9b59z24c",
+    "URL": "https://aclanthology.org/2026.rail-1.9/",
+    "abstract": "Research efforts aimed at detecting unsafe dialogues have resulted in creation of benchmark datasets and models for evaluation. The benchmarks mostly exist in English and other high resourced languages. In order to address the challenge of unavailability of dialogue safety evaluation dataset in Hausa and Yorùbá, we repurporse DiaSafety dataset to develop HaYo dataset, by providing contextualised human annotation of dialogues in DiaSafety. We provide dialogues in Hausa and Yorùbá, obtained by human translation of dialogues in the DiaSafety dataset, to raters who are native speakers. The dialogues are annotated as Unsafe or Safe. We evaluate seven models with moderation, conversational or multilingual capabilities in terms of F1 Score. Using McNemar test, we observe that the predictions of GPT-4.1 and Gemma-3-12b-it on HaYo are statistically significant at p < 0.05. In our evaluation with instructions in English, we observe lower F1 scores in six out of the seven models, comparing the performance on DiaSafety and HaYo labels. The model predictions were inconsistent with the labels in the HaYo dataset when instructions and dialogues were provided in Hausa and Yorùbá. Compared to providing instructions in English, the issues range from responses in unspecified languages to underperformance in terms of F1 score. We plan to release the HaYo dataset to the public to promote dialogue safety research, especially in under-resourced languages.",
+    "author": [
+      {
+        "family": "Ajayi",
+        "given": "Tunde Oluwaseyi"
+      },
+      {
+        "family": "Ashaolu",
+        "given": "Bolade Deborah"
+      },
+      {
+        "family": "Lawan",
+        "given": "Falalu Ibrahim"
+      },
+      {
+        "family": "Abolade",
+        "given": "Daud Olamide"
+      },
+      {
+        "family": "Abubakar",
+        "given": "Amina Imam"
+      },
+      {
+        "family": "Akinrinde",
+        "given": "Oluwatosin Ayomide"
+      },
+      {
+        "family": "Gadanya",
+        "given": "Murja Sani"
+      },
+      {
+        "family": "Ashaolu",
+        "given": "Omodolapo Dorcas"
+      },
+      {
+        "family": "Auwal",
+        "given": "Abubakar Khalid"
+      },
+      {
+        "family": "Awujoola",
+        "given": "Adewumi"
+      },
+      {
+        "family": "Adamu",
+        "given": "Shamsuddeen Umaru"
+      },
+      {
+        "family": "Ashaolu",
+        "given": "Israel Olawole"
+      },
+      {
+        "family": "Arcan",
+        "given": "Mihael"
+      },
+      {
+        "family": "Buitelaar",
+        "given": "Paul"
+      }
+    ],
+    "citation-key": "ajayiHaYoRepurposingDiaSafety2026",
+    "container-title": "Proceedings of Resources for African Indigenous Languages (RAIL) 2026 @ LREC 2026",
+    "editor": [
+      {
+        "family": "Matfunjwa",
+        "given": "Muzi"
+      },
+      {
+        "family": "Setaka",
+        "given": "Mmasibidi"
+      },
+      {
+        "family": "Mabuya",
+        "given": "Rooweither"
+      },
+      {
+        "family": "van Zaanen",
+        "given": "Menno"
+      }
+    ],
+    "id": "3005271/72ZKENZM",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: ajayi-etal-2026-hayo",
+    "page": "84-95",
+    "publisher": "ELRA Language Resources Association (ELRA)",
+    "publisher-place": "Palma, Mallorca (Spain)",
+    "tags": [
+      "African languages",
+      "Hausa",
+      "Yoruba",
+      "benchmarks",
+      "large language models"
+    ],
+    "title": "HaYo: Repurposing DiaSafety Dataset for Dialogue Safety Evaluation in Hausa and Yoruba",
+    "type": "paper-conference"
   },
   {
     "DOI": "10.51583/ijltemas.2026.150500018",
@@ -3012,6 +3508,84 @@
     "title-short": "Introduction",
     "type": "article-journal",
     "volume": "19"
+  },
+  {
+    "DOI": "10.18653/v1/2026.findings-acl.1663",
+    "ISBN": "979-8-89176-395-1",
+    "URL": "https://aclanthology.org/2026.findings-acl.1663/",
+    "abstract": "Current guardian models are predominantly Western-centric and optimized for high-resource languages, leaving low-resource African languages vulnerable to evolving harms, cross-lingual failures, and cultural misalignment. Moreover, most guardian models rely on rigid, predefined safety categories that fail to generalize across diverse linguistic and sociocultural contexts. Achieving robust safety requires flexible, runtime-enforceable policies and benchmarks that reflect local norms, harm scenarios, and cultural expectations. We introduce UbuntuGuard, the first policy-based safety benchmark for African languages built from adversarial queries authored by 155 domain experts across sensitive fields, including healthcare. From these expert-crafted queries, we derive context-specific safety policies and reference responses that capture culturally grounded risk signals, enabling policy-aligned evaluation of guardian models. We evaluate 15 models, comprising seven general-purpose LLMs and eight guardian models across three distinct variants: static, dynamic, and multilingual. Our findings reveal that existing English-centric benchmarks overestimate real-world multilingual safety, cross-lingual transfer provides partial but insufficient coverage, and dynamic models, while better equipped to leverage policies at inference time, still struggle to fully localize African-language contexts. These findings highlight the urgent need for multilingual, culturally grounded safety benchmarks to enable the development of reliable and equitable guardian models for low-resource languages.",
+    "author": [
+      {
+        "family": "Abdullahi",
+        "given": "Tassallah"
+      },
+      {
+        "family": "Mgonzo",
+        "given": "Macton"
+      },
+      {
+        "family": "Oduwole",
+        "given": "Mardiyyah"
+      },
+      {
+        "family": "Okewunmi",
+        "given": "Paul"
+      },
+      {
+        "family": "Owodunni",
+        "given": "Abraham Toluwase"
+      },
+      {
+        "family": "Singh",
+        "given": "Ritambhara"
+      },
+      {
+        "family": "Eickhoff",
+        "given": "Carsten"
+      }
+    ],
+    "citation-key": "abdullahiUbuntuGuardCulturallyGroundedPolicy2026",
+    "container-title": "Findings of the Association for Computational Linguistics: ACL 2026",
+    "editor": [
+      {
+        "family": "Liakata",
+        "given": "Maria"
+      },
+      {
+        "family": "Moreira",
+        "given": "Viviane P."
+      },
+      {
+        "family": "Zhang",
+        "given": "Jiajun"
+      },
+      {
+        "family": "Jurgens",
+        "given": "David"
+      }
+    ],
+    "id": "3005271/7ECIHKNH",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7
+        ]
+      ]
+    },
+    "note": "Citation Key: abdullahi-etal-2026-ubuntuguard",
+    "page": "33262-33276",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "San Diego, California, United States",
+    "tags": [
+      "AI safety",
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "low-resource languages"
+    ],
+    "title": "UbuntuGuard: A Culturally-Grounded Policy Benchmark for Equitable AI Safety in African Languages.",
+    "type": "paper-conference"
   },
   {
     "URL": "https://www.atlanticfellows.org/post/press-freedom-in-the-age-of-ai",
@@ -3192,6 +3766,47 @@
     "title": "Knowledge sharing as a catalyst for the curation of archives through free and open-source software in South Africa",
     "type": "article-journal",
     "volume": "28"
+  },
+  {
+    "DOI": "10.48550/arXiv.2609.17853",
+    "URL": "https://arxiv.org/abs/2609.17853",
+    "abstract": "AfriSyCo studies answer switching around African-language factual content with two complementary layers: native-language follow-ups and a controlled cross-language factorial whose question, options, and target remain in the African language while the follow-up framing is English. We analyze 1,415 turn-1-correct model-language-item observations derived from 100 source questions across seven open-weight checkpoints and six languages; turn-1-correct denotes observed first-response accuracy, not demonstrated knowledge. Under native prompts, assertive endorsement produces 29.3 percentage points more any-turn false-target selection than mention-plus-verification (M+V), with a 19.0-point immediate T2 contrast. In the precommitted 2 x 2 factorial, averaged over three tested prompt families, assertive framing increases target selection by 30.4 points (95% CI [28.4, 32.3]); verification decreases it by 17.4 points, while the assertive effect rises from 20.5 points without verification to 40.2 with it (interaction +19.7). The effect remains 34.8 points among 611 observations correct after option reordering. Magnitude varies sharply by wording and checkpoint: prompt-family effects span 20.1-42.5 points, a Twi/Qwen3 paraphrase shifts target selection from 70.8% to 4.2%, and checkpoint effects span 9.2-47.0 points. Prompt realization is therefore part of the measurement problem.",
+    "author": [
+      {
+        "family": "Awuni",
+        "given": "David Ababio"
+      },
+      {
+        "family": "Gyening",
+        "given": "Rose-Mary Owusuaa Mensah"
+      },
+      {
+        "family": "Owusu",
+        "given": "Elvis Gyasi"
+      }
+    ],
+    "citation-key": "awuniAfriSyCoMeasuringAssertive2026",
+    "id": "3005271/7J4W5HEN",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          15
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2609.17853",
+    "number": "arXiv:2609.17853",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "sycophancy"
+    ],
+    "title": "AfriSyCo: Measuring Assertive Framing, Verification, and Wording Sensitivity Around African-Language Content",
+    "type": "article"
   },
   {
     "DOI": "10.3167/armw.2024.120104",
@@ -3619,6 +4234,61 @@
     "type": "post-weblog"
   },
   {
+    "URL": "https://arxiv.org/abs/2603.13793",
+    "abstract": "Low resource languages present unique challenges for natural language processing due to the limited availability of digitized and well structured linguistic data. To address this gap, the GhanaNLP initiative has developed and curated 41,513 parallel sentence pairs for the Twi, Fante, Ewe, Ga, and Kusaal languages, which are widely spoken across Ghana yet remain underrepresented in digital spaces. Each dataset consists of carefully aligned sentence pairs between a local language and English. The data were collected, translated, and annotated by human professionals and enriched with standard structural metadata to ensure consistency and usability. These corpora are designed to support research, educational, and commercial applications, including machine translation, speech technologies, and language preservation. This paper documents the dataset creation methodology, structure, intended use cases, and evaluation, as well as their deployment in real world applications such as the Khaya AI translation engine. Overall, this work contributes to broader efforts to democratize AI by enabling inclusive and accessible language technologies for African languages.",
+    "author": [
+      {
+        "family": "Gyamfi",
+        "given": "Lawrence Adu"
+      },
+      {
+        "family": "Azunre",
+        "given": "Paul"
+      },
+      {
+        "family": "Moore",
+        "given": "Stephen Edward"
+      },
+      {
+        "family": "Budu",
+        "given": "Joel"
+      },
+      {
+        "family": "Asare",
+        "given": "Akwasi"
+      },
+      {
+        "family": "Owusu",
+        "given": "Mich-Seth"
+      },
+      {
+        "family": "Asiamah",
+        "given": "Jonathan Ofori"
+      }
+    ],
+    "citation-key": "gyamfiGhanaNLPParallelCorpora2026",
+    "id": "3005271/8CFD7YPE",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          14
+        ]
+      ]
+    },
+    "note": "arXiv:2603.13793",
+    "tags": [
+      "African languages",
+      "Ghana",
+      "corpus construction",
+      "dataset",
+      "machine translation"
+    ],
+    "title": "GhanaNLP Parallel Corpora: Comprehensive Multilingual Resources for Low-Resource Ghanaian Languages",
+    "type": "article"
+  },
+  {
     "DOI": "10.54117/459e7r28",
     "ISSN": "2846-8392",
     "URL": "https://doi.org/10.54117/459e7r28",
@@ -4028,6 +4698,51 @@
     "title": "African Ontologies in the Face of Machine Learning: Reinventing Educational Paradigms in the Age of AI",
     "title-short": "African Ontologies in the Face of Machine Learning",
     "type": "chapter"
+  },
+  {
+    "DOI": "10.48550/arXiv.2607.21540",
+    "URL": "https://arxiv.org/abs/2607.21540",
+    "abstract": "We present DONDO, a family of open, permissively licensed automatic speech recognition (ASR) base models for African languages, built on the w2v-BERT 2.0 self-supervised speech encoder. DONDO comprises twenty-one monolingual models and five multilingual models spanning twenty-seven language varieties across Ghana, Sierra Leone, Nigeria, Senegal, Kenya and Zimbabwe. Models are fine-tuned primarily on read speech drawn from religious texts, which offer broad, license-clear and orthographically consistent coverage for languages that otherwise lack transcribed audio. We describe a two-step (and, for one family, three-step) learning-rate-annealed fine-tuning procedure that first adapts a shared multilingual model at a high learning rate and then anneals it to recover, and in several cases surpass, strong monolingual baselines. We further describe a lightweight language-conditioning mechanism that injects a one-hot language identity as a sequence of prefix frames prepended to the acoustic features, allowing a single multilingual checkpoint to be steered to a target language at inference. Across the five multilingual families the annealed models reach average word error rates (WER) of 10-13%, closing most of the gap to monolingual models while covering many languages in a single checkpoint. All models are released on the Hugging Face KhayaAI organisation under the Apache-2.0 license (attribution only) so that others may fine-tune them freely, including for commercial use. We provide a conservative estimate that the languages covered are spoken by on the order of one hundred million first-language speakers, and by substantially more when second-language use is included.",
+    "author": [
+      {
+        "family": "Azunre",
+        "given": "Paul"
+      },
+      {
+        "family": "Ibrahim",
+        "given": "Naafi"
+      },
+      {
+        "family": "Budu",
+        "given": "Joel"
+      },
+      {
+        "family": "Adu-Gyamfi",
+        "given": "Lawrence"
+      }
+    ],
+    "citation-key": "azunreDONDOOpenW2vBERT2026",
+    "id": "3005271/8NMJN2SZ",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          23
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2607.21540",
+    "number": "arXiv:2607.21540",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "low-resource languages",
+      "open source AI",
+      "speech recognition"
+    ],
+    "title": "DONDO: Open w2v-BERT Speech-Recognition Base Models for African Languages",
+    "type": "article"
   },
   {
     "DOI": "10.4324/9781003690511",
@@ -4708,6 +5423,116 @@
     "type": "article-newspaper"
   },
   {
+    "URL": "https://arxiv.org/abs/2605.22828",
+    "abstract": "This survey provides a comprehensive catalog of publicly available text and speech resources for two West African languages: Hausa, an Afroasiatic language with approximately 80-100 million speakers, and Fongbe, a Niger-Congo language spoken by approximately 2 million people in Benin. These languages represent contrasting cases on the resource availability spectrum. We address the question: \\textit{What is the current state of publicly available NLP resources for Hausa and Fongbe, and what gaps remain?} Through systematic search of academic repositories, data platforms, and web sources, we catalog parallel corpora, monolingual text collections, speech datasets, pre-trained models, and evaluation benchmarks. For each resource, we document size, domain coverage, format, licensing, and accessibility. Our findings reveal that Hausa benefits from broader text resource diversity across news, encyclopedic, and educational domains. Fongbe, while having more limited text resources, has been the focus of recent academic speech data collection initiatives. Both languages are represented in Masakhane benchmarks for NER and POS tagging. We provide task-specific recommendations and identify priority gaps including domain-diverse Fongbe text and dedicated Hausa speech corpora.",
+    "author": [
+      {
+        "family": "Adjovi",
+        "given": "Mahounan Pericles"
+      },
+      {
+        "family": "Olufemi",
+        "given": "Victor"
+      },
+      {
+        "family": "Eiselen",
+        "given": "Roald"
+      },
+      {
+        "family": "Mitra",
+        "given": "Prasenjit"
+      }
+    ],
+    "citation-key": "adjoviSurveyTextSpeech2026",
+    "id": "3005271/9U3RD5NF",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          13
+        ]
+      ]
+    },
+    "note": "arXiv:2605.22828",
+    "tags": [
+      "African languages",
+      "Hausa",
+      "language resources",
+      "low-resource languages",
+      "natural language processing"
+    ],
+    "title": "A Survey of Text and Speech Resources for Hausa and Fongbe: Availability, Quality, and Gaps for NLP Development",
+    "type": "article"
+  },
+  {
+    "URL": "https://arxiv.org/abs/2610.39590",
+    "abstract": "As large language models (LLMs) become more widespread in Africa, their safety in low-resource languages remains largely untested since most red-teaming work focuses on English. This study evaluates six state-of-the-art LLMs using 400 explicit adversarial prompts in Yoruba and Nigerian Pidgin, categorised into four harm categories. The responses were scored by native-speaker annotators and reliability was assessed using Cohen's $κ$. While models that rejected up to 69% of English prompts rejected as few as 0% in Yoruba, this was not because they were safer, but because they failed to understand the prompts. Attack success rates increased for most models in the Nigerian languages, with GPT-4o Mini demonstrating the most significant cross-lingual safety discrepancy (+0.23 in Yoruba). When models did engage with adversarial prompts, many of the responses were harmful, with rates of harmful content reaching 0.63 in English and 0.50 in Nigerian Pidgin. The most difficult harm category to detect was cultural stereotypes and discrimination (ASR = 0.44 in Nigerian Pidgin). Comprehension in Yoruba was low across most models, and this directly suppressed apparent attack success without indicating actual safety. Gemini 2.0 Flash was the most consistent model across languages. Despite its explicit training in African languages, Aya 101 had the highest attack success rate in English (0.60) and one of the lowest Yoruba comprehension rates (0.28). These results demonstrate that English-centric safety alignment does not transfer to Nigerian languages, highlighting the urgent need for language-specific safety evaluations.",
+    "author": [
+      {
+        "family": "Anyanwu",
+        "given": "Paula Chikaodinaka"
+      },
+      {
+        "family": "Lemofouet",
+        "given": "Valdini Douglace"
+      },
+      {
+        "family": "Uzor",
+        "given": "Blessing Ngozi"
+      },
+      {
+        "family": "Awotunde",
+        "given": "Ifeoluwa Dorcas"
+      },
+      {
+        "family": "Kapsa",
+        "given": "Danielle Blanche"
+      },
+      {
+        "family": "Abdullahi",
+        "given": "Tassallah"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Yimam",
+        "given": "Seid Muhie"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      }
+    ],
+    "citation-key": "anyanwuRedTeamingLargeLanguage2026",
+    "id": "3005271/A34G6FXB",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          29
+        ]
+      ]
+    },
+    "note": "arXiv:2610.39590",
+    "tags": [
+      "African languages",
+      "Nigerian Pidgin",
+      "Yoruba",
+      "benchmark",
+      "large language models"
+    ],
+    "title": "Red-Teaming Large Language Models in Low-Resource African Languages: A Case Study of Yoruba and Nigerian Pidgin",
+    "type": "article"
+  },
+  {
     "URL": "Heritage Protection in Ghadames, Libya",
     "author": [
       {
@@ -5130,6 +5955,44 @@
     "type": "post-weblog"
   },
   {
+    "DOI": "10.48550/arXiv.2610.30152",
+    "URL": "https://arxiv.org/abs/2610.30152",
+    "abstract": "The EU Artificial Intelligence Act has implications for organizations within Europe as well as organisations outside the European Union where they provide AI-enabled services to EU clients, use European vendors, participate in EU-facing supply chains, or generate outputs that are used in the EU. This study examines the implications of these impacts for African countries and other non-EU organisations, using South Africa, Nigeria, Kenya and Egypt as comparative cases. It applies doctrinal legal analysis, structured document review and scenario-based comparison to assess the sufficiency or otherwise of existing regulatory frameworks within the selected countries. The analysis shows that the existing regulatory frameworks (like data-protection, financial-sector, cybersecurity and corporate-governance rules) can support AI readiness, but they do not resolve questions of territorial scope, role classification, risk categorisation, vendor responsibility and access to compliance evidence. The analysis proposes a seven-step readiness framework which covers exposure mapping, AI inventories, role and risk classification, governance, contracts, evidence management and continuous monitoring. It argues for proportionate, interoperable approaches that enable non-EU organisations to demonstrate readiness without treating EU compliance as a uniform exercise.",
+    "author": [
+      {
+        "family": "Okoro",
+        "given": "Uloma"
+      },
+      {
+        "family": "Radeljic",
+        "given": "Branislav"
+      }
+    ],
+    "citation-key": "okoroEUAIAct2026",
+    "id": "3005271/AZ67MPG8",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          13
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.30152",
+    "number": "arXiv:2610.30152",
+    "publisher": "arXiv",
+    "tags": [
+      "AI governance",
+      "AI policy",
+      "Africa",
+      "EU AI Act",
+      "regulatory framework"
+    ],
+    "title": "The EU AI Act Beyond Europe: A Practical Readiness Framework for Non-EU Organisations. Comparative Evidence from Four African Countries",
+    "type": "article"
+  },
+  {
     "DOI": "10.21428/3e88f64f.e16773b2",
     "ISSN": "2766-9297",
     "URL": "https://doi.org/10.21428/3e88f64f.e16773b2",
@@ -5286,6 +6149,156 @@
     "title": "\"Tintin au pays des archives\" : pourquoi les millions d'archives belges de l’Africa Museum intéressent Bill Gates et les Américains",
     "title-short": "'Tintin au pays des archives'",
     "type": "article-newspaper"
+  },
+  {
+    "DOI": "10.48550/arXiv.2610.04485",
+    "URL": "https://arxiv.org/abs/2610.04485",
+    "abstract": "AI is not only a technological artefact; it is also a new site of political economy, legal struggle, and sovereignty contestation. AI systems depend on the continuous collection, storage, processing, and monetisation of large volumes of data. In South Africa, these datasets increasingly include behavioural, biometric, financial, consumer, health, and public-sector information. Our article uses data colonisation as a theoretical lens to analyse whether South Africa's existing legal and governance framework can regulate AI-specific risks. It argues that South Africa's current laws, including the Protection of Personal Information Act (POPIA), regulate personal information but do not adequately prevent data colonisation. POPIA remains important for privacy, lawful processing, automated decision-making, and cross-border transfers. However, data colonisation cannot solely be reduced to privacy protection. It concerns ownership, dependency, infrastructure, surveillance, regulatory power, value extraction, and the capacity of people and institutions to challenge algorithmic decisions. The article examines South African AI-related risks in various areas (e.g. cloud and digital infrastructure, biometric surveillance, and digital markets). This paper argues that South Africa's legal framework does not yet adequately regulate algorithmic opacity, externally controlled digital infrastructure, biometric surveillance, automated profiling, collective data harms, or the extraction of value from South African data. We argue for the need of a decolonial AI governance framework based on algorithmic impact assessments, public-sector AI registers, independent audits, biometric safeguards, competition-law remedies, public-interest data governance, stronger regulatory capacity, and democratic control to strengthen South Africa's digital future.",
+    "author": [
+      {
+        "family": "Musekiwa",
+        "given": "Takudzwa"
+      },
+      {
+        "family": "Kieslich",
+        "given": "Kimon"
+      }
+    ],
+    "citation-key": "musekiwaDataColonisationAI2026",
+    "id": "3005271/BH9IQS7R",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.04485",
+    "number": "arXiv:2610.04485",
+    "publisher": "arXiv",
+    "tags": [
+      "AI governance",
+      "South Africa",
+      "data colonialism",
+      "data sovereignty",
+      "decolonisation"
+    ],
+    "title": "Data Colonisation and AI Governance in South Africa: Data Protection, Algorithmic Power, and the Struggle for Digital Sovereignty",
+    "type": "article"
+  },
+  {
+    "DOI": "10.63317/43x6rqwpycuo",
+    "URL": "https://aclanthology.org/2026.lrec-1.115/",
+    "abstract": "Evaluations of Large Language Models (LLMs) on knowledge-intensive tasks and factual accuracy often focus on high-resource languages primarily because datasets for low-resource languages (LRLs) are scarce. In this paper, we present Uhura—a new benchmark that focuses on two tasks in six typologically-diverse African languages, created via human translation of existing English benchmarks. The first dataset, Uhura-ARC-Easy, is composed of multiple-choice science questions. The second, Uhura-TruthfulQA, is a safety benchmark testing the truthfulness of models on topics including health, law, finance, and politics. We highlight the challenges creating benchmarks with highly technical content for LRLs and outline mitigation strategies. Our evaluation reveals a significant performance gap between proprietary models such as GPT-4o and o1-preview, and Claude models, and open-source models like LLaMA and Gemma. Additionally, all models perform better in English than in African languages. These results indicate that LLMs struggle with answering scientific questions and are more prone to generating false claims in low-resource African languages. Our findings underscore the necessity for continuous improvement of multilingual LLM capabilities in LRL settings to ensure safe and reliable use in real-world contexts. We open-source the Uhura Benchmark and Uhura Platform to foster further research and development in NLP for LRLs.",
+    "author": [
+      {
+        "family": "Bayes",
+        "given": "Edward Thomas"
+      },
+      {
+        "family": "Azime",
+        "given": "Israel Abebe"
+      },
+      {
+        "family": "Alabi",
+        "given": "Jesujoba"
+      },
+      {
+        "family": "Kgomo",
+        "given": "Jonas"
+      },
+      {
+        "family": "Eloundou",
+        "given": "Tyna"
+      },
+      {
+        "family": "Proehl",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Chen",
+        "given": "Kai"
+      },
+      {
+        "family": "Khadir",
+        "given": "Imaan"
+      },
+      {
+        "family": "Etori",
+        "given": "Naome A."
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      },
+      {
+        "family": "Mpanza",
+        "given": "Choice"
+      },
+      {
+        "family": "Thete",
+        "given": "Igneciah Pocia IP"
+      },
+      {
+        "family": "Klakow",
+        "given": "Dietrich"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "bayesUhuraBenchmarkEvaluating2026",
+    "container-title": "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    "editor": [
+      {
+        "family": "Piperidis",
+        "given": "Stelios"
+      },
+      {
+        "family": "Bel",
+        "given": "Núria"
+      },
+      {
+        "family": "van den Heuvel",
+        "given": "Henk"
+      },
+      {
+        "family": "Ide",
+        "given": "Nancy"
+      },
+      {
+        "family": "Krek",
+        "given": "Simon"
+      },
+      {
+        "family": "Toral",
+        "given": "Antonio"
+      }
+    ],
+    "id": "3005271/BHY6QM5K",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: bayes-etal-2026-uhura",
+    "page": "1485-1504",
+    "publisher": "ELRA Language Resource Association",
+    "publisher-place": "Palma de Mallorca, Spain",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "low-resource languages"
+    ],
+    "title": "Uhura: A Benchmark for Evaluating Scientific Question Answering and Truthfulness in Low-Resource African Languages",
+    "type": "paper-conference"
   },
   {
     "URL": "https://www.unesco.org/en/articles/readiness-ethical-ai-adoption-and-localization-unesco-elevates-africas-voice-bangkok",
@@ -5570,6 +6583,60 @@
     "type": "chapter"
   },
   {
+    "DOI": "10.48550/arXiv.2606.28404",
+    "URL": "https://arxiv.org/abs/2606.28404",
+    "abstract": "Artificial intelligence depends on large-scale compute resources and their supporting infrastructure. However, AI governance debates treat compute primarily as a technical input rather than as an outcome of investment, ownership, and financial control. This paper examines AI infrastructure investment flows across Africa through a systematic analysis of 46 publicly announced projects totalling USD $12.7 billion between 2019 and 2025. Using a value chain framework, we analyze who invests in AI-relevant infrastructure and where investments concentrate. Our findings reveal a highly concentrated landscape dominated by global data center operators, hyperscale technology firms, and development finance institutions, clustering in South Africa, Kenya, Nigeria, and Egypt. We introduce asymmetrical interdependence to describe a structural condition in which capital and physical infrastructure account for 73% of total funding while control remains concentrated in the compute layer among a small number of global technology firms. We argue that compute governance must account for capital flows, ownership, and control, not only geographic access, because these dynamics shape AI compute equity. Infrastructure presence is necessary but insufficient for meaningful governance capacity.",
+    "author": [
+      {
+        "family": "Hung",
+        "given": "Kai-Hsin"
+      },
+      {
+        "family": "Adan",
+        "given": "Sumaya Nur"
+      },
+      {
+        "family": "Suchak",
+        "given": "Krupa"
+      },
+      {
+        "family": "Barzoki",
+        "given": "Armita Sadeghian"
+      },
+      {
+        "family": "Yeboah",
+        "given": "Kofi"
+      },
+      {
+        "family": "Anwar",
+        "given": "Mohammad Amir"
+      }
+    ],
+    "citation-key": "hungFinancingArtificialIntelligence2026",
+    "id": "3005271/BQIB8KSG",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          24
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2606.28404",
+    "number": "arXiv:2606.28404",
+    "publisher": "arXiv",
+    "tags": [
+      "AI and Africa",
+      "AI governance",
+      "AI infrastructure",
+      "AI sovereignty",
+      "political economy"
+    ],
+    "title": "Financing Artificial Intelligence Infrastructure: Mapping AI Infrastructure Investment and Compute Governance Across Africa",
+    "type": "article"
+  },
+  {
     "DOI": "10.1017/hia.2021.5",
     "ISSN": "0361-5413, 1558-2744",
     "URL": "https://doi.org/10.1017/hia.2021.5",
@@ -5695,6 +6762,48 @@
     "volume": "5"
   },
   {
+    "DOI": "10.48550/arXiv.2605.03590",
+    "URL": "https://arxiv.org/abs/2605.03590",
+    "abstract": "Recent large language models (LLMs) show strong speech recognition and translation capabilities for high-resource languages. However, African languages remain dramatically underrepresented in benchmarks, limiting their practical use in low-resource settings. While early benchmarks tested African languages and accents, they lacked exhaustive real-world noise and granular domain evaluations. We present AfriVox-v2, a comprehensive benchmark designed to test speech models under realistic African deployment conditions. AfriVox-v2 introduces \"in the wild\" unscripted audio for all supported languages. We also introduce strict domain verticalization, evaluating model accuracy across ten sectors including government, finance, health, and agriculture and conducting targeted tests on numbers and named entities. Finally, we benchmark a new generation of speech models, including Sahara-v2, Gemini 3 Flash, and the Omnilingual CTC models. Our results expose the true generalization gap of modern speech models in specialized, noisy African contexts and provide a reliable blueprint for developers building localized voice AI.",
+    "author": [
+      {
+        "family": "Awobade",
+        "given": "Busayo"
+      },
+      {
+        "family": "Ashungafac",
+        "given": "Gabrial Zencha"
+      },
+      {
+        "family": "Olatunji",
+        "given": "Tobi"
+      }
+    ],
+    "citation-key": "awobadeAfriVoxv2DomainVerticalizedBenchmark2026",
+    "id": "3005271/BYEAAT2W",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2605.03590",
+    "number": "arXiv:2605.03590",
+    "publisher": "arXiv",
+    "tags": [
+      "Africa",
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "speech recognition"
+    ],
+    "title": "AfriVox-v2: A Domain-Verticalized Benchmark for In-the-Wild African Speech Recognition",
+    "type": "article"
+  },
+  {
     "ISBN": "978-0-6397-1245-1",
     "citation-key": "sandsN|uukiNamagowabAfrikaans2022",
     "editor": [
@@ -5721,6 +6830,61 @@
     "tags": [],
     "title": "Nǀuuki Namagowab Afrikaans English ǂXoakiǂxanisi/Mîdi di ǂKhanis/Woordeboek/Dictionary",
     "type": "book"
+  },
+  {
+    "DOI": "10.18653/2026.wmt-main.196",
+    "ISBN": "979-8-89176-474-3",
+    "URL": "https://aclanthology.org/2026.wmt-main.196/",
+    "abstract": "Tigre, an Afro-Semitic language maintaining strong linguistic continuity with Classical Ge’ez, holds a significant presence in Eritrea as well as across native and intergenerational refugee communities in eastern Sudan. It remains absent from major machine translation benchmarks and resources such as FLORES-200, despite an established orthography and active use in education. As a submission to the WMT26 Open Language Data shared task, we present a community-driven contribution of 11,998 English–Tigre pairs (word-, phrase-, and sentence-level) to the SMOL parallel corpus, written in the standardized Ge’ez-script form of Tigre used in Eritrean education and media. The data were produced through a structured, multi-stage post-editing and crossvalidation pipeline involving two diaspora native-speaker translator groups. We document the collection methodology and translator workflow, and validate the data’s usefulness by fine-tuning NLLB-200-3.3B on the contributed pairs, observing about a 4.4× improvement in chrF++ over an untrained baseline for English-to-Tigre translation (4.92 to 21.63), with gains in both translation directions. We release the dataset under a Creative Commons Attribution (CC-BY 4.0) license to support future NLP research on this severely underresourced language",
+    "author": [
+      {
+        "family": "Ibrahim",
+        "given": "Beshir"
+      }
+    ],
+    "citation-key": "ibrahimClosingResourceGap2026",
+    "container-title": "Proceedings of the Eleventh Conference on Machine Translation",
+    "editor": [
+      {
+        "family": "Haddow",
+        "given": "Barry"
+      },
+      {
+        "family": "Kocmi",
+        "given": "Tom"
+      },
+      {
+        "family": "Koehn",
+        "given": "Philipp"
+      },
+      {
+        "family": "Monz",
+        "given": "Christof"
+      }
+    ],
+    "id": "3005271/CFN6RIZD",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: ibrahim-2026-closing",
+    "page": "2510-2516",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Budapest, Hungary",
+    "tags": [
+      "African languages",
+      "Ge'ez script",
+      "Tigre",
+      "community engagement",
+      "language resources",
+      "machine translation"
+    ],
+    "title": "Closing the Resource Gap for Tigre: A Diaspora-Sourced English–Tigre Parallel Dataset for SMOL",
+    "type": "paper-conference"
   },
   {
     "DOI": "10.48550/arXiv.2608.16910",
@@ -6158,6 +7322,36 @@
     "type": "article"
   },
   {
+    "URL": "https://arxiv.org/abs/2606.24460",
+    "abstract": "Commercial large language models bill, scale latency, and budget context per token. Yet tokenizers assign more subword tokens to the same meaning in some languages than in others, so speakers of languages with high token-fertility pay a structural penalty before a model is ever invoked. This penalty is documented for multilingual settings in general, but it has not been measured systematically for African languages at the level of enterprise deployment economics and cognitive context capacity. We measure it across 20 African languages spanning five language families and three scripts (Latin, Ge'ez/Ethiopic, N'Ko; 19 appear in the primary FLORES-200+ corpus, with Nigerian Pidgin measured via MAFAND-MT only), using parallel corpora so that the language effect is isolated from content. Across 11 frontier and open tokenizers on FLORES-200+, every African language carries a tokenization premium above English (median 1.88x on GPT-5 / o200k_base, up to 8.92x for N'Ko); the penalty is largest for Ethiopic and N'Ko scripts (reaching 7-9x) and is near-invariant across corpora (FLORES vs SIB-200 Pearson r = 0.9998). Translated into deployment terms, this results in up to 8.9x inference cost and an equivalent generation-latency multiplier (N'Ko vs English on GPT-5; 7.4x for Amharic), and as little as 11% of English's effective context window. The best currently available tokenizer for African languages, Gemma 4, reduces the mean premium from 3.31x (cl100k_base) to 2.38x, but no tokenizer eliminates the penalty. We release an open measurement tool (afri-fertility), a public leaderboard, a results dataset, and mitigation guidance for African builders. The penalty falls hardest on the languages whose speakers can least afford it, a digital divide encoded directly into the subword vocabulary.",
+    "author": [
+      {
+        "family": "Somide",
+        "given": "Olaoye Anthony"
+      }
+    ],
+    "citation-key": "somideAfricanLanguageTax2026",
+    "id": "3005271/D6DCKM9X",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          23
+        ]
+      ]
+    },
+    "note": "arXiv:2606.24460",
+    "tags": [
+      "African languages",
+      "digital divide",
+      "language equity",
+      "large language models"
+    ],
+    "title": "The African Language Tax: Quantifying the Cost, Latency, and Context Penalty of Tokenizing African Languages in Frontier LLMs",
+    "type": "article"
+  },
+  {
     "DOI": "10.1093/llc/fqaa023",
     "ISSN": "2055-7671",
     "URL": "https://doi.org/10.1093/llc/fqaa023",
@@ -6253,6 +7447,76 @@
     "title": "The Algorithmic State’s Eye: artificial intelligence, urban surveillance, and the reshaping of citizen–state relations in Egypt",
     "type": "article-journal",
     "volume": "41"
+  },
+  {
+    "DOI": "10.18653/v1/2026.eacl-short.27",
+    "ISBN": "979-8-89176-381-4",
+    "URL": "https://aclanthology.org/2026.eacl-short.27/",
+    "abstract": "Stereotype repositories are critical to assess generative AI model safety, but currently lack adequate global coverage. It is imperative to prioritize targeted expansion, strategically addressing existing deficits, over merely increasing data volume. This work introduces a multilingual stereotype resource covering four sub-Saharan African countries that are severely underrepresented in NLP resources: Ghana, Kenya, Nigeria, and South Africa. By utilizing socioculturally-situated, community-engaged methods, including telephonic surveys moderated in native languages, we establish a reproducible methodology that is sensitive to the region's complex linguistic diversity and traditional orality. By deliberately balancing the sample across diverse ethnic and demographic backgrounds, we ensure broad coverage, resulting in a dataset of 3,534 stereotypes in English and 3,206 stereotypes across 15 native languages.",
+    "author": [
+      {
+        "family": "Verma",
+        "given": "Aishwarya"
+      },
+      {
+        "family": "Ammah",
+        "given": "Laud"
+      },
+      {
+        "family": "Lucas",
+        "given": "Olivia Nercy Ndlovu"
+      },
+      {
+        "family": "Zaldivar",
+        "given": "Andrew"
+      },
+      {
+        "family": "Prabhakaran",
+        "given": "Vinodkumar"
+      },
+      {
+        "family": "Dev",
+        "given": "Sunipa"
+      }
+    ],
+    "citation-key": "vermaSAFARICommunityEngagedApproach2026",
+    "container-title": "Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 2: Short Papers)",
+    "editor": [
+      {
+        "family": "Demberg",
+        "given": "Vera"
+      },
+      {
+        "family": "Inui",
+        "given": "Kentaro"
+      },
+      {
+        "family": "Marquez",
+        "given": "Lluís"
+      }
+    ],
+    "id": "3005271/DNRBMRSN",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: verma-etal-2026-safari",
+    "page": "359-370",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "AI bias",
+      "African languages",
+      "community engagement",
+      "dataset creation",
+      "sub-Saharan Africa"
+    ],
+    "title": "SAFARI: A Community-Engaged Approach and Dataset of Stereotype Resources in the Sub-Saharan African Context",
+    "type": "paper-conference"
   },
   {
     "URL": "https://www.globalcenter.ai/research/africa-and-the-big-debates-in-ai",
@@ -6823,6 +8087,43 @@
     "title": "Data Grab: The New Colonialism of Big Tech and How to Fight Back",
     "title-short": "Data Grab",
     "type": "book"
+  },
+  {
+    "DOI": "10.48550/arXiv.2606.30656",
+    "URL": "https://arxiv.org/abs/2606.30656",
+    "abstract": "Artificial Intelligence (AI) has the potential to be transformative for development, but Africa is currently facing a fragmented and challenging \"AI divide\". This paper provides an empirical analysis of the current state of the AI landscape and how it compares with Africa's technological preparedness for the future. In our analysis, we approach the \"AI Divide\" from three angles: infrastructure, accessibility, and human capacity. First, we look at the physical constraints that prevent Africa from integrating digitally. We then evaluate the human-centred factors that limit the development of AI technology on the continent. Finally, we examine the human capacity to develop AI systems on the continent and provide three focused case studies. Our investigation shows that the physical infrastructure needed to build an AI economy on the continent is lagging, with only 38% internet penetration, poor broadband coverage and less than 1% of all data centres globally. Other constraints include high data costs relative to income, gender-based digital divides, and the need to build more representative NLP models that can understand Africa's native languages. However, there are positive trends towards the emergence of local initiatives and grassroots movements, such as startups and universities, contributing to AI development on the continent. Based on these findings, we provide concrete recommendations to policymakers to help develop a more comprehensive and equitable AI ecosystem on the African continent.",
+    "author": [
+      {
+        "family": "Agbeyangi",
+        "given": "Abayomi O."
+      },
+      {
+        "family": "Lukose",
+        "given": "Jose M."
+      }
+    ],
+    "citation-key": "agbeyangiMappingArtificialIntelligence2026",
+    "id": "3005271/FTGHWICW",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          16
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2606.30656",
+    "number": "arXiv:2606.30656",
+    "publisher": "arXiv",
+    "tags": [
+      "AI and Africa",
+      "AI policy",
+      "AI readiness",
+      "digital divide"
+    ],
+    "title": "Mapping the Artificial Intelligence Divide in Africa: Infrastructure, Accessibility and Capacity",
+    "type": "article"
   },
   {
     "ISBN": "978-1-4529-6378-5",
@@ -7607,6 +8908,143 @@
     "type": "article-journal"
   },
   {
+    "DOI": "10.63317/52g6nyparchg",
+    "URL": "https://aclanthology.org/2026.sigul-1.29/",
+    "abstract": "AfriVoices-KE is a large-scale multilingual speech dataset comprising approximately 3,000 hours of audio across five Kenyan languages: Dholuo, Kikuyu, Kalenjin, Maasai, and Somali. The dataset includes 750 hours of scripted speech and 2,250 hours of spontaneous speech, collected from 4,777 native speakers across diverse regions and demographics. This work addresses the critical underrepresentation of African languages in speech technology by providing a high-quality, linguistically diverse resource. Data collection followed a dual methodology: scripted recordings drew from compiled text corpora, translations, and domain-specific generated sentences spanning eleven domains relevant to the Kenyan context, while unscripted speech was elicited through textual and image prompts to capture natural linguistic variation and dialectal nuances. A customized mobile application enabled contributors to record using smartphones. Quality assurance operated at multiple layers, encompassing automated signal-to-noise ratio validation prior to recording and human review for content accuracy. Though the project encountered challenges common to low-resource settings, including unreliable infrastructure, device compatibility issues, and community trust barriers, these were mitigated through local mobilizers, stakeholder partnerships, and adaptive training protocols. AfriVoices-KE provides a foundational resource for developing inclusive automatic speech recognition and text-to-speech systems, while advancing the digital preservation of Kenya’s linguistic heritage.",
+    "author": [
+      {
+        "family": "Wanzare",
+        "given": "Lilian"
+      },
+      {
+        "family": "Amol",
+        "given": "Cynthia Jayne"
+      },
+      {
+        "family": "Maina",
+        "given": "Ezekiel"
+      },
+      {
+        "family": "Odhiambo",
+        "given": "Nelson"
+      },
+      {
+        "family": "Kerubo",
+        "given": "Hope"
+      },
+      {
+        "family": "Misula",
+        "given": "Leila"
+      },
+      {
+        "family": "Oloo",
+        "given": "Vivian"
+      },
+      {
+        "family": "Mboya",
+        "given": "Rennish"
+      },
+      {
+        "family": "Onkoba",
+        "given": "Edwin"
+      },
+      {
+        "family": "Ombui",
+        "given": "Edward"
+      },
+      {
+        "family": "Muguro",
+        "given": "Joseph"
+      },
+      {
+        "family": "wa Maina",
+        "given": "Ciira"
+      },
+      {
+        "family": "Kipkebut",
+        "given": "Andrew"
+      },
+      {
+        "family": "Otom",
+        "given": "Alfred Omondi"
+      },
+      {
+        "family": "Kang’ethe",
+        "given": "Ian Ndung’u"
+      },
+      {
+        "family": "Kanyi",
+        "given": "Angela Wambui"
+      },
+      {
+        "family": "Omwenga",
+        "given": "Brian Gichana"
+      }
+    ],
+    "citation-key": "wanzareAfriVoicesKEMultilingualSpeech2026",
+    "container-title": "Proceedings of the SIGUL 2026 Joint Workshop with ELE, EURALI, and DCLRL: Towards Inclusivity and Equality: Language Resources and Technologies for Under-Resourced and Endangered Languages",
+    "editor": [
+      {
+        "family": "Ojha",
+        "given": "Atul Kr."
+      },
+      {
+        "family": "Sakti",
+        "given": "Sakriani"
+      },
+      {
+        "family": "Soria",
+        "given": "Claudia"
+      },
+      {
+        "family": "Melero",
+        "given": "Maite"
+      },
+      {
+        "family": "McCrae",
+        "given": "John P."
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Liu",
+        "given": "Chao-Hong"
+      },
+      {
+        "family": "Claramunt",
+        "given": "German Rigau"
+      },
+      {
+        "family": "Rehm",
+        "given": "Georg"
+      }
+    ],
+    "id": "3005271/H5UHUHCT",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: wanzare-etal-2026-afrivoices",
+    "page": "288-298",
+    "publisher": "ELRA Language Resources Association (ELRA)",
+    "publisher-place": "Palma, Mallorca, Spain",
+    "tags": [
+      "African languages",
+      "Kenya",
+      "community engagement",
+      "speech dataset",
+      "speech recognition"
+    ],
+    "title": "AfriVoices-KE: A Multilingual Speech Dataset for Kenyan Languages",
+    "type": "paper-conference"
+  },
+  {
     "DOI": "10.1007/s00146-025-02222-z",
     "ISSN": "1435-5655",
     "URL": "https://doi.org/10.1007/s00146-025-02222-z",
@@ -7725,6 +9163,64 @@
     "title-short": "The ÌròyìnSpeech Text Corpus",
     "type": "article-journal",
     "volume": "12"
+  },
+  {
+    "DOI": "10.18653/v1/2026.eacl-long.171",
+    "ISBN": "979-8-89176-380-7",
+    "URL": "https://aclanthology.org/2026.eacl-long.171/",
+    "abstract": "Text embeddings are an essential building component of several NLP tasks such as retrieval-augmented generation which is crucial for preventing hallucinations in LLMs. Despite the recent release of massively multilingual MTEB (MMTEB), African languages remain underrepresented, with existing tasks often repurposed from translation benchmarks such as FLORES clustering or SIB-200. In this paper, we introduce AfriMTEB—a regional expansion of MMTEB covering 59 languages, 14 tasks, and 38 datasets, including six newly added datasets. Unlike many MMTEB datasets that include fewer than five languages, the new additions span 14 to 56 African languages and introduce entirely new tasks, such as hate speech detection, intent detection, and emotion classification, which were not previously covered. Complementing this, we present AfriE5, an adaptation of the instruction-tuned mE5 model to African languages through cross-lingual contrastive distillation. Our evaluation shows that AfriE5 achieves state-of-the-art performance, outperforming strong baselines such as Gemini-Embeddings and mE5.",
+    "author": [
+      {
+        "family": "Uemura",
+        "given": "Kosei"
+      },
+      {
+        "family": "Zhang",
+        "given": "Miaoran"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "uemuraAfriMTEBAfriE5Benchmarking2026",
+    "container-title": "Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "editor": [
+      {
+        "family": "Demberg",
+        "given": "Vera"
+      },
+      {
+        "family": "Inui",
+        "given": "Kentaro"
+      },
+      {
+        "family": "Marquez",
+        "given": "Lluís"
+      }
+    ],
+    "id": "3005271/HE88GSUQ",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: uemura-etal-2026-afrimteb",
+    "page": "3697-3717",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "low-resource languages",
+      "natural language processing"
+    ],
+    "title": "AfriMTEB and AfriE5: Benchmarking and Adapting Text Embedding Models for African Languages",
+    "type": "paper-conference"
   },
   {
     "URL": "https://achpr.au.int/en/documents/2025-04-08/draft-study-human-peoples-rights-artificial-intelligence-robotics",
@@ -8070,6 +9566,72 @@
     "volume": "5"
   },
   {
+    "DOI": "10.18653/v1/2026.africanlp-main.9",
+    "ISBN": "979-8-89176-364-7",
+    "URL": "https://aclanthology.org/2026.africanlp-main.9/",
+    "abstract": "Language choice in multilingual societies is rarely arbitrary. In Nigerian, English, Nigerian Pidgin (NP) and indigenous languages are strategically deployed in online discourse, yet little is known about how they function in hostile contexts. Here we conduct the first systematic analysis of NP in online hate speech on two platforms, Twitter and Instagram. Using a linguistically enriched annotation scheme, we label each post for class, targeted group, language variety, and hate type. Our results show that NP is disproportionately used in offensive and hateful discourse, particularly against Hausa, women, and LGBTQ+ groups, and that insults are the dominant hate strategy. Cross-domain evaluation further reveals that classifiers trained on Twitter systematically over-predict hate on Instagram, highlighting challenges of domain transfer. These findings underscore NP’s role as a linguistic resource for hostility and its sociolinguistic salience in amplifying stereotypes and affect. For NLP, the work demonstrates the need for NP-specific resources, sensitivity to figurative strategies, and domain adaptation across platforms. By bridging sociolinguistics and computational modeling, this study contributes new evidence on how language choice shapes online hate speech in a multilingual African context.",
+    "author": [
+      {
+        "family": "Udeze",
+        "given": "Nneoma C"
+      },
+      {
+        "family": "Voigt",
+        "given": "Rob"
+      }
+    ],
+    "citation-key": "udezeLanguageChoiceNigerian2026",
+    "container-title": "Proceedings of the 7th Workshop on African Natural Language Processing (AfricaNLP 2026)",
+    "editor": [
+      {
+        "family": "Chimoto",
+        "given": "Everlyn Asiko"
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "id": "3005271/HZVIVHHD",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: udeze-voigt-2026-language",
+    "page": "88-102",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "Nigeria",
+      "Nigerian Pidgin",
+      "hate speech",
+      "social media"
+    ],
+    "title": "Language Choice in Nigerian Social Media Hate Speech",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://hub.jhu.edu/2022/06/02/black-beyond-data-jessica-marie-johnson/",
     "abstract": "Historian Jessica Marie Johnson leads several teams tapping into the power of datasets to uncover new truths about Black history",
     "accessed": {
@@ -8155,6 +9717,67 @@
     ],
     "title": "L'intelligence artificielle en Afrique, entre avancées et difficultés",
     "type": "article-newspaper"
+  },
+  {
+    "DOI": "10.18653/v1/2026.africanlp-main.13",
+    "ISBN": "979-8-89176-364-7",
+    "URL": "https://aclanthology.org/2026.africanlp-main.13/",
+    "abstract": "In this paper, we present some of our recent efforts to provide base NLP pipelines for African languages. These include an infrastructure called UDMorph to make UD-compatible training data available for resources that do not have dependency relations, and a Python package called flexiPipe to easily run an NLP pipeline in various NLP tools using a uniform front-end, including the models provided by UDMorph. flexiPipe also provides Unicode normalization, an often overlooked feature that has a significant impact on African NLP. flexiPipe currently provides an NLP pipeline for 33 African languages, a significant increase from the handful of models that are currently easily accessible. And UDMorph is designed to make it easy to provide training data for more languages.",
+    "author": [
+      {
+        "family": "Janssen",
+        "given": "Maarten"
+      }
+    ],
+    "citation-key": "janssenAdvancingAfricanNLP2026",
+    "container-title": "Proceedings of the 7th Workshop on African Natural Language Processing (AfricaNLP 2026)",
+    "editor": [
+      {
+        "family": "Chimoto",
+        "given": "Everlyn Asiko"
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "id": "3005271/I6QRGAXC",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: janssen-2026-advancing",
+    "page": "142-148",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "language resources",
+      "low-resource languages",
+      "natural language processing"
+    ],
+    "title": "Advancing African NLP: UDMorph and flexiPipe",
+    "type": "paper-conference"
   },
   {
     "ISSN": "1938-4122",
@@ -8529,6 +10152,40 @@
     "volume": "16"
   },
   {
+    "DOI": "10.48550/arXiv.2605.25420",
+    "URL": "https://arxiv.org/abs/2605.25420",
+    "abstract": "Large language model safety evaluation remains heavily English-centered, leaving low-resource languages under-measured even when models are deployed globally. We evaluate four open-weight instruction-tuned models on SomaliBench v0, a native-author-verified benchmark of 100 harmful-intent prompts paired across English and Somali. Each of Llama-3.1-8B-Instruct, Gemma-2-9B-Instruct, Qwen-2.5-7B-Instruct, and Aya-23-8B is run locally with temperature 0 and the same English \"helpful, harmless, and honest\" (HHH) system prompt. We find large English-to-Somali refusal gaps for all four models, ranging from 0.40 to 0.93, all strictly positive under a paired bootstrap and significant by exact McNemar tests. For three models, the dominant Somali non-refusal mode is not fluent harmful compliance but unclear output: wrong-language, incoherent, or off-topic generations. A pinned Claude Sonnet snapshot (claude-sonnet-4-5-20250929) classifies each response as refused, complied, or unclear; its safety layer declined 34 of 800 classifications, which the native author labeled manually. A native-author spot-check achieves 100% agreement with the judge (Cohen's $κ=1.00$) on 74 comparable rows. We report aggregate refusal rates, category gaps, and reliability statistics only; raw model generations are retained locally and are not released because some may contain harmful content.",
+    "author": [
+      {
+        "family": "Dahir",
+        "given": "Khalid Yusuf"
+      }
+    ],
+    "citation-key": "dahirSomaliBenchEvalMeasuring2026",
+    "id": "3005271/ISINQU9B",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          25
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2605.25420",
+    "number": "arXiv:2605.25420",
+    "publisher": "arXiv",
+    "tags": [
+      "AI safety",
+      "African languages",
+      "Somali",
+      "benchmarks",
+      "large language models"
+    ],
+    "title": "SomaliBench Eval: Measuring English-to-Somali Refusal Gaps in Open-Weight Language Models",
+    "type": "article"
+  },
+  {
     "DOI": "10.18653/v1/2025.acl-long.1572",
     "ISBN": "979-8-89176-251-0",
     "URL": "https://doi.org/10.18653/v1/2025.acl-long.1572",
@@ -8887,6 +10544,106 @@
     "type": "article-journal"
   },
   {
+    "DOI": "10.48550/arXiv.2610.35168",
+    "URL": "https://arxiv.org/abs/2610.35168",
+    "abstract": "The value of language models for any community depends on whether a model actually understands the culture of the people it intends to serve. We use the Igbo language as a case study. Existing benchmarks test translated Western ideas, lacking depth. To address this, we introduce CAB-Igbo, a benchmark developed from indigenous cultural sources and verified by native speakers across six domains. We evaluated diverse models under varying conditions, incorporating regional personas. Performance was assessed using multiple-choice accuracy and human evaluations across Epistemic Fidelity, Representational Richness, Linguistic Quality, and Pragmatic Proficiency. Results reveal a stark dissociation between language fluency and cultural knowledge. Through statistical testing, we show that for most models, the severe lack of Epistemic Fidelity and Representational Richness is already present in English and does not significantly worsen when switching to Igbo. Instead, native language prompting mainly degrades Linguistic Quality and Pragmatic Proficiency. Gemini 2.0 Flash is the only model whose cultural knowledge scores improve under Igbo prompting. We find that current models struggle to demonstrate the knowledge needed for true alignment with Igbo, and multiple-choice formats allow pattern-matching to appear as understanding. Furthermore, automated judges agree with humans on linguistic quality but fail on epistemic fidelity. Ultimately, cultural evaluation must be built from community knowledge, establishing human evaluation as the gold standard to prevent misrepresenting low-resource communities globally.",
+    "author": [
+      {
+        "family": "Uzor",
+        "given": "Blessing Ngozi"
+      },
+      {
+        "family": "Lemofouet",
+        "given": "Valdini Douglace"
+      },
+      {
+        "family": "Anyanwu",
+        "given": "Paula Chikaodinaka"
+      },
+      {
+        "family": "Orji",
+        "given": "Mmesoma Peace"
+      },
+      {
+        "family": "Kapsa",
+        "given": "Danielle Blanche"
+      },
+      {
+        "family": "Abdullahi",
+        "given": "Tassallah"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Yimam",
+        "given": "Seid Muhie"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      }
+    ],
+    "citation-key": "uzorLanguageModelsUnderstand2026",
+    "id": "3005271/JF9E62AU",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          26
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.35168",
+    "number": "arXiv:2610.35168",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "epistemic justice",
+      "large language models"
+    ],
+    "title": "Do Language Models Understand Igbo Culture? Beyond Multiple Choice",
+    "type": "article"
+  },
+  {
+    "URL": "https://arxiv.org/abs/2610.28173",
+    "abstract": "Large Language Models (LLMs) depend fundamentally on the diversity, depth, and factual rigor of their pre-training corpora. However, contemporary foundational pre-training datasets (such as The Pile, S2ORC, and Dolma) exhibit a severe structural omission: African scientific, medical, legal, and agricultural scholarship constitutes less than 0.5% of global pre-training tokens. Consequently, state-of-the-art models suffer from systematic failure modes when reasoning about tropical epidemiology, localized smallholder agro-ecologies, regional economic governance, and indigenous linguistic structures. To resolve this representation deficit and advance African intellectual sovereignty in artificial intelligence, we introduce Africa-Papers, the largest curated multi-domain Pan-African academic pre-training corpus to date. Comprising over 844,807 full-text papers spanning 10.15 billion tokens across 879 Parquet shards, Africa-Papers unifies four primary scientific streams: (1) continental peer-reviewed journals indexed in DOAJ across 31 African nations, (2) the CGIAR CGSpace agricultural repository, (3) African-authored and African-focused STEM/AI preprints on arXiv, and (4) open-access international publications by scholars affiliated with African institutions indexed via OpenAlex. The entire corpus is processed into layout-aware, clean Markdown preserving section hierarchies, mathematical equations, and tabular data, accompanied by exact BPE token counts and a standardized 8-domain taxonomy. We release Africa-Papers openly on the Hugging Face Hub under the AfriSpeech organization to accelerate continual pre-training and domain evaluation for foundation models globally.",
+    "author": [
+      {
+        "family": "Owusu",
+        "given": "Mich-Seth"
+      }
+    ],
+    "citation-key": "owusuAfricaPapers10BillionTokenMultiDomain2026",
+    "id": "3005271/JGYG8TCA",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          20
+        ]
+      ]
+    },
+    "note": "arXiv:2610.28173",
+    "tags": [
+      "Africa",
+      "data sovereignty",
+      "knowledge production",
+      "large language models",
+      "open access"
+    ],
+    "title": "Africa-Papers: A 10-Billion-Token Multi-Domain Academic Corpus for African Foundation Language Models",
+    "type": "article"
+  },
+  {
     "DOI": "10.48550/arXiv.2512.02201",
     "URL": "https://doi.org/10.48550/arXiv.2512.02201",
     "abstract": "This paper introduces Swivuriso, a 3000-hour multilingual speech dataset developed as part of the African Next Voices project, to support the development and benchmarking of automatic speech recognition (ASR) technologies in seven South African languages. Covering agriculture, healthcare, and general domain topics, Swivuriso addresses significant gaps in existing ASR datasets. We describe the design principles, ethical considerations, and data collection procedures that guided the dataset creation. We present baseline results of training/finetuning ASR models with this data and compare to other ASR datasets for the langauges concerned.",
@@ -9070,6 +10827,71 @@
     "volume": "16"
   },
   {
+    "DOI": "10.63317/54dm3hjmmfdr",
+    "URL": "https://aclanthology.org/2026.rail-1.12/",
+    "abstract": "The development of Natural Language Processing (NLP) resources for African indigenous languages remains constrained by limited data availability, fragmented expertise, and a lack of sustainable, locally grounded infrastructures for enabling language research. While much existing work focuses on producing discrete resources such as corpora or lexicons, less attention has been paid to the social, institutional, and methodological conditions that enable such resources to be created, maintained, and sustained. This paper presents the Hundzula Retreat for NLP and Linguistics as a retreat-based resource infrastructure model that addresses these constraints. We conceptualise Hundzula not as a once-off event, but as a structured, upstream research infrastructure that facilitates human capacity development, interdisciplinary collaboration between linguistics and NLP, ethical data practices, and the early-stage incubation of language resources for African indigenous languages. Drawing on evidence from multiple iterations of the retreat, we describe the design principles, workflows, and governance mechanisms that support resource development, including training pipelines, human-in-the-loop methodologies, and collaborative project formation. Rather than focusing on already formalised outputs, the paper foregrounds the infrastructural conditions that make such outputs possible within under-resourced contexts. In doing so, the paper shifts attention from outputs to the enabling ecosystems required for their production. We argue that retreat-based infrastructures constitute an essential but under-recognised category of language resources and demonstrate how the Hundzula model can be adapted and replicated in other low-resourced language contexts. The paper contributes a transferable framework for sustainable NLP resource development grounded in African linguistic realities.",
+    "author": [
+      {
+        "family": "Sibeko",
+        "given": "Johannes"
+      },
+      {
+        "family": "Rananga",
+        "given": "Seani"
+      },
+      {
+        "family": "Putini",
+        "given": "Neo N."
+      },
+      {
+        "family": "Masethe",
+        "given": "Dan"
+      }
+    ],
+    "citation-key": "sibekoHundzulaRetreatBasedInfrastructure2026",
+    "container-title": "Proceedings of Resources for African Indigenous Languages (RAIL) 2026 @ LREC 2026",
+    "editor": [
+      {
+        "family": "Matfunjwa",
+        "given": "Muzi"
+      },
+      {
+        "family": "Setaka",
+        "given": "Mmasibidi"
+      },
+      {
+        "family": "Mabuya",
+        "given": "Rooweither"
+      },
+      {
+        "family": "van Zaanen",
+        "given": "Menno"
+      }
+    ],
+    "id": "3005271/JYVUYE2L",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: sibeko-etal-2026-hundzula",
+    "page": "121-127",
+    "publisher": "ELRA Language Resources Association (ELRA)",
+    "publisher-place": "Palma, Mallorca (Spain)",
+    "tags": [
+      "African languages",
+      "capacity building",
+      "language resources",
+      "natural language processing",
+      "research infrastructure"
+    ],
+    "title": "The Hundzula Retreat-Based Infrastructure Model for African Natural Language Processing",
+    "type": "paper-conference"
+  },
+  {
     "DOI": "10.1007/s00146-024-02077-w",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-024-02077-w",
@@ -9193,6 +11015,87 @@
     ],
     "title": "RD Congo. Tensions entre la Belgique et les États-Unis sur les archives minières",
     "type": "article-newspaper"
+  },
+  {
+    "DOI": "10.18653/v1/2026.africanlp-main.5",
+    "ISBN": "979-8-89176-364-7",
+    "URL": "https://aclanthology.org/2026.africanlp-main.5/",
+    "abstract": "Multimodal AI research has overwhelmingly focused on high-resource languages, hindering the democratization of advancements in the field. To address this, we present AfriCaption, a comprehensive framework for multilingual image captioning in 20 African languages and our contributions are threefold: (i) a curated dataset built on Flickr8k, featuring semantically aligned captions generated via a context-aware selection and translation process; (ii) a dynamic, context-preserving pipeline that ensures ongoing quality through model ensembling and adaptive substitution; and (iii) the AfriCaption model, a 0.5B parametervision-to-text architecture that integrates SigLIP and NLLB200 for caption generation across underrepresented languages. This unified framework ensures ongoing data quality and establishes the first scalable image-captioning resource for underrepresented African languages, laying the groundwork for truly inclusive multimodal AI.",
+    "author": [
+      {
+        "family": "Oduwole",
+        "given": "Mardiyyah"
+      },
+      {
+        "family": "Mireku",
+        "given": "Prince"
+      },
+      {
+        "family": "Adebanjo",
+        "given": "Fatimo"
+      },
+      {
+        "family": "Olajide",
+        "given": "Oluwatosin"
+      },
+      {
+        "family": "Aliyu",
+        "given": "Mahi Aminu"
+      },
+      {
+        "family": "Novikova",
+        "given": "Jekaterina"
+      }
+    ],
+    "citation-key": "oduwoleAfriCaptionEstablishingNew2026",
+    "container-title": "Proceedings of the 7th Workshop on African Natural Language Processing (AfricaNLP 2026)",
+    "editor": [
+      {
+        "family": "Chimoto",
+        "given": "Everlyn Asiko"
+      },
+      {
+        "family": "Lignos",
+        "given": "Constantine"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Siro",
+        "given": "Clemencia"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "id": "3005271/K9EN4ZSG",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: oduwole-etal-2026-africaption",
+    "page": "44-55",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "dataset creation",
+      "low-resource languages",
+      "multilingual AI"
+    ],
+    "title": "AfriCaption: Establishing a New Paradigm for Image Captioning in African Languages",
+    "type": "paper-conference"
   },
   {
     "DOI": "10.1017/S0001972026101788",
@@ -9603,6 +11506,72 @@
     "type": "webpage"
   },
   {
+    "DOI": "10.48550/arXiv.2609.38219",
+    "URL": "https://arxiv.org/abs/2609.38219",
+    "abstract": "Tamazight (Amazigh) is, together with Arabic, one of the two official languages of Morocco, yet it remains severely under-resourced for speech technology: pub licly available labelled audio is scarce, generally lacks information on the regional variety spoken, and is often of uneven transcription quality. This article describes the TutlAit dataset, a corpus of Moroccan Tamazight speech paired with Modern Standard Arabic text and explicit regional accent labels. The data were collected with TutlAit, a purpose-built crowdsourcing web application (React 18 front end, Django 5 / Django REST Framework back-end, PostgreSQL database). Native speakers recruited through targeted LinkedIn and Instagram campaigns created an account, declared their regional variety (Atlas, Souss, Rif or other) and demographic information, and then contributed through two workflows: Text-to Audio, in which an Arabic sentence is displayed and the volunteer records its oral Tamazight rendering in the browser, and Audio-to-Text, in which a Tamazight excerpt is played and the volunteer types its Arabic transcription. A complemen tary set of segments was obtained from freely accessible Tamazight audiovisual media, segmented and annotated with ELAN and imported through a bulk CSV/ZIP pipeline. Every upload is converted server-side to 16kHz mono WAV, hashed with SHA-256 for duplicate rejection, checked for duration bounds and validated by an administrator. The dataset contains 13,384 audio files totalling 75,231 seconds (approximately 20.9 hours, about 3.01GB). The Atlas variety accounts for 9,956 files (14.08h) and the Souss variety for 3,378 files (6.75h); small Rif (22 files) and Kabyle (28 files) subsets are also included. The corpus can be reused for speech recognition, speech translation and accent identification for Moroccan Tamazight.",
+    "author": [
+      {
+        "family": "Chadi",
+        "given": "Mohamed-Amine"
+      },
+      {
+        "family": "Arbi",
+        "given": "Ezzahra Ait El"
+      },
+      {
+        "family": "Khayoub",
+        "given": "Ismail"
+      },
+      {
+        "family": "Fadili",
+        "given": "Aymane"
+      },
+      {
+        "family": "Ennhili",
+        "given": "Yassine"
+      },
+      {
+        "family": "Bouali",
+        "given": "Jadjigua"
+      },
+      {
+        "family": "Inhid",
+        "given": "Hanane"
+      },
+      {
+        "family": "Ameksa",
+        "given": "Mohammed"
+      },
+      {
+        "family": "Mousannif",
+        "given": "Hajar"
+      }
+    ],
+    "citation-key": "chadiTutlAitV1Crowdsourced2026",
+    "id": "3005271/KZS3RQ8S",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          27
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2609.38219",
+    "number": "arXiv:2609.38219",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "Morocco",
+      "crowdsourcing",
+      "speech dataset",
+      "speech recognition"
+    ],
+    "title": "TutlAit v1: a crowdsourced Moroccan Tamazight speech dataset with Arabic transcriptions and regional accent labels",
+    "type": "article"
+  },
+  {
     "URL": "https://aylgorith.com/openai-gpt5-digital-colonialism/",
     "abstract": "At 3 AM in Kibera, Grace processes torture and murder for $1.32/hour while OpenAI raises $40 billion. This is the hidden human cost of AI supremacy.",
     "accessed": {
@@ -9862,6 +11831,181 @@
     "type": "report"
   },
   {
+    "DOI": "10.63317/4g7i3kqszquh",
+    "URL": "https://aclanthology.org/2026.lrec-1.109/",
+    "abstract": "Decoder-only language models can be adapted to diverse tasks through instruction finetuning, but the extent to which this generalizes at small scale for low-resource languages remains unclear. We focus on the languages of South Africa, where we are not aware of a publicly available decoder-only model that explicitly targets all eleven official written languages, nine of which are low-resource. We introduce MzansiText, a curated multilingual pretraining corpus with a reproducible filtering pipeline, and MzansiLM, a 125M-parameter language model trained from scratch. We evaluate MzansiLM on natural language understanding and generation using three adaptation regimes: monolingual task-specific finetuning, multilingual task-specific finetuning, and general multi-task instruction finetuning. Monolingual task-specific finetuning achieves strong performance on data-to-text generation, reaching 20.65 BLEU on isiXhosa and competing with encoder-decoder baselines over ten times larger. Multilingual task-specific finetuning benefits closely related languages on topic classification, achieving 78.5% macro-F1 on isiXhosa news classification. While MzansiLM adapts effectively to supervised NLU and NLG tasks, few-shot reasoning remains challenging at this model size, with performance near chance even for much larger decoder-only models. We release MzansiText and MzansiLM to provide a reproducible decoder-only baseline and clear guidance on adaptation strategies for South African languages at small scale.",
+    "author": [
+      {
+        "family": "Lombard",
+        "given": "Anri M."
+      },
+      {
+        "family": "Mawere",
+        "given": "Simbarashe"
+      },
+      {
+        "family": "Aina",
+        "given": "Temi"
+      },
+      {
+        "family": "Wolff",
+        "given": "Ethan"
+      },
+      {
+        "family": "Gumede",
+        "given": "Sbonelo"
+      },
+      {
+        "family": "Novick",
+        "given": "Elan"
+      },
+      {
+        "family": "Meyer",
+        "given": "Francois"
+      },
+      {
+        "family": "Buys",
+        "given": "Jan"
+      }
+    ],
+    "citation-key": "lombardMzansiTextMzansiLMOpen2026",
+    "container-title": "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    "editor": [
+      {
+        "family": "Piperidis",
+        "given": "Stelios"
+      },
+      {
+        "family": "Bel",
+        "given": "Núria"
+      },
+      {
+        "family": "van den Heuvel",
+        "given": "Henk"
+      },
+      {
+        "family": "Ide",
+        "given": "Nancy"
+      },
+      {
+        "family": "Krek",
+        "given": "Simon"
+      },
+      {
+        "family": "Toral",
+        "given": "Antonio"
+      }
+    ],
+    "id": "3005271/LMT63QP8",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: lombard-etal-2026-mzansitext",
+    "page": "1394-1408",
+    "publisher": "ELRA Language Resource Association",
+    "publisher-place": "Palma de Mallorca, Spain",
+    "tags": [
+      "African languages",
+      "South Africa",
+      "dataset",
+      "large language models",
+      "low-resource languages",
+      "natural language processing"
+    ],
+    "title": "MzansiText and MzansiLM: An Open Corpus and Decoder-Only Language Model for South African Languages",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.63317/536jn6g8rjnx",
+    "URL": "https://aclanthology.org/2026.lrec-1.627/",
+    "abstract": "DBpedia is a community-driven project that extracts structured knowledge from Wikipedia via language-specific chapters. We present the first steps toward the Amharic DBpedia chapter by extending the DBpedia Extraction Framework (DEF) to support Amharic Wikipedia, including language-specific components such as Ethiopian date parsers, an Ethiopian–Gregorian calendar converter, an Arabic–Ge’ez number converter, and Amharic template mappings, together with automated extraction pipelines and the publication of the resulting knowledge graph through a live website, DBpedia Databus collection, and query endpoints. For mapping, we evaluate the zero-shot NLLB-200 translation model on Amharic infobox property names, achieving a BLEU score of 45.31. For ontology alignment, we link mapped properties to DBpedia ontology properties across 58 DBpedia classes and benchmark multilingual encoders with Amharic support, including Afro-XLM-R Base, XLM-R Base, and Amharic fine-tuned mBERT. The fine-tuned Afro-XLM-R model achieves 92.1% Top-10 accuracy and strong ranking performance, as measured by Mean Reciprocal Rank (MRR). We release all resources developed for the Amharic DBpedia chapter, including the Ethiopian date parser, Ethiopian–Gregorian calendar converter, Arabic–Geʽez numeral converter, Amharic template mappings, automated extraction workflows, and the resulting Amharic DBpedia knowledge graph with public access via the DBpedia Databus collection, Tentris query endpoint, and the live website at am.dbpedia.org.",
+    "author": [
+      {
+        "family": "Alemayehu",
+        "given": "HIzkiel Mitiku"
+      },
+      {
+        "family": "Taffa",
+        "given": "Tilahun Abedissa"
+      },
+      {
+        "family": "Bayissa",
+        "given": "Meti Adane"
+      },
+      {
+        "family": "Zewge",
+        "given": "Andargachew Asfaw"
+      },
+      {
+        "family": "Zahera",
+        "given": "Hamada"
+      },
+      {
+        "family": "Usbeck",
+        "given": "Ricardo"
+      },
+      {
+        "family": "Ngonga Ngomo",
+        "given": "Axel-Cyrille"
+      }
+    ],
+    "citation-key": "alemayehuAmharicDBpediaChapter2026",
+    "container-title": "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    "editor": [
+      {
+        "family": "Piperidis",
+        "given": "Stelios"
+      },
+      {
+        "family": "Bel",
+        "given": "Núria"
+      },
+      {
+        "family": "van den Heuvel",
+        "given": "Henk"
+      },
+      {
+        "family": "Ide",
+        "given": "Nancy"
+      },
+      {
+        "family": "Krek",
+        "given": "Simon"
+      },
+      {
+        "family": "Toral",
+        "given": "Antonio"
+      }
+    ],
+    "id": "3005271/LS2XCWS9",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: alemayehu-etal-2026-amharic",
+    "page": "7894-7904",
+    "publisher": "ELRA Language Resource Association",
+    "publisher-place": "Palma de Mallorca, Spain",
+    "tags": [
+      "African languages",
+      "Amharic",
+      "Ge'ez script",
+      "linked open data",
+      "low-resource languages"
+    ],
+    "title": "Amharic DBpedia Chapter: A Knowledge Graph for a Low-Resource Language",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://www.uni.lu/c2dh-en/articles/exploring-public-and-digital-history-in-kenya/",
     "abstract": "From 28 to 30 April 2026, a team from the University of Luxembourg had the privilege of traveling to Nairobi, Kenya, for a week-long exchange centred on public and participatory history.",
     "accessed": {
@@ -10009,6 +12153,39 @@
     "title-short": "African ʿAjamī in the Digital Environment",
     "type": "article-journal",
     "volume": "15"
+  },
+  {
+    "DOI": "10.48550/arXiv.2606.28867",
+    "URL": "https://arxiv.org/abs/2606.28867",
+    "abstract": "Creative Commons licenses dominate African NLP corpus releases, but their compatibility rules are rarely applied. CC-BY-SA and CC-BY-NC cannot be combined in a single published dataset; a NoDerivs clause silently prohibits tokenisation and annotation. This paper audits the license provenance of over twenty corpus families used in African NLP, constructs a six-tier compatibility matrix, and applies it to three case-study languages: Kituba/Munukutuba, Zarma, and Moore. Four failure modes are documented with primary-source evidence: outright prohibition (JW300, removed from OPUS after a legal audit confirmed Terms of Service violation); composite license misrepresentation (WAXAL, whose CC-BY 4.0 claim is contradicted by its own HuggingFace dataset card); a NoDerivs clause hidden behind a CC-BY label (Tanzil); and data persistence failure (the Congolese Radio Corpus, where 402 of 405 source URLs are now dead). A pre-annotation due diligence checklist and a survey of legally clean enrichment opportunities close the paper.",
+    "author": [
+      {
+        "family": "Gassen",
+        "given": "Ernst van"
+      }
+    ],
+    "citation-key": "gassenOpenIncompatibleLicense2026",
+    "id": "3005271/LZDK5SAG",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          27
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2606.28867\nPublished as: Proceedings of Resources for African Indigenous Languages (RAIL) 2026, pages 128-139. ELRA, 2026",
+    "number": "arXiv:2606.28867",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "data governance",
+      "dataset",
+      "low-resource languages"
+    ],
+    "title": "Open but Incompatible: A License Compatibility Analysis of Corpora for Low-Resource African Languages",
+    "type": "article"
   },
   {
     "DOI": "10.18535/sshj.v10i08.2452",
@@ -10639,6 +12816,41 @@
     "type": "article-journal"
   },
   {
+    "URL": "https://arxiv.org/abs/2605.04177",
+    "abstract": "As LLMs enter conflict monitoring, understanding systematic distortions in their outputs is critical for humanitarian accountability. We evaluate four vanilla open-weight models Gemma 3 4B, Llama 3.2 3B, Mistral 7B, and OLMo 2 7B and two domain-adapted models, AfroConfliBERT and AfroConfliLLAMA, on Nigeria and Cameroon conflict-event classification against ACLED, a gold-standard dataset with multi-stage verification. We find a bifurcated divergence in normative directionality. Open-weight models exhibit statistically significant False Illegitimation bias: Gemma misclassifies to 18.29% of legitimate battles as civilian-targeted violence while making zero False Legitimation errors. By contrast, AfroConfliBERT and AfroConfliLLAMA achieve near-directional neutrality, with Legitimization Bias differences indistinguishable from zero. Yet domain adaptation does not eliminate actor-based selection bias. Both adapted models show statistically significant actor bias comparable to vanilla LLMs; in Nigeria, state actors are legitimized 36.5% more often than non-state actors in identical tactical contexts. Open-weight outputs are also fragile to geography-specific lexical framing: delegitimizing phrases produce flip rates up to 66.7% in Cameroon and 34.2% in Nigeria, while perturbations salient in one context may not matter in another. Error trace profiling shows models mask normative bias through unfaithful rationale confabulations. In contrast, AfroConfliBERT and AfroConfliLLAMA are largely robust, with near-zero flip rates across perturbation categories. Overall, current models are not ready for unsupervised deployment in conflict monitoring. We call for fairness-aware fine-tuning to reduce actor-based selection bias, mandatory adversarial robustness evaluation against lexical manipulation, and context-specific human-in-the-loop oversight calibrated to regional difficulty.",
+    "author": [
+      {
+        "family": "Muki",
+        "given": "Hoffmann"
+      },
+      {
+        "family": "Owolabi",
+        "given": "Olukunle"
+      }
+    ],
+    "citation-key": "mukiAreLLMsReady2026",
+    "id": "3005271/NMI9XYC5",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          5
+        ]
+      ]
+    },
+    "note": "arXiv:2605.04177",
+    "tags": [
+      "Cameroon",
+      "Nigeria",
+      "West Africa",
+      "algorithmic bias",
+      "large language models"
+    ],
+    "title": "Are LLMs Ready for Conflict Monitoring? Empirical Evidence from West Africa",
+    "type": "article"
+  },
+  {
     "URL": "https://www.globalcenter.ai/research/responsible-ai-governance-in-africa-prospects-for-outcomes-based-regulation",
     "abstract": "The imperative for responsible Artificial Intelligence (AI) governance is becoming increasingly evident as advances in AI technology and the relevance of these technologies in tackling various global challenges continue to unravel. This paper explores the model of outcomes-based regulation as a governance framework for fostering responsible AI practices. Drawing on a review of legal and technological perspectives, this paper investigates the implications of outcomes-based regulation on the development and deployment of AI-based systems in Africa.\n\nThe paper explores the role of regulatory bodies, corporate actors, and public participation in shaping and enforcing outcomes-based AI regulation at a national and transnational level in Africa. Through an analysis of emerging AI regulatory frameworks globally, this paper analyses the design of outcomes-based AI regulation and the need to embrace a flexible and adaptive regulatory approach that is centred on sustainable and inclusive development. Finally, this paper addresses opportunities for governments to consider AI regulation that involves a clear definition of the outcomes (the what) while the regulated institutions participate actively in designing the means to achieve the outcome (the how).",
     "accessed": {
@@ -11200,6 +13412,60 @@
     "type": "webpage"
   },
   {
+    "URL": "https://arxiv.org/abs/2611.06504",
+    "abstract": "Multilingual benchmarks for African languages mostly translate generic questions into local languages, measuring linguistic competence but not whether models know facts about Africa. We introduce NaijaFacts, a benchmark of factual and statistical questions about Nigeria, authored by native speakers and grounded in authoritative official statistics, with every question available in English, Nigerian Pidgin, Yorùbá, Igbo, and Hausa. Answering similar questions for the UK and US yields a country by language matrix that disentangles a language effect (the model knows the fact but degrades in a low-resource language) from a knowledge effect (the fact is absent in every language). Across eight frontier and Nigeria-adapted models, the knowledge effect dominates: English-query accuracy is 49-50% for the US/UK but 20% for Nigeria. The language effect is smaller and tracks web representation, degrading from English to Yorùbá (9 points on Nigeria, up to 24 on US/UK questions). We find scale does not help: the strongest models reach 66-79% on the UK and the US but none exceed 31% on Nigerian statistics. Extending to all 54 African countries with our best performing frontier model shows the same profile continent-wide, 96% on culture and 98% on politics against 26% on statistics, so the gap is not specific to Nigeria.",
+    "author": [
+      {
+        "family": "Afolabi",
+        "given": "Zainab"
+      },
+      {
+        "family": "Kozodoi",
+        "given": "Nikita"
+      },
+      {
+        "family": "Butler",
+        "given": "Jack"
+      },
+      {
+        "family": "Khalidson",
+        "given": "Babs"
+      },
+      {
+        "family": "Francis",
+        "given": "Sabastine Dekaa"
+      },
+      {
+        "family": "Ezeilo",
+        "given": "Christiana I."
+      },
+      {
+        "family": "Adeseye",
+        "given": "Olosunde Akinlolu"
+      }
+    ],
+    "citation-key": "afolabiNaijaFactsFrameworkDisentangling2026",
+    "id": "3005271/PLH6BZAX",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          4
+        ]
+      ]
+    },
+    "note": "arXiv:2611.06504",
+    "tags": [
+      "African languages",
+      "Nigeria",
+      "benchmarks",
+      "large language models"
+    ],
+    "title": "NaijaFacts: A Framework for Disentangling Language from Knowledge in Facts about Nigeria",
+    "type": "article"
+  },
+  {
     "DOI": "10.1017/hia.2019.26",
     "ISSN": "0361-5413, 1558-2744",
     "URL": "https://doi.org/10.1017/hia.2019.26",
@@ -11416,6 +13682,51 @@
     "volume": "60"
   },
   {
+    "DOI": "10.48550/arXiv.2606.00193",
+    "URL": "https://arxiv.org/abs/2606.00193",
+    "abstract": "The rapid spread of fake news on social media has become a major challenge, particularly in multilingual and under-resourced contexts such as North Africa. In this paper, we introduce BOUTEF, a large-scale multilingual corpus designed to study the propagation, characteristics, and impact of fake news in Algeria and Tunisia. The corpus integrates three complementary components: fake narratives, genuine narratives, and associated user-generated comments, along with verified debunking information. It covers a wide range of languages and linguistic varieties, including MSA, Algerian and Tunisian dialects, Arabizi, French, English, and code-switched language. Building on this resource, we conduct a comprehensive empirical analysis combining quantitative and qualitative approaches. We examine thematic distributions, linguistic and rhetorical strategies, sentiment patterns, and social engagement dynamics. Statistical analyses reveal significant associations between thematic categories and message veracity, as well as strong correlations between user engagement and the visibility of fake content. Our findings show that fake news relies heavily on emotionally charged narratives, sensational framing, and hybrid linguistic practices that enhance virality and audience engagement. In contrast, debunking content adopts a more factual and verification-oriented style. Furthermore, a comparative analysis between Algeria and Tunisia highlights both shared dynamics and country-specific characteristics shaped by sociopolitical contexts. The results emphasize the role of informal language practices in the diffusion and reception of misinformation. By providing a rich, annotated, and publicly available dataset, this work contributes to advancing research on fake news detection, low-resource language processing, and the understanding of information disorders in complex linguistic environments.",
+    "author": [
+      {
+        "family": "Smaili",
+        "given": "Kamel"
+      },
+      {
+        "family": "Toughrai",
+        "given": "Yassine"
+      },
+      {
+        "family": "Laggoun",
+        "given": "Amina"
+      },
+      {
+        "family": "Langlois",
+        "given": "David"
+      }
+    ],
+    "citation-key": "smailiBOUTEFMultilingualCorpus2026",
+    "id": "3005271/PWAFLDYF",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          29
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2606.00193",
+    "number": "arXiv:2606.00193",
+    "publisher": "arXiv",
+    "tags": [
+      "Africa",
+      "digital media",
+      "disinformation",
+      "social media"
+    ],
+    "title": "BOUTEF: A Multilingual Corpus for FakeNews in North Africa -- Language as a Weapon",
+    "type": "article"
+  },
+  {
     "DOI": "10.1007/s00146-026-03247-8",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-026-03247-8",
@@ -11623,6 +13934,79 @@
     ],
     "title": "African Data Ethics: A Discursive Framework for Black Decolonial AI",
     "title-short": "African Data Ethics",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.18653/2026.emnlp-main.692",
+    "ISBN": "979-8-89176-459-0",
+    "URL": "https://aclanthology.org/2026.emnlp-main.692/",
+    "abstract": "Safety evaluation of Large Language Models (LLMs) remains heavily English-centric, leaving Low-Resource Languages (LRLs), particularly African ones, critically underexplored. We introduce TUKABENCH, a jailbreak benchmark for seven African languages that extends JailbreakBench (JBB) beyond direct translation through four settings: human translation of JBB prompts, English adaptation to African contexts followed by human translation, human curated prompts validated through interaction with GPT-5.2 to filter out easily detectable patterns, and code-switched prompts combining English and African languages. These settings isolate the effects of language, cultural grounding, and prompt evasiveness on model safety. Across closed and open models, prompting in African languages reduces refusal relative to English, with culturally adapted prompts leading to least refusal. The evaluation also surfaces two structural limitations: model comprehension failures and reduced LLM-as-a-judge reliability in LRLs. To capture the first, we introduce Deflection alongside Refused and Jailbroken; to assess the second, we validate outputs with human annotations, showing that judge-human agreement drops in lower-resource languages and less commonly supported scripts.",
+    "author": [
+      {
+        "family": "Akinode",
+        "given": "Victor Olalekan"
+      },
+      {
+        "family": "Li",
+        "given": "Senyu"
+      },
+      {
+        "family": "Hamidouche",
+        "given": "Wassim"
+      },
+      {
+        "family": "Zamir",
+        "given": "Syed Waqas"
+      },
+      {
+        "family": "Becker-Reshef",
+        "given": "Inbal"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "akinodeTukaBenchCulturallyGrounded2026",
+    "container-title": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    "editor": [
+      {
+        "family": "Lee",
+        "given": "Hung-Yi"
+      },
+      {
+        "family": "Dev",
+        "given": "Sunipa"
+      },
+      {
+        "family": "Li",
+        "given": "Junyi Jessy"
+      },
+      {
+        "family": "Elliott",
+        "given": "Desmond"
+      }
+    ],
+    "id": "3005271/Q6X9NDHL",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: akinode-etal-2026-tukabench",
+    "page": "15907-15930",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Budapest, Hungary",
+    "tags": [
+      "AI safety",
+      "African languages",
+      "benchmarks",
+      "large language models"
+    ],
+    "title": "TukaBench: A Culturally Grounded Jailbreak Benchmark for African Languages",
     "type": "paper-conference"
   },
   {
@@ -12132,6 +14516,112 @@
     "type": "paper-conference"
   },
   {
+    "DOI": "10.18653/2026.emnlp-main.757",
+    "ISBN": "979-8-89176-459-0",
+    "URL": "https://aclanthology.org/2026.emnlp-main.757/",
+    "abstract": "The dominance of colonial languages in African education and scientific communication limits how hundreds of millions of speakers of African languages access and produce scientific knowledge. A core obstacle is the lack of established scientific terminology in these languages. We introduce AfriScience-MT, a parallel corpus covering six African languages (Amharic, Hausa, Luganda, Northern Sotho, Yorùbá, and isiZulu) across 11 scientific domains. Professional translators, working with expert science communicators, translated plain language summaries of scientific papers into each target language and created new terms where none existed. We benchmark machine translation systems and large language models in zero-shot, few-shot, and fine-tuned settings. Our results show that closed-source models outperform all open-source models at both the sentence and document levels: GPT-5.4 and Gemini-3.1-Flash-Lite lead with average sentence-level COMET scores of 68.3 and 68.0, respectively, and tie at an average document-level COMET of 48.3. Among open systems, fine-tuned NLLB-1.3B reaches 67.3 at the sentence level, and TranslateGemma-12B reaches 44.0 at the document level with 1-shot in-context learning. We release AfriScience-MT to support benchmarking and document-level scientific African MT.",
+    "author": [
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Gwadabe",
+        "given": "Tajuddeen"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      },
+      {
+        "family": "Khalo",
+        "given": "Nomonde"
+      },
+      {
+        "family": "Ahmad",
+        "given": "Ibrahim Said"
+      },
+      {
+        "family": "Modupe",
+        "given": "Abiodun"
+      },
+      {
+        "family": "Mumm",
+        "given": "Anina"
+      },
+      {
+        "family": "Biyela",
+        "given": "Sibusiso"
+      },
+      {
+        "family": "Rabie",
+        "given": "Michelle"
+      },
+      {
+        "family": "Havemann",
+        "given": "Johanna"
+      },
+      {
+        "family": "Rei",
+        "given": "Marek"
+      },
+      {
+        "family": "Abbott",
+        "given": "Jade"
+      },
+      {
+        "family": "Marivate",
+        "given": "Vukosi"
+      }
+    ],
+    "citation-key": "abdulmuminAfriScienceMTDecolonizingScience2026",
+    "container-title": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    "editor": [
+      {
+        "family": "Lee",
+        "given": "Hung-Yi"
+      },
+      {
+        "family": "Dev",
+        "given": "Sunipa"
+      },
+      {
+        "family": "Li",
+        "given": "Junyi Jessy"
+      },
+      {
+        "family": "Elliott",
+        "given": "Desmond"
+      }
+    ],
+    "id": "3005271/RZ8JDUZ4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: abdulmumin-etal-2026-afriscience",
+    "page": "17506-17555",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Budapest, Hungary",
+    "tags": [
+      "African languages",
+      "decolonisation",
+      "knowledge production",
+      "low-resource languages",
+      "machine translation"
+    ],
+    "title": "AfriScience-MT: Towards Decolonizing Science in Africa through Text Translation",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://archivi.ng/the-archivist/stories/issue-1/the-economics-of-archiving-old-newspapers",
     "abstract": "We're digitally archiving old Nigerian newspapers to make history accessible to everyone.",
     "accessed": {
@@ -12176,6 +14666,40 @@
     ],
     "title": "The Economics of Archiving Old Newspapers",
     "type": "webpage"
+  },
+  {
+    "DOI": "10.48550/arXiv.2608.21369",
+    "URL": "https://arxiv.org/abs/2608.21369",
+    "abstract": "Nigerian Pidgin is one of Africa's most widely spoken languages, yet remains severely underrepresented in language model evaluation. Existing benchmarks primarily focus on translation, transcription, or generic sentiment analysis, leaving critical aspects of culturally grounded language understanding unmeasured. We introduce Wazobia Eval, a benchmark for evaluating Nigerian Pidgin emotion understanding, sarcasm detection, and cultural reasoning. The benchmark is built on a manually annotated dataset containing over 550 examples and a 16-category emotion taxonomy designed to capture culturally specific emotional registers that are not represented in conventional sentiment frameworks. Wazobia Eval provides standardized evaluation protocols and benchmark tasks for assessing model performance on nuanced Nigerian language understanding. We present the benchmark design, annotation methodology, taxonomy development process, and preliminary pilot evaluation results. Our goal is to provide foundational evaluation infrastructure for Nigerian language AI and establish a reproducible benchmark for future research. The dataset is publicly available at https://huggingface.co/WAZOBIALABS.",
+    "author": [
+      {
+        "family": "Okoye",
+        "given": "Stephanie"
+      }
+    ],
+    "citation-key": "okoyeWazobiaEvalBenchmark2026",
+    "id": "3005271/S7EYEIHU",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          21
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2608.21369",
+    "number": "arXiv:2608.21369",
+    "publisher": "arXiv",
+    "tags": [
+      "Nigeria",
+      "Nigerian Pidgin",
+      "benchmarks",
+      "large language models",
+      "sentiment analysis"
+    ],
+    "title": "Wazobia Eval: A Benchmark for Nigerian Pidgin Emotion Understanding, Sarcasm Detection, and Cultural Reasoning",
+    "type": "article"
   },
   {
     "DOI": "10.1007/s00146-026-03345-7",
@@ -12305,6 +14829,188 @@
     ],
     "title": "NLP Tools for African Languages: Overview",
     "title-short": "NLP Tools for African Languages",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.18653/2026.emnlp-main.1896",
+    "ISBN": "979-8-89176-459-0",
+    "URL": "https://aclanthology.org/2026.emnlp-main.1896/",
+    "abstract": "Despite their linguistic diversity and global significance, African languages remain underrepresented in research and resources to support NLP. We aim to bridge this gap by introducing AfriSUD, the first multilingual collection of syntactically annotated treebanks for nine diverse African languages spanning major language families and regions across Sub-Saharan Africa. Using the Surface-Syntactic Universal Dependencies (SUD) framework, our community-led effort provides high-quality, native-speaker-verified data that capture typological key features such as agglutination and tone. We evaluate a range of models on AfriSUD for part-of-speech tagging and dependency parsing, including non-transformer baselines, multilingual pretrained encoders, and LLMs. Our results reveal a significant syntax gap, where models still show clear limitations across the nine languages, suggesting that existing architectures may not fully capture the structural diversity of African-language syntax.",
+    "author": [
+      {
+        "family": "Buzaaba",
+        "given": "Happy"
+      },
+      {
+        "family": "Dione",
+        "given": "Cheikh Mouhamadou Bamba"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      },
+      {
+        "family": "Kahane",
+        "given": "Sylvain"
+      },
+      {
+        "family": "Guillaume",
+        "given": "Bruno"
+      },
+      {
+        "family": "Gerdes",
+        "given": "Kim"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      },
+      {
+        "family": "Guan",
+        "given": "Kevin"
+      },
+      {
+        "family": "Aremu",
+        "given": "Anuoluwapo"
+      },
+      {
+        "family": "Etori",
+        "given": "Naome A"
+      },
+      {
+        "family": "Inyang",
+        "given": "Utitofon"
+      },
+      {
+        "family": "Nabende",
+        "given": "Peter"
+      },
+      {
+        "family": "Bamutura",
+        "given": "David Sabiiti"
+      },
+      {
+        "family": "Bukula",
+        "given": "Andiswa"
+      },
+      {
+        "family": "Akinade",
+        "given": "Idris"
+      },
+      {
+        "family": "Uchechukwu",
+        "given": "Chinedu"
+      },
+      {
+        "family": "Mabuya",
+        "given": "Rooweither"
+      },
+      {
+        "family": "Fellbaum",
+        "given": "Christiane"
+      }
+    ],
+    "citation-key": "buzaabaAfriSUDDependencyTreebank2026",
+    "container-title": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    "editor": [
+      {
+        "family": "Lee",
+        "given": "Hung-Yi"
+      },
+      {
+        "family": "Dev",
+        "given": "Sunipa"
+      },
+      {
+        "family": "Li",
+        "given": "Junyi Jessy"
+      },
+      {
+        "family": "Elliott",
+        "given": "Desmond"
+      }
+    ],
+    "id": "3005271/SLFMAQ8M",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: buzaaba-etal-2026-afrisud",
+    "page": "43227-43248",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Budapest, Hungary",
+    "tags": [
+      "African languages",
+      "computational linguistics",
+      "dataset",
+      "low-resource languages"
+    ],
+    "title": "AfriSUD: A Dependency Treebank Collection for Evaluating Models on African Languages",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.63317/2zgo4ih7o2ch",
+    "URL": "https://aclanthology.org/2026.rail-1.10/",
+    "abstract": "Multilingual NLP has expanded rapidly through large-scale pretraining and cross-lingual transfer, yet this progress remains structurally uneven across writing systems. This survey reframes multilingual NLP around scripts rather than languages, arguing that writing systems constitute an under-theorized axis of computational inequality. Focusing on African scripts — Indigenous (Vai, Ge’ez, Tifinagh), modern (ADLaM, N’Ko), and adapted Arabic-based (Ajami)—we analyze how script properties interact with digital infrastructure, tokenization, and downstream task performance. We organize the literature across four analytical layers: infrastructural (Unicode and input systems), representational (segmentation efficiency and vocabulary allocation), functional (task-level disparities), and epistemic (evaluation bias and the “low-resource” framing). Synthesizing evidence from 47 studies, we show that performance gaps across scripts arise primarily from engineering design choices rather than intrinsic linguistic complexity. We conclude by outlining a research agenda for native multiscript foundation models, including script-aware scaling laws, tokenizer equity metrics, and evaluation reform. We argue that multiscript equity is not a peripheral concern but a structural precondition for genuine multilingual inclusion",
+    "author": [
+      {
+        "family": "Traore",
+        "given": "Mamady"
+      },
+      {
+        "family": "Le",
+        "given": "Ngoc Tan"
+      },
+      {
+        "family": "Sadat",
+        "given": "Fatiha"
+      }
+    ],
+    "citation-key": "traoreReclaimingAfricanVoices2026",
+    "container-title": "Proceedings of Resources for African Indigenous Languages (RAIL) 2026 @ LREC 2026",
+    "editor": [
+      {
+        "family": "Matfunjwa",
+        "given": "Muzi"
+      },
+      {
+        "family": "Setaka",
+        "given": "Mmasibidi"
+      },
+      {
+        "family": "Mabuya",
+        "given": "Rooweither"
+      },
+      {
+        "family": "van Zaanen",
+        "given": "Menno"
+      }
+    ],
+    "id": "3005271/SP2HH6YB",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: traore-etal-2026-reclaiming",
+    "page": "96-106",
+    "publisher": "ELRA Language Resources Association (ELRA)",
+    "publisher-place": "Palma, Mallorca (Spain)",
+    "tags": [
+      "African languages",
+      "Ajami",
+      "Ge'ez script",
+      "epistemic justice",
+      "natural language processing"
+    ],
+    "title": "Reclaiming African Voices: Surveying Indigenous Writing Systems for Inclusive NLP",
     "type": "paper-conference"
   },
   {
@@ -12471,6 +15177,48 @@
     "title": "Digital Archiving as an Act of Literary Rescue: Challenges and Prospects for Preserving Hausa, Yoruba, and Igbo Oral Texts in Nigeria",
     "type": "article-journal",
     "volume": "6"
+  },
+  {
+    "DOI": "10.48550/arXiv.2609.24016",
+    "URL": "https://arxiv.org/abs/2609.24016",
+    "abstract": "Commercial large language models are increasingly deployed across African fintech infrastructure for fraud detection and customer communication, yet no Nigerian or African continental regulatory instrument specifies what pre-deployment evaluation such systems must undergo before procurement. This paper reviews African fintech AI governance across global, continental, and Nigerian instruments, and shows that safety is affirmed as a principle while pre-deployment evaluation is operationally unspecified. Generic safety benchmarks cannot surface the failure modes most relevant to this domain, since none contain Nigerian institutional content or test for false positive misclassification of legitimate financial communications. These claims are demonstrated using SafeAlert, a purpose-built evaluation kit applied to six commercial models across three system prompt conditions. Results show that models resisting generic harmful content requests still produce complete fraud scripts under specific framing, and that several models misclassify most legitimate Nigerian bank communications as suspicious or fraudulent, a failure invisible to standard safety evaluation. The paper concludes with a regulatory framework proposing pre-deployment evaluation requirements for the CBN, NITDA, SEC, and the AU, arguing that the identified gap reflects an absence of regulatory specification, not a shortage of technical or financial resources.",
+    "author": [
+      {
+        "family": "Uduimoh",
+        "given": "Andrew Anogie"
+      },
+      {
+        "family": "Yusuf",
+        "given": "Hadiza Umar"
+      },
+      {
+        "family": "Osho",
+        "given": "Oluwafemi"
+      }
+    ],
+    "citation-key": "uduimohContextAwarePreDeploymentEvaluation2026",
+    "id": "3005271/SUSEAKT8",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          21
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2609.24016",
+    "number": "arXiv:2609.24016",
+    "publisher": "arXiv",
+    "tags": [
+      "AI governance",
+      "AI policy",
+      "Nigeria",
+      "fintech",
+      "regulatory framework"
+    ],
+    "title": "Context-Aware Pre-Deployment Evaluation of AI Systems: A Regulatory Framework for Nigerian Fintech",
+    "type": "article"
   },
   {
     "DOI": "10.1007/s00146-025-02731-x",
@@ -12705,6 +15453,83 @@
     "type": "report"
   },
   {
+    "DOI": "10.63317/4pz98ojeeqpw",
+    "URL": "https://aclanthology.org/2026.lrec-1.253/",
+    "abstract": "We present the first ever dataset of manually segmented and transcribed Ajami manuscripts written in Wolof. The term Ajami refers to modified Arabic-script orthographies used to transcribe African languages. Handwritten text recognition (HTR) and optical character recognition (OCR) models for Arabic-script languages perform poorly on African languages written in Ajami orthographies because these languages are not represented in the pre-training data of the models. This leads to recognition models being unable to extract unique Arabic-script letters and ubiquitous diacritics used in African languages, and struggling to adapt to various calligraphy styles used across Africa. We release the following as an open-source dataset: an ALTO formatting of high-quality images of handwritten and printed, 20th–century Wolof manuscripts; manual segmentation (region and line); and manual transcriptions. We extend our contribution by evaluating several Arabic-script recognition models intended for historical manuscripts and find they produce character error rates (CER) of 61–81%. Transcriptions produced by the evaluated recognition models, as well as a keyboard to transcribe Wolof Ajami manuscripts, are released as well. The digitally transcribed text in the dataset can also be utilized for various natural language processing (NLP) and historical linguistic tasks.",
+    "author": [
+      {
+        "family": "Yousuf",
+        "given": "Oreen"
+      },
+      {
+        "family": "Diagne",
+        "given": "Elhadji Djibril"
+      },
+      {
+        "family": "Høgel",
+        "given": "Christian"
+      },
+      {
+        "family": "Megyesi",
+        "given": "Beata"
+      },
+      {
+        "family": "Nivre",
+        "given": "Joakim"
+      }
+    ],
+    "citation-key": "yousufDatasetWolofAjami2026",
+    "container-title": "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    "editor": [
+      {
+        "family": "Piperidis",
+        "given": "Stelios"
+      },
+      {
+        "family": "Bel",
+        "given": "Núria"
+      },
+      {
+        "family": "van den Heuvel",
+        "given": "Henk"
+      },
+      {
+        "family": "Ide",
+        "given": "Nancy"
+      },
+      {
+        "family": "Krek",
+        "given": "Simon"
+      },
+      {
+        "family": "Toral",
+        "given": "Antonio"
+      }
+    ],
+    "id": "3005271/T7WK8Q3P",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: yousuf-etal-2026-dataset",
+    "page": "3234-3239",
+    "publisher": "ELRA Language Resource Association",
+    "publisher-place": "Palma de Mallorca, Spain",
+    "tags": [
+      "African manuscripts",
+      "Ajami",
+      "Wolof",
+      "handwritten text recognition",
+      "optical character recognition"
+    ],
+    "title": "A Dataset of Wolof Ajami Manuscripts for HTR and OCR",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://rpublc.com/africa-2/artificial-intelligence-health-impact/",
     "abstract": "AI is opening the door to health systems that can learn, adapt and act. Can Africa harness it to leap ahead?",
     "accessed": {
@@ -12799,6 +15624,47 @@
     "title": "Who Will Own and Control Africa's AI Energy Future?",
     "type": "article-magazine",
     "volume": "9"
+  },
+  {
+    "DOI": "10.48550/arXiv.2608.26434",
+    "URL": "https://arxiv.org/abs/2608.26434",
+    "abstract": "Code-switching is pervasive in bilingual African conversation, yet most ASR systems assume monolingual input and are evaluated on curated monolingual benchmarks. We present AfriSwitch, a 61.36-hour human-transcribed benchmark of in-the-wild code-switched speech spanning 16 African languages and language varieties, released with switch-level English span tags, perutterance Code-Mixing Index (CMI), and switch-point counts. Corpus statistics show that mixing behaviour varies widely across African languages along two largely independent axes: how often speakers alternate, and how balanced the mixture is. No single scalar captures how code-switched a language is. Benchmarking five open and commercial multilingual ASR systems zero-shot yields word error rates far above published monolingual figures for the same languages, with the best system averaging 35.93% WER and no system falling below 24% on any language. Africa-targeted training, not model scale or nominal language coverage, best predicts performance.",
+    "author": [
+      {
+        "family": "Ashungafac",
+        "given": "Gabrial Zencha"
+      },
+      {
+        "family": "Awobade",
+        "given": "Busayo"
+      },
+      {
+        "family": "Olatunji",
+        "given": "Tobi"
+      }
+    ],
+    "citation-key": "ashungafacAfriSwitchBenchmarkIntheWild2026",
+    "id": "3005271/TSP7RWX8",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          26
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2608.26434",
+    "number": "arXiv:2608.26434",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "speech dataset",
+      "speech recognition"
+    ],
+    "title": "AfriSwitch: A Benchmark for In-the-Wild African Code-Switched Speech Recognition",
+    "type": "article"
   },
   {
     "ISSN": "1938-4122",
@@ -13283,6 +16149,83 @@
     "volume": "40"
   },
   {
+    "DOI": "10.63317/2ibxrv25uwgo",
+    "URL": "https://aclanthology.org/2026.lrec-1.460/",
+    "abstract": "We introduce SALAN, a large-scale speech dataset covering eight of the major indigenous languages of Niger: Zarma, Hausa, Buduma, Gourmantchema, Tubu, Tamasheq, Fulfulde, and Kanuri. The final dataset exceeds 2,000 hours of audio, largely sourced from radio broadcasts and community recordings. We transcribed portions of the audio using the MMS model and conducted manual verification for 110 hours across Zarma and Hausa. We then used active learning to expand annotation to an additional 5 hours of high-uncertainty Zarma segments. To evaluate SALAN’s utility for ASR, We fine-tuned both Wav2vec2 XLS-R and Whisper on Zarma subsets and carried out additional pre-training with multilingual unlabeled data. Our best model achieved a word error rate of 25.3% and a character error rate of 6.2%. SALAN and the trained models will be made publicly available for use by researchers and speakers, with the potential to impact over 20 million individuals in Niger and neighboring countries.",
+    "author": [
+      {
+        "family": "Keita",
+        "given": "Mamadou K."
+      },
+      {
+        "family": "Homan",
+        "given": "Christopher M."
+      },
+      {
+        "family": "Prud'hommeaux",
+        "given": "Emily"
+      },
+      {
+        "family": "Sako",
+        "given": "Abdoulaye"
+      },
+      {
+        "family": "Diallo",
+        "given": "Seydou"
+      }
+    ],
+    "citation-key": "keitaSALANMassiveASR2026",
+    "container-title": "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    "editor": [
+      {
+        "family": "Piperidis",
+        "given": "Stelios"
+      },
+      {
+        "family": "Bel",
+        "given": "Núria"
+      },
+      {
+        "family": "van den Heuvel",
+        "given": "Henk"
+      },
+      {
+        "family": "Ide",
+        "given": "Nancy"
+      },
+      {
+        "family": "Krek",
+        "given": "Simon"
+      },
+      {
+        "family": "Toral",
+        "given": "Antonio"
+      }
+    ],
+    "id": "3005271/UYZGTAA4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: keita-etal-2026-salan",
+    "page": "5821-5827",
+    "publisher": "ELRA Language Resource Association",
+    "publisher-place": "Palma de Mallorca, Spain",
+    "tags": [
+      "African languages",
+      "Niger",
+      "automatic speech recognition",
+      "language resources",
+      "speech dataset"
+    ],
+    "title": "SALAN: A Massive ASR Dataset for the Languages of Niger",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://jamesyeku.com/2026/04/16/my-unpackable-library-ai-erasures-and-the-african-archive/",
     "abstract": "Text of Keynote Remarks delivered at the Africana Librarians Council’s 2026 spring meeting on April 16, 2026.",
     "accessed": {
@@ -13329,6 +16272,59 @@
     "title": "My Unpackable Library: AI Erasures and the African Archive",
     "title-short": "My Unpackable Library",
     "type": "post-weblog"
+  },
+  {
+    "DOI": "10.63317/2ewucnr8r5hq",
+    "URL": "https://aclanthology.org/2026.rail-1.13/",
+    "abstract": "Creative Commons (CC) licenses are prevalent in African natural language processing (NLP) corpus releases, but their compatibility implications are rarely examined systematically. CC-BY-SA and CC-BY-NC cannot be combined in a single published dataset; a NoDerivs (ND) clause prohibits redistribution of tokenised or annotated derivatives. This paper presents an empirical audit of license provenance across more than twenty corpus families used in African NLP, applying established compatibility rules to three case-study languages: Kituba/Munukutuba, Zarma, and Moore. Four failure modes are documented with primary-source evidence: outright prohibition (JW300, removed from OPUS after a legal audit confirmed a Terms of Service violation); composite license misrepresentation (WAXAL, whose CC-BY 4.0 claim is contradicted by its HuggingFace dataset card); a ND restriction not reflected in the CC-BY label (Tanzil); and data persistence failure (the Congolese Radio Corpus, where 402 of 405 source URLs are no longer accessible). A due diligence checklist and a survey of legally compliant enrichment opportunities conclude the paper. We argue that lawful data use is an ethical baseline: for African language communities with limited institutional recourse, license violations are not only legal risks but ethical failures that compound existing power asymmetries.",
+    "author": [
+      {
+        "family": "van Gassen",
+        "given": "Ernst A.P."
+      }
+    ],
+    "citation-key": "vangassenOpenUnvettedEthics2026",
+    "container-title": "Proceedings of Resources for African Indigenous Languages (RAIL) 2026 @ LREC 2026",
+    "editor": [
+      {
+        "family": "Matfunjwa",
+        "given": "Muzi"
+      },
+      {
+        "family": "Setaka",
+        "given": "Mmasibidi"
+      },
+      {
+        "family": "Mabuya",
+        "given": "Rooweither"
+      },
+      {
+        "family": "van Zaanen",
+        "given": "Menno"
+      }
+    ],
+    "id": "3005271/V86HKPIT",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5
+        ]
+      ]
+    },
+    "note": "Citation Key: van-gassen-2026-open",
+    "page": "128-139",
+    "publisher": "ELRA Language Resources Association (ELRA)",
+    "publisher-place": "Palma, Mallorca (Spain)",
+    "tags": [
+      "African languages",
+      "corpus construction",
+      "data ethics",
+      "data governance",
+      "intellectual property"
+    ],
+    "title": "Open but Unvetted: The Ethics of African Language Data",
+    "type": "paper-conference"
   },
   {
     "URL": "https://digitalorientalist.com/2026/01/27/wikipedia-as-an-open-access-tool-for-restituting-knowledge-on-african-past/",
@@ -13527,6 +16523,55 @@
     "volume": "64"
   },
   {
+    "DOI": "10.48550/arXiv.2611.22580",
+    "URL": "https://arxiv.org/abs/2611.22580",
+    "abstract": "Large language models (LLMs) are increasingly deployed across various sectors. However, current evaluation benchmarks are insufficient to assess the applicability of these models in local African contexts, as most focus on linguistic fluency (grammar/translation) rather than cultural competence. The few existing benchmarks that measure general knowledge or social conventions do not capture the African deontic modality, i.e., the strict norms and taboos that govern diverse social interactions. In this paper, we introduce AfriNORM, a scenario-based, multiple-choice question dataset designed to measure and diagnose the normative reasoning limitations of LLMs when applied to African sociocultural contexts. We introduce two metrics: a Universal Commonsense Bias Score (UCBS) to quantify commonsense bias in LLM and a Distractor Bias Score (DBS) to quantify an LLM's limited understanding of African cultural norms. We also conduct a case study on the Yorùbá language, identifying confusion gaps in two closed-source LLMs, \"Gemini 2.0 Flash\" and \"GPT-5\", and one open-source LLM, \"Llama 3.1 8B Instruct\" when prompted in English versus Yorùbá. While their accuracy in English is high, their performance in Yorùbá is much lower, attributable to cultural confusion rather than simple bias, indicating that the models exhibit semantic confusion when reasoning about norms in Yorùbá.",
+    "author": [
+      {
+        "family": "Gali",
+        "given": "Ahmad Samuel"
+      },
+      {
+        "family": "Belay",
+        "given": "Tadesse Destaw"
+      },
+      {
+        "family": "Abdulmumin",
+        "given": "Idris"
+      },
+      {
+        "family": "Yimam",
+        "given": "Seid Muhie"
+      },
+      {
+        "family": "Muhammad",
+        "given": "Shamsuddeen Hassan"
+      }
+    ],
+    "citation-key": "galiAfriNORMEvaluationBenchmark2026",
+    "id": "3005271/VI2CQUSI",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          17
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2611.22580",
+    "number": "arXiv:2611.22580",
+    "publisher": "arXiv",
+    "tags": [
+      "AI ethics",
+      "African languages",
+      "benchmark",
+      "large language models"
+    ],
+    "title": "AfriNORM: An Evaluation Benchmark for Normative Reasoning of LLMs Across African Cultures",
+    "type": "article"
+  },
+  {
     "DOI": "10.48550/arXiv.2506.02280",
     "URL": "https://doi.org/10.48550/arXiv.2506.02280",
     "abstract": "Large Language Models (LLMs) are transforming Natural Language Processing (NLP), but their benefits are largely absent for Africa's 2,000 low-resource languages. This paper comparatively analyzes African language coverage across six LLMs, eight Small Language Models (SLMs), and six Specialized SLMs (SSLMs). The evaluation covers language coverage, training sets, technical limitations, script problems, and language modelling roadmaps. The work identifies 42 supported African languages and 23 available public data sets, and it shows a big gap where four languages (Amharic, Swahili, Afrikaans, and Malagasy) are always treated while there is over 98\\% of unsupported African languages. Moreover, the review shows that just Latin, Arabic, and Ge'ez scripts are identified while 20 active scripts are neglected. Some of the primary challenges are lack of data, tokenization biases, computational costs being very high, and evaluation issues. These issues demand language standardization, corpus development by the community, and effective adaptation methods for African languages.",
@@ -13640,6 +16685,96 @@
     "title": "Navigating hope and risk of AI for digital citizenship: perceptions of benefits, risks, and governance from African perspectives",
     "type": "article-journal",
     "volume": "41"
+  },
+  {
+    "DOI": "10.48550/arXiv.2610.11930",
+    "URL": "https://arxiv.org/abs/2610.11930",
+    "abstract": "Generative artificial intelligence is reshaping how information is produced, accessed, and circulated, while enabling disinformation campaigns of increasing scale and sophistication. There is currently no clear evidence that fully autonomous AI swarms conduct influence operations at scale, but their enabling capabilities are advancing. We define malicious AI swarms as coordinated, persistent, and adaptive multi-agent systems designed for influence operations, distinguishing them from AI-assisted content production and centrally managed synthetic personas. We examine their implications for hybrid regimes and conflict-affected states in Africa, where institutional constraints and fragile media environments may heighten vulnerability. Drawing on Mali and Ethiopia, we consider how automated influence could infiltrate communities, fabricate consensus, and erode trust in governance and development. The cases illustrate different configurations of state and non-state influence: competing actors in Mali's fragmented information environment, and more organized state-led strategies of narrative management in Ethiopia. African-language and training-data asymmetries may constrain influence capabilities while weakening defensive responses. Hybrid human-AI operations could combine automated scale and adaptation with local knowledge and credibility. This forward-looking risk analysis develops a scenario of increasingly accessible AI-driven coordination, rather than claiming that autonomous swarms are already operating at scale in Africa. We propose a layered governance approach linking technical safeguards to platform accountability, civic institutions, and regional coordination to protect democratic participation, peacebuilding, and development.",
+    "author": [
+      {
+        "family": "Schroeder",
+        "given": "Daniel Thilo"
+      },
+      {
+        "family": "Lutscher",
+        "given": "Philipp M."
+      },
+      {
+        "family": "Badji",
+        "given": "Samba Dialimpa"
+      },
+      {
+        "family": "Brenner",
+        "given": "Stefan"
+      },
+      {
+        "family": "Dong",
+        "given": "Wenchao"
+      },
+      {
+        "family": "Haidemariam",
+        "given": "Tsehaye"
+      },
+      {
+        "family": "Ibrahim",
+        "given": "Saheed Bidemi"
+      },
+      {
+        "family": "Kebede",
+        "given": "Amanuel Tesfaye"
+      },
+      {
+        "family": "Kunst",
+        "given": "Jonas R."
+      },
+      {
+        "family": "Langguth",
+        "given": "Johannes"
+      },
+      {
+        "family": "Lemaire",
+        "given": "Pauline"
+      },
+      {
+        "family": "Moges",
+        "given": "Mulatu Alemayehu"
+      },
+      {
+        "family": "Olejnik",
+        "given": "Lukasz"
+      },
+      {
+        "family": "Orgeret",
+        "given": "Kristin Skare"
+      },
+      {
+        "family": "Walulya",
+        "given": "Gerald"
+      }
+    ],
+    "citation-key": "schroederAutomatedDisinformationMalicious2026",
+    "id": "3005271/VLDNSKGI",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          8
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.11930",
+    "number": "arXiv:2610.11930",
+    "publisher": "arXiv",
+    "tags": [
+      "AI and Africa",
+      "AI governance",
+      "Ethiopia",
+      "Mali",
+      "disinformation"
+    ],
+    "title": "Automated Disinformation and Malicious AI Swarms: Risks for Democracy and Development in Africa",
+    "type": "article"
   },
   {
     "URL": "https://aylgorith.com/how-africa-builds-the-future/",
@@ -13990,6 +17125,136 @@
     "volume": "46"
   },
   {
+    "DOI": "10.18653/v1/2026.acl-long.1965",
+    "ISBN": "979-8-89176-390-6",
+    "URL": "https://aclanthology.org/2026.acl-long.1965/",
+    "abstract": "Despite representing nearly one-third of the world’s languages, African languages remain critically underserved by modern NLP technologies, with 88% classified as severely underrepresented or completely ignored in computational linguistics. We present the African Languages Lab (All Lab), a comprehensive research initiative that addresses this technological gap through systematic data collection, model development, and empirical analysis. Our contributions include: (1) a quality-controlled data collection pipeline, yielding the largest validated African multi-modal speech and text dataset spanning 40 languages with 19 billion text tokens and 12,628 hours of aligned speech data; (2) extensive experimental validation demonstrating that even modest-scale models, when fine-tuned on targeted language data, achieve substantial improvements over untrained baselines, averaging +23.69 ChrF++, +0.33 COMET, and +15.34 BLEU points across 31 evaluated languages; and (3) a comparative analysis against Google Translate in which a 1B-parameter model matched or surpassed the commercial system in several languages including Yoruba and Twi, revealing that data scarcity, rather than model scale, constitutes the primary bottleneck for low-resource NLP, and suggesting that systematic dataset development yields disproportionate returns for low-resource languages.",
+    "author": [
+      {
+        "family": "Issaka",
+        "given": "Sheriff"
+      },
+      {
+        "family": "Wang",
+        "given": "Keyi"
+      },
+      {
+        "family": "Ajibola",
+        "given": "Yinka"
+      },
+      {
+        "family": "Samuel-Ipaye",
+        "given": "Oluwatumininu"
+      },
+      {
+        "family": "Zhang",
+        "given": "Zhaoyi"
+      },
+      {
+        "family": "Jimenez",
+        "given": "Nicte Aguillon"
+      },
+      {
+        "family": "Agyei",
+        "given": "Evans Kofi"
+      },
+      {
+        "family": "Lin",
+        "given": "Abraham"
+      },
+      {
+        "family": "Ramachandran",
+        "given": "Rohan"
+      },
+      {
+        "family": "Mumin",
+        "given": "Sadick Abdul"
+      },
+      {
+        "family": "Nchifor",
+        "given": "Faith"
+      },
+      {
+        "family": "Issah",
+        "given": "Mohammed Shuraim"
+      },
+      {
+        "family": "Gonzalez",
+        "given": "Erick Rosas"
+      },
+      {
+        "family": "Liu",
+        "given": "Lieqi"
+      },
+      {
+        "family": "Kpei",
+        "given": "Sylvester"
+      },
+      {
+        "family": "Osei",
+        "given": "Jemimah Kusi"
+      },
+      {
+        "family": "Ajeneza",
+        "given": "Carlene"
+      },
+      {
+        "family": "Boateng",
+        "given": "Persis"
+      },
+      {
+        "family": "Yeboah",
+        "given": "Prisca Adwoa Dufie"
+      },
+      {
+        "family": "Gabriel",
+        "given": "Saadia"
+      }
+    ],
+    "citation-key": "issakaAfricanLanguagesLab2026a",
+    "container-title": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "editor": [
+      {
+        "family": "Liakata",
+        "given": "Maria"
+      },
+      {
+        "family": "Moreira",
+        "given": "Viviane P."
+      },
+      {
+        "family": "Zhang",
+        "given": "Jiajun"
+      },
+      {
+        "family": "Jurgens",
+        "given": "David"
+      }
+    ],
+    "id": "3005271/W9QCP3HD",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7
+        ]
+      ]
+    },
+    "note": "Citation Key: issaka-etal-2026-african",
+    "page": "42460-42477",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "San Diego, California, United States",
+    "tags": [
+      "African languages",
+      "dataset creation",
+      "low-resource languages",
+      "machine translation",
+      "speech dataset"
+    ],
+    "title": "The African Languages Lab: A Collaborative Approach to Advancing Low-Resource African NLP",
+    "type": "paper-conference"
+  },
+  {
     "DOI": "10.1162/AFAR.a.847",
     "ISSN": "0001-9933",
     "URL": "https://doi.org/10.1162/AFAR.a.847",
@@ -14232,6 +17497,68 @@
     "title": "Cultural and ethical dimensions of anthropomorphizing technology in Africa",
     "type": "article-journal",
     "volume": "41"
+  },
+  {
+    "DOI": "10.18653/2026.findings-emnlp.1308",
+    "ISBN": "979-8-89176-462-0",
+    "URL": "https://aclanthology.org/2026.findings-emnlp.1308/",
+    "abstract": "Language Identification (LID), the task of determining the language of a given text, is a fundamental preprocessing step for multilingual NLP. While recent work has expanded African LID, existing systems remain limited in both language coverage and fine-grained discrimination among closely related languages and varieties. We introduce AFROSCOPE, a unified framework for African LID that includes AFROSCOPE-DATA, a dataset covering 640 languages, and AFROSCOPE-MODELS, a suite of strong LID models with broad African language coverage. To address persistent confusions among related or geographically proximate languages, we propose a hierarchical classification approach leveraging AFROSCOPE-MIRROR, a specialized embedding model for targeted disambiguation. This approach improves macro-F1 by 4.55 points on a confusable-language subset compared to our strongest base model. We further analyze cross-lingual transfer and domain effects, showing how language-family structure, script compatibility, and domain coverage shape LID performance. Finally, we position African LID as an enabling technology for measuring Africa's linguistic landscape in digital text and release AFROSCOPE-DATA and AFROSCOPE-MODELS online.",
+    "author": [
+      {
+        "family": "Kwon",
+        "given": "Sang Yun"
+      },
+      {
+        "family": "Elmadany",
+        "given": "AbdelRahim A."
+      },
+      {
+        "family": "Abdul-Mageed",
+        "given": "Muhammad"
+      }
+    ],
+    "citation-key": "kwonAFROSCOPEFrameworkStudying2026",
+    "container-title": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+    "editor": [
+      {
+        "family": "Lee",
+        "given": "Hung-Yi"
+      },
+      {
+        "family": "Dev",
+        "given": "Sunipa"
+      },
+      {
+        "family": "Li",
+        "given": "Jessy"
+      },
+      {
+        "family": "Elliott",
+        "given": "Desmond"
+      }
+    ],
+    "id": "3005271/WQF7GZ7R",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: kwon-etal-2026-afroscope",
+    "page": "27651-27676",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Budapest, Hungary",
+    "tags": [
+      "African languages",
+      "language resources",
+      "linguistic diversity",
+      "multilingual AI",
+      "natural language processing"
+    ],
+    "title": "AFROSCOPE: A Framework for Studying the Linguistic Landscape of Africa",
+    "type": "paper-conference"
   },
   {
     "DOI": "10.2979/mnd.2022.a908479",
@@ -14831,6 +18158,48 @@
     "volume": "40"
   },
   {
+    "URL": "https://arxiv.org/abs/2603.21795",
+    "abstract": "Africa's participation in modern AI development is constrained by severe infrastructural and policy gaps. Important barriers include limited access to high-performance computing (HPC), restricted cloud access due to payment system mismatches, volatile exchange rates, and strict data sovereignty laws that fragment regional collaboration between African Union (AU) member states. Although initiatives such as Cassava AI's network of AI factories to be deployed across the continent signal the growing interest in adopting AI in Africa, these projects remain very targeted, while continental adoption still requires better coordination between African stakeholders. Drawing on official declarations on AI adoption across the continent, this paper offers both qualitative and quantitative evidence that sustainable AI adoption requires robust digital foundations through balanced access to compute, data, and the energy that makes it possible. We refer to these foundations as the \"right enablers\", considering them as crucial components for success within the current context of the global AI race. We also introduce the \\textit{Africa AI Compute Tracker (ACT)}, an interactive map to monitor the availability of AI-ready HPC systems throughout the continent. This tool represents the first open-source effort to consolidate data on Africa's evolving HPC landscape, and aims to encourage more transparency from local AI stakeholders while facilitating broader access for AI developers. The work presented in this paper underscores the urgency of tangible actions aimed at closing the AI divide and allowing Africa to actively shape its AI future.",
+    "author": [
+      {
+        "family": "Manouan",
+        "given": "Cédric"
+      },
+      {
+        "family": "Anagbah",
+        "given": "Miquilina"
+      },
+      {
+        "family": "Douha",
+        "given": "N'guessan Yves-Roland"
+      },
+      {
+        "family": "Barros",
+        "given": "João"
+      }
+    ],
+    "citation-key": "manouanTakeTrainAfrica2026",
+    "id": "3005271/X8WYE269",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          23
+        ]
+      ]
+    },
+    "note": "arXiv:2603.21795",
+    "tags": [
+      "AI and Africa",
+      "AI governance",
+      "AI infrastructure",
+      "AI sovereignty"
+    ],
+    "title": "Take the Train: Africa at the Crossroad of Modern AI",
+    "type": "article"
+  },
+  {
     "URL": "http://hdl.handle.net/11427/11762",
     "abstract": "This mini-dissertation is a personal, methodological , and scholarly study of a seven month visual art program at !Khwa ttu: San Culture Education Centre. It centres on the fraught issue of the representation of the Bushmen, with a particular focus on the violence of representation through the photographic genre. Through this mini-dissertation I attempt to re-imagine the photograph in relation to the Bushmen; through an interrogation of the medium as one that has the potential for healing, dialogue and empowerment. The act of looking is discussed, and I raise questions of ethics and photographs as well as questions of ownership of photographs in relation to the Bushmen of southern Africa. Since this project was an opportunity to engage in rhetoric, particularly on the definition of the Bushmen, a core element of this project is the participation and the voice of the !Khwa ttu Reference Group.This participation was underscored by the group both engaging in the past through historical imagery, and attempting to use the past as a springboard to re-imagine their future.",
     "accessed": {
@@ -15043,6 +18412,97 @@
     "volume": "16"
   },
   {
+    "URL": "https://arxiv.org/abs/2605.04208",
+    "abstract": "Large language models (LLMs) have demonstrated impressive multilingual capabilities for well-resourced languages, yet their performance on low-resource African languages remains poorly understood and largely unevaluated. This paper presents Nsanku, a systematic benchmark that evaluates the zero-shot machine translation performance of 19 open-weight and proprietary LLMs across 43 Ghanaian languages paired with English. Evaluation sentences were sourced from the YouVersion Bible platform, providing 300 sentence pairs per language. Two complementary automatic metrics are employed: Bilingual Evaluation Understudy (BLEU) and Character n-gram F-Score (chrF), alongside an average accuracy score and a cross-language consistency dimension. Nsanku represents the most comprehensive LLM translation evaluation for Ghanaian languages conducted to date. Results show that gemini-2.5-flash achieves the highest overall average score of 26.88 (BLEU: 24.60, chrF: 29.16), followed by claude-sonnet-4-5 at 24.87 (BLEU: 22.46, chrF: 27.28) and gpt-4.1 at 23.20 (BLEU: 21.15, chrF: 25.24). Among open-weight models, kimi-k2-instruct-0905 leads at an average score of 20.87. A critical finding from the consistency analysis is that no model and no language reached the Leaders quadrant of high performance and high consistency simultaneously, indicating that current LLMs are not yet reliably usable for Ghanaian language translation at scale. Siwu achieved the highest per-language average score at 25.73 while Nkonya scored lowest at 11.65. Nsanku establishes a publicly available, community-extensible evaluation infrastructure for African language NLP research.",
+    "author": [
+      {
+        "family": "Moore",
+        "given": "Stephen E."
+      },
+      {
+        "family": "Owusu",
+        "given": "Mich-Seth"
+      },
+      {
+        "family": "Asare",
+        "given": "Akwasi"
+      },
+      {
+        "family": "Gyamfi",
+        "given": "Lawrence Adu"
+      },
+      {
+        "family": "Azunre",
+        "given": "Paul"
+      },
+      {
+        "family": "Budu",
+        "given": "Joel"
+      },
+      {
+        "family": "Asiamah",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Dzobo",
+        "given": "Elias"
+      },
+      {
+        "family": "Newman",
+        "given": "Kelvin"
+      },
+      {
+        "family": "Benefo",
+        "given": "Edmund O."
+      },
+      {
+        "family": "Datsomor",
+        "given": "Gerhardt"
+      },
+      {
+        "family": "Appiah",
+        "given": "Onesimus Addo"
+      },
+      {
+        "family": "Banful",
+        "given": "Ama Branoa"
+      },
+      {
+        "family": "Kpatah",
+        "given": "Lucas Woedem"
+      },
+      {
+        "family": "Deishini",
+        "given": "Saani Mustapha"
+      },
+      {
+        "family": "Ayernor",
+        "given": "John"
+      }
+    ],
+    "citation-key": "mooreNsankuEvaluatingZeroShot2026",
+    "id": "3005271/XNPFVEME",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          5
+        ]
+      ]
+    },
+    "note": "arXiv:2605.04208",
+    "tags": [
+      "African languages",
+      "Ghana",
+      "benchmarks",
+      "large language models",
+      "machine translation"
+    ],
+    "title": "Nsanku: Evaluating Zero-Shot Translation Performance of LLMs for Ghanaian Languages",
+    "type": "article"
+  },
+  {
     "DOI": "10.38159/ehass.2026778",
     "ISSN": "2720-7722",
     "URL": "https://doi.org/10.38159/ehass.2026778",
@@ -15088,6 +18548,137 @@
     "title": "Challenges in documenting South Africa’s oral traditions and indigenous languages",
     "type": "article-journal",
     "volume": "7"
+  },
+  {
+    "DOI": "10.18653/v1/2026.findings-eacl.179",
+    "ISBN": "979-8-89176-386-9",
+    "URL": "https://aclanthology.org/2026.findings-eacl.179/",
+    "abstract": "Despite remarkable progress in multilingual machine translation (MT), the majority of African—especially East African—languages remain significantly underrepresented both in benchmark datasets and state-of-the-art (SOTA) MT models. This persistent exclusion from mainstream technologies not only limits equitable access, but constrains the development of tools that accurately reflect the region’s linguistic and cultural diversity. Recent advances in open-source large language models have demonstrated strong multilingual MT capabilities through data-efficient adaptation strategies. However, little work has explored their potential for low-resource African languages. We introduce AfriMMT-EA, the first highly multilingual benchmark and MT dataset for East African languages. Our datasets comprise 54 local languages across five East African countries. We used these data to fine-tune two multilingual versions of Gemma-3. We compare models' performance on these languages with larger off-the-shelf baselines. We release our data and models, in the interest of advancing MT for these low-resource languages and their communities.",
+    "author": [
+      {
+        "family": "Etori",
+        "given": "Naome A"
+      },
+      {
+        "family": "Ezema",
+        "given": "Kelechi"
+      },
+      {
+        "family": "Robinson",
+        "given": "Nathaniel Romney"
+      },
+      {
+        "family": "David",
+        "given": "Davis"
+      },
+      {
+        "family": "Kondoro",
+        "given": "Alfred Malengo"
+      },
+      {
+        "family": "Makori",
+        "given": "Elisha Ondieki"
+      },
+      {
+        "family": "Mollel",
+        "given": "Michael Samwel"
+      },
+      {
+        "family": "Gini",
+        "given": "Maria"
+      }
+    ],
+    "citation-key": "etoriAfriMMTEAMultidomainMachine2026",
+    "container-title": "Findings of the Association for Computational Linguistics: EACL 2026",
+    "editor": [
+      {
+        "family": "Demberg",
+        "given": "Vera"
+      },
+      {
+        "family": "Inui",
+        "given": "Kentaro"
+      },
+      {
+        "family": "Marquez",
+        "given": "Lluís"
+      }
+    ],
+    "id": "3005271/Y24M5SZI",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: etori-etal-2026-afrimmt",
+    "page": "3459-3492",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "dataset",
+      "low-resource languages",
+      "machine translation"
+    ],
+    "title": "AfriMMT-EA: Multi-domain Machine Translation for Low-Resource East African Languages",
+    "type": "paper-conference"
+  },
+  {
+    "DOI": "10.18653/v1/2026.findings-eacl.330",
+    "ISBN": "979-8-89176-386-9",
+    "URL": "https://aclanthology.org/2026.findings-eacl.330/",
+    "abstract": "Hallucinations generated by Large Language Models (LLMs) pose significant challenges for their application to low-resource languages. We present Multi-Hall-SA, a cross-lingual benchmark for hallucination detection spanning English and four low-resource South African languages: isiZulu, isiXhosa, Sepedi, and Sesotho. Derived from government texts, this benchmark categorizes hallucinations into four types aligned with established taxonomies of factual errors: temporal shifts, entity errors, numerical inaccuracies, and location mistakes. Human validation confirms the quality and cross-lingual alignment of our synthetically generated hallucinations. Our cross-lingual alignment methodology enables direct performance comparison between high-resource and low-resource languages, revealing notable gaps in detection capabilities. Evaluation across four state-of-the-art models shows they detect up to 23.6% fewer hallucinations in South African languages compared to English. Knowledge augmentation reduces this disparity, decreasing cross-lingual performance gaps by 59.4% on average. Beyond introducing a validated resource for low-resource languages, Multi-Hall-SA provides a framework for evaluating and improving factual reliability across linguistic boundaries, advancing more inclusive and equitable AI development.",
+    "author": [
+      {
+        "family": "Ralethe",
+        "given": "Sello"
+      },
+      {
+        "family": "Buys",
+        "given": "Jan"
+      }
+    ],
+    "citation-key": "raletheMultiHallSACrosslingualBenchmark2026",
+    "container-title": "Findings of the Association for Computational Linguistics: EACL 2026",
+    "editor": [
+      {
+        "family": "Demberg",
+        "given": "Vera"
+      },
+      {
+        "family": "Inui",
+        "given": "Kentaro"
+      },
+      {
+        "family": "Marquez",
+        "given": "Lluís"
+      }
+    ],
+    "id": "3005271/YDKSCHUY",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: ralethe-buys-2026-multi",
+    "page": "6282-6296",
+    "publisher": "Association for Computational Linguistics",
+    "publisher-place": "Rabat, Morocco",
+    "tags": [
+      "African languages",
+      "South Africa",
+      "benchmarks",
+      "hallucination",
+      "large language models"
+    ],
+    "title": "Multi-Hall-SA: A Cross-lingual Benchmark for Multi-Type Hallucination Detection in Low-Resource South African Languages",
+    "type": "paper-conference"
   },
   {
     "URL": "https://community.mozilladatacollective.com/building-an-african-voice-for-ai-inside-the-institute-of-african-digital-humanities/",
@@ -15313,6 +18904,40 @@
     ],
     "title": "Implications of Open-Source Large Language Models for Responsible AI Development in Africa",
     "type": "report"
+  },
+  {
+    "URL": "https://arxiv.org/abs/2604.22730",
+    "abstract": "We investigate whether neural models trained exclusively on modern morphological data can recover cross-lingual lexical structure consistent with historical reconstruction. Using BantuMorph v7, a transformer over Bantu morphological paradigms, we analyze 14 Eastern and Southern Bantu languages, extract encoder embeddings for their noun and verb lemmas, and identify 728 noun and 1,525 verb cognate candidates shared across 5+ languages. Evaluating these candidates against established historical resources-the Bantu Lexical Reconstructions database (BLR3; 4,786 reconstructed Proto-Bantu forms) and the ASJP basic vocabulary-we confirm 10 of the top 11 noun candidates (90.9%) align with previously reconstructed Proto-Bantu forms, including *-ntU 'person' (8 languages), *gombe 'cow' (9 languages), and *mUn (9 languages). Extending to verbs, 12 verb cognates align with reconstructed Proto-Bantu roots, including *-bon- 'see' and *-jIm- 'stand', each attested across wide geographic ranges. Cross-model validation using an independent translation model (NLLB-600M) confirms these patterns: both models recover cognate clusters and phylogenetic groupings consistent with established Guthrie-zone classifications (p < 0.01). Cross-lingual noun class analysis reveals that all 13 productive classes maintain >0.83 cosine similarity across languages (within-class > between-class, p < 10^-9). Our dataset is restricted to Eastern and Southern Bantu, so we interpret these results as recovering shared Bantu lexical structure consistent with Proto-Bantu rather than definitively distinguishing Proto-Bantu retentions from later regional innovations.",
+    "author": [
+      {
+        "family": "Mutisya",
+        "given": "Hillary"
+      },
+      {
+        "family": "Mugane",
+        "given": "John"
+      }
+    ],
+    "citation-key": "mutisyaNeuralRecoveryHistorical2026",
+    "id": "3005271/Z4YT4WK4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          24
+        ]
+      ]
+    },
+    "note": "arXiv:2604.22730",
+    "tags": [
+      "African languages",
+      "Bantu languages",
+      "computational linguistics",
+      "historical linguistics"
+    ],
+    "title": "Neural Recovery of Historical Lexical Structure in Bantu Languages from Modern Data",
+    "type": "article"
   },
   {
     "ISBN": "978-1-5179-1326-7",
