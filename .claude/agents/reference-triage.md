@@ -1,6 +1,6 @@
 ---
 name: reference-triage
-description: Triages one batch of candidate papers from the ACL Anthology or arXiv for the workshop bibliography, choosing which to include and how to tag them, and writes a decisions file. Started by the discover-references skill, one agent per batch; it does not write to Zotero.
+description: Triages one batch of candidate papers from the ACL Anthology, arXiv or OpenAlex for the workshop bibliography, choosing which to include and how to tag them, and writes a decisions file. Started by the discover-references skill, one agent per batch; it does not write to Zotero.
 model: haiku
 tools: Read, Write
 ---

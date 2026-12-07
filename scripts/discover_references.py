@@ -1,10 +1,10 @@
-"""Harvest candidate references from the ACL Anthology and arXiv, and record triage decisions.
+"""Harvest candidate references from the ACL Anthology, arXiv and OpenAlex, and record triage decisions.
 
 The pipeline (orchestrated by the ``discover-references`` skill):
 
-1. ``harvest`` downloads the ACL Anthology BibTeX dump (cached, conditional GET) and
-   queries the arXiv API, keeps papers that are substantively about Africa or African
-   languages, drops anything already in the bibliography, the review ledger or the
+1. ``harvest`` downloads the ACL Anthology BibTeX dump (cached, conditional GET),
+   queries the arXiv API and OpenAlex (humanities scholarship: journals, books, chapters),
+   keeps papers that are substantively about Africa or African languages, drops anything already in the bibliography, the review ledger or the
    current run, and writes batches to ``.cache/reference-discovery/run/``.
 2. Haiku triage agents (``.claude/agents/reference-triage.md``), one per batch and in
    parallel, write ``decisions-NN.json``: include or exclude, score, reason, tags.
@@ -17,12 +17,15 @@ The pipeline (orchestrated by the ``discover-references`` skill):
 
 Only the standard library is used. HTTP and sleep are injectable for offline tests.
 arXiv asks for at most one request every three seconds: https://info.arxiv.org/help/api/tou.html
+OpenAlex is queried without a key, so it shares a small free daily budget per IP address
+(about 100 list requests) and allows one complex search a second: https://help.openalex.org
 """
 
 import argparse
 from dataclasses import dataclass, field
 import datetime
 import gzip
+import html
 import http.client
 import json
 import os
@@ -58,6 +61,14 @@ ARXIV_PAGE_SIZE = 500
 ARXIV_BACKOFF_SECONDS = 30
 ARXIV_MAX_WAIT_SECONDS = 300
 ARXIV_MAX_RESULTS = 3000
+# Keyless OpenAlex: boolean searches with more than five operators get one request a second,
+# and each page costs a share of a daily budget, so pages are large and few.
+OPENALEX_API_URL = 'https://api.openalex.org/works'
+OPENALEX_PAGE_SIZE = 200
+OPENALEX_DELAY_SECONDS = 2
+OPENALEX_BACKOFF_SECONDS = 5
+OPENALEX_MAX_WAIT_SECONDS = 120
+OPENALEX_MAX_RESULTS = 2000  # per query; keyless paging stops at 10,000
 ACL_RETRIES = 3
 ACL_BACKOFF_SECONDS = 20
 ABSTRACT_LIMIT = 1800
@@ -609,6 +620,244 @@ def arxiv_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time.sl
             return
 
 
+# --- OpenAlex ---------------------------------------------------------------------------
+#
+# The ACL Anthology and arXiv cover computer science. OpenAlex brings in the humanities and
+# archives scholarship they miss: digital humanities journals, Africanist journals, books
+# and chapters. Its search is broad, so each query also needs a digital-methods term, a
+# humanities field or a journal list; relevance() then applies the same Africa filter.
+
+OPENALEX_DH_TERMS = (
+    'digital humanities', 'digital history', 'digital methods', 'artificial intelligence',
+    'machine learning', 'natural language processing', 'language model', 'language models',
+    'digitization', 'digitisation', 'digital archive', 'digital archives', 'text mining',
+    'topic modelling', 'topic modeling', 'optical character recognition',
+    'handwritten text recognition')
+# ISSNs checked against OpenAlex's sources on 2026-12-07; one ISSN per journal suffices.
+OPENALEX_DH_JOURNALS = {
+    'Digital Humanities Quarterly': '1938-4122',
+    'Digital Scholarship in the Humanities': '2055-7671',
+    'Journal of Cultural Analytics': '2371-4549',
+    'Journal of Open Humanities Data': '2059-481X',
+}
+OPENALEX_AFRICANIST_JOURNALS = {
+    'History in Africa': '0361-5413',
+    'African Studies Review': '0002-0206',
+    'The Journal of African History': '0021-8537',
+    'Africa': '0001-9720',
+    'Journal of Southern African Studies': '0305-7070',
+    'Journal of African Cultural Studies': '1369-6815',
+}
+OPENALEX_TYPES = ('article', 'book', 'book-chapter', 'review')
+OPENALEX_ARTS_AND_HUMANITIES = '12'  # OpenAlex field id
+OPENALEX_SELECT = ('id', 'doi', 'display_name', 'publication_year', 'publication_date', 'type',
+                   'authorships', 'primary_location', 'biblio', 'abstract_inverted_index')
+OPENALEX_CSL_TYPES = {'article': 'article-journal', 'review': 'article-journal', 'book': 'book',
+                      'book-chapter': 'chapter'}
+OPENALEX_ID_RE = re.compile(r'(W\d+)$')
+
+
+def _any_of(terms):
+    """An OpenAlex boolean group; a comma would end the filter value, so none may appear."""
+    return '(' + ' OR '.join(f'"{term}"' if ' ' in term else term for term in terms) + ')'
+
+
+def openalex_queries(since_year):
+    """Name -> OpenAlex filter. Each narrows Africa scholarship to digital methods or DH venues."""
+    common = f'from_publication_date:{since_year}-01-01,type:{"|".join(OPENALEX_TYPES)}'
+    africa, methods = _any_of(ARXIV_TERMS), _any_of(OPENALEX_DH_TERMS)
+    return {
+        'humanities': (f'title_and_abstract.search:{africa} AND {methods},'
+                       f'primary_topic.field.id:{OPENALEX_ARTS_AND_HUMANITIES},{common}'),
+        'DH journals': (f'primary_location.source.issn:{"|".join(OPENALEX_DH_JOURNALS.values())},'
+                        f'title_and_abstract.search:{africa},{common}'),
+        'Africanist journals': (f'primary_location.source.issn:{"|".join(OPENALEX_AFRICANIST_JOURNALS.values())},'
+                                f'title_and_abstract.search:{methods},{common}'),
+    }
+
+
+def fetch_openalex_page(query, page, *, opener=urllib.request.urlopen, sleep=time.sleep, retries=4):
+    """Return (works, total) for one page. No key and no contact address are sent.
+
+    Numbered pages, not cursor=: since 2026 OpenAlex answers 401 to keyless cursor paging past
+    the first page, while page=N works without a key for the first 10,000 results. A fixed
+    sort keeps the pages from shifting under a relevance ranking.
+    """
+    params = urllib.parse.urlencode({
+        'filter': query, 'per-page': OPENALEX_PAGE_SIZE, 'page': page,
+        'sort': 'publication_date:desc', 'select': ','.join(OPENALEX_SELECT),
+    })
+    request = urllib.request.Request(f'{OPENALEX_API_URL}?{params}', headers={'User-Agent': USER_AGENT})
+    for attempt in range(retries + 1):
+        wait = OPENALEX_BACKOFF_SECONDS * 2 ** attempt
+        try:
+            with opener(request, timeout=120) as response:
+                data = json.loads(response.read().decode('utf-8'))
+            if (not isinstance(data, dict) or not isinstance(data.get('results'), list)
+                    or not isinstance(data.get('meta'), dict)):
+                raise DiscoveryError('OpenAlex response has no results; it may be an error page')
+            meta = data['meta']
+            total = meta.get('count') if isinstance(meta.get('count'), int) else 0
+            return data['results'], total
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError,
+                http.client.IncompleteRead, UnicodeDecodeError) as error:
+            # ValueError covers a JSON decoding error and DiscoveryError.
+            if isinstance(error, urllib.error.HTTPError):
+                retryable = error.code == 429 or 500 <= error.code < 600
+                retry_after = (error.headers or {}).get('Retry-After', '')
+                if retry_after.isdigit():
+                    wait = max(wait, int(retry_after))
+                error.close()
+            else:
+                retryable = True
+            if not retryable or attempt == retries:
+                raise DiscoveryError(f'OpenAlex request failed: {error}') from None
+            sleep(min(wait, OPENALEX_MAX_WAIT_SECONDS))
+    raise AssertionError('Unreachable retry state')
+
+
+def clean_markup(value):
+    """OpenAlex titles and abstracts can carry HTML tags (<i>, <sub>) and entities (&amp;)."""
+    text = html.unescape(re.sub(r'<[^>]+>', '', value or ''))
+    return unicodedata.normalize('NFC', re.sub(r'\s+', ' ', text)).strip()
+
+
+def openalex_abstract(inverted_index):
+    """Rebuild the abstract OpenAlex stores as word -> positions."""
+    if not isinstance(inverted_index, dict):
+        return ''
+    words = {}
+    for word, positions in inverted_index.items():
+        for position in positions or ():
+            if isinstance(position, int):
+                words[position] = word
+    text = clean_markup(' '.join(words[position] for position in sorted(words)))
+    # Publishers often prefix the heading: "Abstract This article …".
+    return re.sub(r'^abstract\b[\s:.\-–—]*', '', text, flags=re.I)
+
+
+def bare_doi(value):
+    doi = re.sub(r'^https?://(?:dx\.)?doi\.org/', '', (value or '').strip(), flags=re.I)
+    return doi or None
+
+
+def openalex_authors(work):
+    return [name for authorship in work.get('authorships') or []
+            if (name := clean_markup((authorship.get('author') or {}).get('display_name')))]
+
+
+def openalex_csl(work):
+    """CSL-JSON for Zotero from the OpenAlex record the harvest already holds."""
+    work_id = OPENALEX_ID_RE.search(work.get('id') or '').group(1)
+    location = work.get('primary_location') or {}
+    source = location.get('source') or {}
+    biblio = work.get('biblio') or {}
+    doi = bare_doi(work.get('doi'))
+    csl_type = OPENALEX_CSL_TYPES.get(work.get('type'), 'article-journal')
+    if source.get('type') == 'conference':
+        csl_type = 'paper-conference'
+    container = clean_markup(source.get('display_name'))
+    # A book's "source" is its publisher's catalogue ("Routledge eBooks"), not a container.
+    if csl_type == 'book' or re.search(r'\beBooks$', container):
+        container = ''
+    publisher = source.get('host_organization_name')
+    # A repository (Zenodo, Figshare, a university's) only hosts the deposit: it is neither the
+    # container nor the publisher, and Zenodo's host would make CERN the publisher.
+    if source.get('type') == 'repository':
+        container = publisher = None
+    date = [int(part) for part in (work.get('publication_date') or '').split('-') if part.isdigit()]
+    if not date and isinstance(work.get('publication_year'), int):
+        date = [work['publication_year']]
+    first, last = biblio.get('first_page'), biblio.get('last_page')
+    item = {
+        'id': f'openalex-{work_id}',
+        'type': csl_type,
+        'title': clean_markup(work.get('display_name')),
+        # OpenAlex gives "Given Family", like arXiv.
+        'author': [arxiv_name(name) for name in openalex_authors(work)],
+        'container-title': container,
+        'publisher': publisher,
+        'issued': {'date-parts': [date]} if date else None,
+        'volume': biblio.get('volume'),
+        'issue': biblio.get('issue'),
+        'page': f'{first}-{last}' if first and last and first != last else first,
+        'ISSN': source.get('issn_l'),
+        'DOI': doi,
+        'URL': f'https://doi.org/{doi}' if doi else location.get('landing_page_url') or work.get('id'),
+        'abstract': openalex_abstract(work.get('abstract_inverted_index')),
+    }
+    return {key: value for key, value in item.items() if value not in (None, '', [])}
+
+
+def openalex_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time.sleep,
+                        max_results=OPENALEX_MAX_RESULTS, log=print, warnings=None):
+    """Run every query in openalex_queries(); a failed or capped query is reported, not fatal."""
+    warnings = [] if warnings is None else warnings
+    seen, requests_made = set(), 0
+    for name, query in openalex_queries(since_year).items():
+        page, read, total = 1, 0, None
+        while total is None or read < total:
+            if read >= max_results:
+                warnings.append(f'OpenAlex "{name}" results capped at {max_results}; the rest were not read')
+                log(f'  Warning: {warnings[-1]}')
+                break
+            if requests_made:
+                sleep(OPENALEX_DELAY_SECONDS)
+            requests_made += 1
+            try:
+                works, total = fetch_openalex_page(query, page, opener=opener, sleep=sleep)
+            except DiscoveryError as error:
+                # Keep what this and the other queries returned; nothing unseen is ledgered.
+                warnings.append(f'OpenAlex "{name}" incomplete: {error}')
+                log(f'  Warning: {warnings[-1]}')
+                break
+            read += len(works)
+            log(f'  OpenAlex ({name}): {min(read, total)} of {total} results read')
+            for work in works:
+                if candidate := openalex_candidate(work, since_year, seen):
+                    yield candidate
+            if not works:
+                break
+            page += 1
+
+
+def openalex_candidate(work, since_year, seen):
+    """One work as a Candidate, or None when it is off topic, a repeat, or ACL's or arXiv's."""
+    match = OPENALEX_ID_RE.search(work.get('id') or '') if isinstance(work, dict) else None
+    if not match or match.group(1) in seen:
+        return None
+    seen.add(match.group(1))
+    year = work.get('publication_year')
+    title = clean_markup(work.get('display_name'))
+    if not isinstance(year, int) or year < since_year or not title:
+        return None
+    location = work.get('primary_location') or {}
+    doi = bare_doi(work.get('doi'))
+    # The ACL and arXiv harvests carry these with their own ids and richer metadata: ACL
+    # versions are preferred, and a preprint is not what OpenAlex is here for.
+    origin = identifiers_for(doi, location.get('landing_page_url'))
+    if any(key.startswith(('acl:', 'arxiv:')) for key in origin):
+        return None
+    csl = openalex_csl(work)
+    abstract = csl.get('abstract', '')
+    score = relevance(title, abstract)
+    if not score:
+        return None
+    venue = csl.get('container-title') or csl.get('publisher') or ''
+    if work.get('type') in ('book', 'book-chapter'):
+        label = 'Book' if work['type'] == 'book' else 'Book chapter'
+        venue = f'{label}, {venue}' if venue else label
+    candidate_id = f'openalex:{match.group(1)}'
+    return Candidate(
+        id=candidate_id, source='OpenAlex', title=title,
+        authors=openalex_authors(work), year=year, venue=venue,
+        abstract=abstract, url=csl['URL'], doi=doi,
+        zotero_source=json.dumps([csl], ensure_ascii=False, indent=2),
+        zotero_source_type='csl_json', score=score,
+        identifiers=identifiers_for(doi, csl['URL'], title) | {candidate_id},
+    )
+
+
 # --- Ledger and run files ---------------------------------------------------------------
 
 def load_json(path, default):
@@ -656,6 +905,10 @@ def ledger_duplicates(candidates, ledger):
             if (title := normalize_title(candidate['title'])) in titles and titles[title] != key}
 
 
+SOURCE_PRIORITY = {'ACL Anthology': 0, 'OpenAlex': 1, 'arXiv': 2}
+SOURCES = ('acl', 'arxiv', 'openalex')
+
+
 def select_candidates(candidates, known, ledger_ids, limit):
     """Deduplicate across sources and against the library; rank title matches and recency first.
 
@@ -664,8 +917,9 @@ def select_candidates(candidates, known, ledger_ids, limit):
     let its arXiv preprint through.
     """
     seen = set(known) | set(ledger_ids)
-    # ACL first, so a paper on both keeps its published version.
-    ordered = sorted(candidates, key=lambda c: c.source != 'ACL Anthology')
+    # ACL first, so a paper on both keeps its published version; then OpenAlex, whose works
+    # are published versions too, before arXiv preprints.
+    ordered = sorted(candidates, key=lambda c: SOURCE_PRIORITY.get(c.source, len(SOURCE_PRIORITY)))
     selected = []
     skipped_known = 0
     for candidate in ordered:
@@ -808,6 +1062,18 @@ def harvest(args, *, opener=urllib.request.urlopen, sleep=time.sleep, log=print)
             log(f'  Warning: {warnings[-1]}')
         log(f'  arXiv: {len(arxiv)} papers since {args.since} pass the Africa filter')
         candidates += arxiv
+    if 'openalex' in args.sources:
+        log('Querying OpenAlex…')
+        openalex = []
+        try:
+            for found in openalex_candidates(args.since, opener=opener, sleep=sleep, log=log,
+                                             warnings=warnings):
+                openalex.append(found)
+        except DiscoveryError as error:
+            warnings.append(f'OpenAlex incomplete: {error}')
+            log(f'  Warning: {warnings[-1]}')
+        log(f'  OpenAlex: {len(openalex)} works since {args.since} pass the Africa filter')
+        candidates += openalex
     candidates, twins = drop_preprint_twins(candidates)
     if twins:
         log(f'  {twins} arXiv preprints dropped in favour of their ACL versions')
@@ -996,14 +1262,14 @@ def main(argv=None):
     harvest_parser.add_argument('--since', type=int, default=2020, help='Earliest publication year')
     harvest_parser.add_argument('--max', type=int, default=150, help='Candidates to triage this run')
     harvest_parser.add_argument('--batch-size', type=int, default=15)
-    harvest_parser.add_argument('--sources', default='acl,arxiv', type=lambda v: set(v.split(',')))
+    harvest_parser.add_argument('--sources', default=','.join(SOURCES), type=lambda v: set(v.split(',')))
     harvest_parser.add_argument('--references', type=Path, default=REFERENCES_FILE)
     harvest_parser.add_argument('--cache-dir', type=Path, default=CACHE_DIR)
     commands.add_parser('queue', help='List the inclusions still to write to Zotero')
     commands.add_parser('record', help='Fold decisions and Zotero results into the ledger')
     args = parser.parse_args(argv)
-    if args.command == 'harvest' and (args.max < 1 or args.batch_size < 1 or not args.sources <= {'acl', 'arxiv'}):
-        parser.error('--max and --batch-size must be positive; --sources takes acl and/or arxiv')
+    if args.command == 'harvest' and (args.max < 1 or args.batch_size < 1 or not args.sources <= set(SOURCES)):
+        parser.error(f'--max and --batch-size must be positive; --sources takes {", ".join(SOURCES)}')
     try:
         if args.command == 'harvest':
             harvest(args)

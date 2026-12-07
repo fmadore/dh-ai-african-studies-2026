@@ -516,6 +516,12 @@
       "status": "rejected",
       "title": "GENDIS: Gender-Related Discourse and Stance in Multilingual YouTube Comments from India, Kenya, and Nigeria"
     },
+    "arxiv:2601.01391": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Bayesian Negative Binomial Regression of Afrobeats Chart Persistence"
+    },
     "arxiv:2601.03403": {
       "date": "2026-11-25",
       "score": 3,
@@ -630,6 +636,12 @@
       "title": "Take the Train: Africa at the Crossroad of Modern AI",
       "zotero_key": "X8WYE269"
     },
+    "arxiv:2603.23107": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Network Analysis of the Egyptian Reddit Community"
+    },
     "arxiv:2603.23654": {
       "date": "2026-11-25",
       "score": 4,
@@ -649,6 +661,13 @@
       "status": "proposed",
       "title": "The Thiomi Dataset: A Large-Scale Multimodal Corpus for Low-Resource African Languages",
       "zotero_key": "4P5A5QMJ"
+    },
+    "arxiv:2604.08070": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AtlasOCR: Building the First Open-Source Darija OCR Model with Vision Language Models",
+      "zotero_key": "GYTIF57S"
     },
     "arxiv:2604.08087": {
       "date": "2026-11-25",
@@ -761,6 +780,12 @@
       "status": "proposed",
       "title": "IyàwóBench: A Benchmark for Evaluating Large Language Model Clinical Triage Accuracy on Undifferentiated Febrile Illness in Nigerian Primary Health Settings",
       "zotero_key": "7SXJVIYU"
+    },
+    "arxiv:2605.23586": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Tracking a Decade of Research at the University of Nigeria, Nsukka: A Scientometric Analysis (2014-2023)"
     },
     "arxiv:2605.25420": {
       "date": "2026-11-25",
@@ -886,6 +911,18 @@
       "status": "rejected",
       "title": "Polarization Detection: A Hybrid Approach with AfroXLMR-Social and DeBERTa for Low- and High-Resource Settings"
     },
+    "arxiv:2607.11279": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "FAD-SA-GRU: Enhancing Hate Speech Detection in Algerian Dialect Through Feature-Augmented Self-Attention GRU Networks"
+    },
+    "arxiv:2607.14391": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "A Comparative Analysis of Machine Learning Models for Long and Short-Term Forecasting of the Egyptian Stock Market: A Focus on EGX30"
+    },
     "arxiv:2607.15209": {
       "date": "2026-11-25",
       "score": 2,
@@ -943,6 +980,13 @@
       "score": 3,
       "status": "rejected",
       "title": "An AI-Based Adaptive Learning Platform for Multilingual and Low-Resource Educational Contexts: A Case Study on Nigeria"
+    },
+    "arxiv:2608.16910": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Education-centered critical policy analysis of AI: Ghana's AI strategy as a case",
+      "zotero_key": "CIEZ3U6E"
     },
     "arxiv:2608.18089": {
       "date": "2026-11-25",
@@ -1088,6 +1132,12 @@
       "title": "TutlAit v1: a crowdsourced Moroccan Tamazight speech dataset with Arabic transcriptions and regional accent labels",
       "zotero_key": "KZS3RQ8S"
     },
+    "arxiv:2609.38279": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "How People Use ChatGPT: Conversation-Level Evidence from India, Nigeria, Brazil, and Pakistan"
+    },
     "arxiv:2609.40041": {
       "date": "2026-11-25",
       "duplicate_of": "acl:2026.mrl-1.49",
@@ -1147,6 +1197,13 @@
       "status": "rejected",
       "title": "AfriBED: a Speech Recognition Bias Evaluation Dataset for Low Resource African Languages"
     },
+    "arxiv:2610.27269": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "African Languages AI Safety Readiness Report",
+      "zotero_key": "GCU3NHX5"
+    },
     "arxiv:2610.28173": {
       "date": "2026-11-25",
       "score": 4,
@@ -1167,6 +1224,12 @@
       "status": "proposed",
       "title": "Making Generative AI Workable at Work: Accountability, Localization, and Representation in Kenyan and Nigerian Small Businesses",
       "zotero_key": "6K7H72GG"
+    },
+    "arxiv:2610.32984": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "OpenHamoye: A Multi-Scale Open Geospatial Intelligence Framework for Decision Support Across Nigeria"
     },
     "arxiv:2610.35168": {
       "date": "2026-11-25",
@@ -1195,6 +1258,12 @@
       "status": "proposed",
       "title": "Red-Teaming Large Language Models in Low-Resource African Languages: A Case Study of Yoruba and Nigerian Pidgin",
       "zotero_key": "A34G6FXB"
+    },
+    "arxiv:2611.00025": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Edge-Optimized YOLOv11n Architecture for Offline Recognition of Nigerian Sign Language Alphanumeric Gestures"
     },
     "arxiv:2611.05744": {
       "date": "2026-11-25",
@@ -1254,11 +1323,911 @@
       "title": "Cross-cultural Adaptation of Recipes for Low-Resource Languages: A Benchmark and Multilingual Culinary Lexicon for Hausa, Yorùbá, and Igbo",
       "zotero_key": "RRERFRUW"
     },
+    "arxiv:2611.31578": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "PazaBench: Large-Scale ASR Benchmark for Low-Resource Languages in Africa",
+      "zotero_key": "WT7QNGSR"
+    },
     "arxiv:2611.32630": {
       "date": "2026-11-25",
       "score": 2,
       "status": "rejected",
       "title": "MargEmbed-Akan: Bridging Twi Questions and English Knowledge through Cross-Lingual Score Distillation"
+    },
+    "arxiv:2611.34649": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Atunda: Building an Afrogenic Dance Movement Dataset for AI-Driven Classification"
+    },
+    "arxiv:2611.39022": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Equal Difficulty, Unequal Confidence: LLM Calibration and Abstention in African Languages",
+      "zotero_key": "T73WNUL8"
+    },
+    "arxiv:2612.04941": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
+      "zotero_key": "Z92X7MMN"
+    },
+    "openalex:W7118124792": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Adaptive Methodologies and Bricolage Research Design in Africa’s Digital Asymmetry"
+    },
+    "openalex:W7118481571": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Gauging the Influence of New Media on African Narrative Forms and Storytelling: The case of Assase Podcast, Flash Fiction Ghana, and Jalada Africa",
+      "zotero_key": "3LWWQBGG"
+    },
+    "openalex:W7122450787": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Decolonising the mainstream education and preserving Indigenous knowledge systems: learning through African Indigenous games"
+    },
+    "openalex:W7124325903": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Two-Hand Steering Digital Platform Model: A Framework for Developing Digital Platforms Showcasing the Sounds and Visuals of Ghanaian Traditional Musical Instruments"
+    },
+    "openalex:W7125384027": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Artificial Intelligence in Records Management: Standardization Needs in Developing Countries: Case Study of Zimbabwe",
+      "zotero_key": "L5QM9HHN"
+    },
+    "openalex:W7125786874": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "The Hay Archive of Coptic Spells on Leather: A Multi-Disciplinary Approach to the Materiality of Magical Practice"
+    },
+    "openalex:W7125958547": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "An Evaluation of Traditional Methods of Teaching Architecture Students Building Structures in Nigerian Universities"
+    },
+    "openalex:W7126245104": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Exploring the Intersection of Cultural Preservation and Education in Academic Library Museums: A Case Study of the National Museum of Tanzania (NMT)"
+    },
+    "openalex:W7127280084": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Navigating Digital Excess: Christian Ethics as a Catalyst for Ecological and Social Sustainability in Nigeria"
+    },
+    "openalex:W7128442320": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "A Tradition of Stewardship: Documenting and Promoting Egyptian and Regional Heritage at the Rare Books and Special Collections Library, The American University in Cairo, Egypt",
+      "zotero_key": "IPZ4KXQZ"
+    },
+    "openalex:W7128913016": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Faith, Culture and Community: Toward A Redefinition of African Christian Identity in the Context of AI"
+    },
+    "openalex:W7129158972": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Pastoral Counselling and Human Development in a Digitised African Context"
+    },
+    "openalex:W7130880835": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "SAEL: Structured Ancient Egyptian Language. A Formal Specification and Comparative Analysis"
+    },
+    "openalex:W7131368608": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Cultural Institutions as Spaces to Promote Human Rights, Social Justice and Social Cohesion in Limpopo, South Africa"
+    },
+    "openalex:W7133780214": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Ubuntu Philosophy and Decolonization of Education in Africa: A Bibliometric Analysis"
+    },
+    "openalex:W7134998456": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Artificial Intelligence and African Studies",
+      "zotero_key": "MPIDMWCM"
+    },
+    "openalex:W7139130503": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AFRICAN MUSICAL ELEMENTS IN U.S. HIP-HOP: A NARRATIVE LITERATURE REVIEW OF RHYTHMIC FUSION, SAMPLING, AND CULTURAL NEGOTIATION"
+    },
+    "openalex:W7143447909": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Artificial Intelligence and the African Ontogenesis: Navigating the Dialectic of Transformation, Challenges, and Opportunities"
+    },
+    "openalex:W7148379713": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Challenges affecting effective management of records in public sector in Tanzania"
+    },
+    "openalex:W7150108977": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Music circulation, war and the diaspora: a history of the travelling music studio during the Eritrean liberation struggle (1970s–1990s)",
+      "zotero_key": "JXUY537R"
+    },
+    "openalex:W7152469790": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The Influence of Globalization and Technological innovations on Painting with other Artistic Trends in Nigeria"
+    },
+    "openalex:W7154686463": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Lagging or Leaping? Digital Sources for Researchers of Music in Nineteenth-Century South Africa",
+      "zotero_key": "HV6G22NL"
+    },
+    "openalex:W7155686407": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Preserving Voices Before they Fall Silent: Digital Documentation of Hausa Oral Poetry (Waƙoƙin Baka) in Jigawa and Kano States, Nigeria",
+      "zotero_key": "7RFX2VYE"
+    },
+    "openalex:W7160547575": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Dialectal Variation and Morphological Adaptation of Arabic Loanwords Among Hausa-Arabic Bilinguals in Northwestern Nigeria."
+    },
+    "openalex:W7160757906": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Preservation and Digitization of Indigenous Knowledge Materials in Academic Libraries: Evidence from Northern Nigeria and the PIKAD Framework",
+      "zotero_key": "CQLNXCDF"
+    },
+    "openalex:W7160857241": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Ubuntu-Ẹ̀kọ́ framework: A four-pillared critical-cultural-contextual-communal model for cultivating, educating and enhancing an AI-ready African workforce",
+      "zotero_key": "EQZ3VAGV"
+    },
+    "openalex:W7160866873": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Drama and the Challenges of Artificial Intelligence in Africa"
+    },
+    "openalex:W7161436763": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Improving African students’ understanding of cybersecurity using African Indigenous pedagogy and technology"
+    },
+    "openalex:W7161576930": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Debating the ethics of ownership and appropriation in global digital afrobeats culture",
+      "zotero_key": "UNNW36RC"
+    },
+    "openalex:W7161596717": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Decolonizing mathematical futures: the role of artificial intelligence in reviving and repositioning ethnomathematics in curriculum design in Africa",
+      "zotero_key": "Z7F92YMZ"
+    },
+    "openalex:W7162200503": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "The Impact of Artificial Intelligence on the Transmission and Preservation of the African Oral Tradition"
+    },
+    "openalex:W7162328507": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Investigating the Institutional and Pedagogical Viability of Integrating Digital Humanities Programmes in Nigerian Open and Distance Learning (ODL) Universities",
+      "zotero_key": "76NRJYYP"
+    },
+    "openalex:W7162632700": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Digitization and Multimodality: Strategies for Preserving and Promoting African Oral Traditions",
+      "zotero_key": "ZM3F6NKI"
+    },
+    "openalex:W7162656498": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Indigenous African Languages in Religious Rituals and Gendered Spiritual Expressions: A Study of Yorùbá Ifá Divination Poetry"
+    },
+    "openalex:W7163018367": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Leveraging Artificial Intelligence in Nigeria’s Creative Arts Industry"
+    },
+    "openalex:W7163053943": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AI-enabled sign language interpretation in E-learning: a structural modelling of the perspectives of African sign language interpreters"
+    },
+    "openalex:W7163134788": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Construction of Nigerian Brand Abroad by Nollywood Movies"
+    },
+    "openalex:W7163424078": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "The nexus between social media and digitisation and the dependence of the Holy Spirit in the South African township Pentecostal-Charismatic context"
+    },
+    "openalex:W7163649654": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Placing Papers: The American Literary Archives MarketShadow Archives: The Lifecycles of African American LiteratureWild Intelligence: Poets’ Libraries and the Politics of Knowledge in Postwar America"
+    },
+    "openalex:W7164151130": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "African Union Agenda 2063: Digital Development in the Age of Digital Coloniality",
+      "zotero_key": "EVNNPJKT"
+    },
+    "openalex:W7164338855": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Expanding the ethics horizon: integrating African canons for inclusive research ethics in Africa"
+    },
+    "openalex:W7164358846": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Braving a new world: Audiovisual translation in the era of artificial intelligence in Cameroon",
+      "zotero_key": "AF2IJINL"
+    },
+    "openalex:W7165382996": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Narrative Aesthetics and the Digital Revolution in Indigenous Oral Traditions in the Anglophone and Francophone West Africa",
+      "zotero_key": "3MW88K75"
+    },
+    "openalex:W7165625773": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Afrifuturism in Science Fiction: African Mythology as a Posthuman Continuum in Nnedi Okorafor’s Lagoon"
+    },
+    "openalex:W7166338952": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Human Development in a Digitised Era: A Book of Readings in Honour of Professor Donald Abidemi ODELEYE"
+    },
+    "openalex:W7167635056": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Repositioning Music Archives as Pedagogical Partners: Lecturer-Informed Strategies for University–Music Archive Collaboration in Kenya",
+      "zotero_key": "U8XP372G"
+    },
+    "openalex:W7167696062": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Application of ICT skills to preservation and conservation of library resources in university libraries in South-East, Nigeria"
+    },
+    "openalex:W7168016060": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Digital Humanities and the Decolonization of Knowledge in Nigeria: Media Studies, Postcolonial Theory, and African Epistemologies",
+      "zotero_key": "9J24BYWI"
+    },
+    "openalex:W7168154033": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Using geoinformatics to reduce cultural extinction, language and cultural identity crises, diasppearing cultural landscapes and cultural heritage loss among the Igbos of Southeast, Nigeria"
+    },
+    "openalex:W7168164766": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "The Chemistry of Devotion: Materials, Techniques, and Symbolism in Ethiopian Sacred Metalwork and Manuscript Illumination"
+    },
+    "openalex:W7168381239": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Classroom plays as narrative texts that introduce preservice teachers to artificial intelligence-related vocabulary in Sesotho and isiZulu"
+    },
+    "openalex:W7169076634": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Digitization and Preservation of Cultural Heritage: Translating the Coptic Scripts on Artifacts"
+    },
+    "openalex:W7170142765": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Innovating the Academic Pedagogy of Oral African Literature in Cameroon's Higher Education: From Text to Digital Technology and AI Images and Videos",
+      "zotero_key": "LKEJ3GE2"
+    },
+    "openalex:W7170720059": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "(Re)Imagining French Studies Through an African Futurist Lens: A Cultural Sustainability Approach"
+    },
+    "openalex:W7170808397": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Africa, Alexandria, and the Qumran Tradition: Toward a Comparative Framework for Hebrew and New Testament Manuscript Preservation in the Ancient and Digital World",
+      "zotero_key": "4E53MIA3"
+    },
+    "openalex:W7170837725": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Knowledge sharing as a catalyst for the curation of archives through free and open-source software in South Africa",
+      "zotero_key": "7GVQUJA7"
+    },
+    "openalex:W7171497575": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Cultural and ethical dimensions of anthropomorphizing technology in Africa",
+      "zotero_key": "WPTEWJFD"
+    },
+    "openalex:W7171528841": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "La imagen de África desde la cámara de un africano. El archivo fotográfico de Mohamed Amin",
+      "zotero_key": "9GF5P5ZL"
+    },
+    "openalex:W7171960250": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AFRICAN PERSONHOOD IN A DIGITAL AGE: ETHICS, IDENTITY ANDHUMAN FLOURISHING",
+      "zotero_key": "PMVZ7GKJ"
+    },
+    "openalex:W7201978889": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "RECLAIMING AFRICAN MORAL VALUES FOR YOUTH DEVELOPMENT IN THE AGE OF ARTIFICIAL INTELLIGENCE: ETHICAL AND THEOLOGICAL PERSPECTIVE"
+    },
+    "openalex:W7202025537": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "RECONSTRUCTING AFRICAN INDIGENOUS KNOWLEDGE SYSTEMS IN THE AGE OF ARTIFICIAL INTELLIGENCE AND BIOTECHNOLOGY: ETHICAL, HERMENEUTIC, AND SOCIO-POLITICAL PATHWAYS TO NATION BUILDING",
+      "zotero_key": "IHNE5RLC"
+    },
+    "openalex:W7202160019": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Challenges in documenting South Africa’s oral traditions and indigenous languages",
+      "zotero_key": "XU3E2ZWL"
+    },
+    "openalex:W7202341273": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Harnessing Artificial Intelligence (AI) in African Historiography: Augmenting Historical Sources",
+      "zotero_key": "9L7CD8KB"
+    },
+    "openalex:W7203457119": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Translation and the revitalization of the Yoruba language: cultural preservation and digital sustainability in Nigeria",
+      "zotero_key": "KMVP3RIX"
+    },
+    "openalex:W7203466234": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "African Literature in the Digital Age: Social Media, Identity and Literary Expression in Francophone Africa",
+      "zotero_key": "XQYPJ8IF"
+    },
+    "openalex:W7203760185": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Cultural Perceptions on the Use of Artificial Intelligence: A Study on the Integration of AI Technology in Nigerian Historical Studies",
+      "zotero_key": "2GDF7XKR"
+    },
+    "openalex:W7203788299": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Estimating Sex of South African Crania Using 3D-ID"
+    },
+    "openalex:W7204203234": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Exploring the Reciprocal Relationship between African Philosophy and the Social Sciences"
+    },
+    "openalex:W7204280140": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Faith in Technological Age, and the Future of Humanism: A Religion-Philosophical Autopsy into Artificial Intelligence and Moral Agency in Africa"
+    },
+    "openalex:W7204523531": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Ingénierie documentaire des manuscrits ajami à l'ère de l'intelligence artificielle : De la reconnaissance graphique à la gouvernance cognitive des corpus patrimoniaux africains Title (English): Documentary Engineering of Ajami Manuscripts in the Age of Artificial Intelligence: From Graphic Recognition to Cognitive Governance of African Heritage Corpora",
+      "zotero_key": "FIGK2KDL"
+    },
+    "openalex:W7204618382": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Introduction: Resistance to Slavery in Africa: Past and Present"
+    },
+    "openalex:W7211918214": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "The Trend in Studies on Decoloniality, Artificial Intelligence and University Classrooms: A Systematic Review of African Higher Education Scholarship",
+      "zotero_key": "SQQ2HQVQ"
+    },
+    "openalex:W7211965526": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Artificial Intelligence and African Digital Heritage Preservation: Opportunities, Challenges, and Future Prospects",
+      "zotero_key": "M2FHUGI9"
+    },
+    "openalex:W7212015459": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "For Whom and For What Purpose? A Position Paper on Digital Humanities and AI in African Studies",
+      "zotero_key": "4VYFT978"
+    },
+    "openalex:W7212055061": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Africa, the Middle East and Emerging Markets"
+    },
+    "openalex:W7212281595": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Preserving Kenya's Past in the Digital Age: A History of Archives and Public Memory",
+      "zotero_key": "8TMFNQZS"
+    },
+    "openalex:W7212417407": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Translation and the revitalization of the Igbo language: Cultural preservation and digital sustainability in Nigeria",
+      "zotero_key": "TBVRJVQ8"
+    },
+    "openalex:W7213402072": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "DIGITAL DISCIPLESHIP IN AFRICA TOWARD A 4 E MODEL OF MISSIONAL FORMATION IN HYBRID RELIGIOUS LIFE"
+    },
+    "openalex:W7213871833": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Artificial intelligence and the politics of knowledge: how african knowledge systems can benefit",
+      "zotero_key": "525L8E4T"
+    },
+    "openalex:W7214168479": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The challenges of conservation and preservation of serial collections in university libraries in Nigeria: the case of some selected university libraries in Nigeria"
+    },
+    "openalex:W7214170899": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Digital Necromancy and Moral Boundaries: Nigerian Christian Interpretations of AI-Generated Ancestors"
+    },
+    "openalex:W7214540649": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Decolonising African Studies: Epistemic Justice, African Agency, and the Future of Knowledge Production"
+    },
+    "openalex:W7214682663": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Persons in Relationship: African Religious and Biblical Theological Anthropology in Dialogue and Its Implications for Artificial Intelligence (AI)",
+      "zotero_key": "CTG52BTY"
+    },
+    "openalex:W7215156549": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Unity in Diversity: Missional Identity of the Church in Pauline Ecclesiology and Implications for the African Church"
+    },
+    "openalex:W7217480170": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Digitalverse and the African Narratives: AI as a New Platform for African Cultural Preservation",
+      "zotero_key": "GLA535DM"
+    },
+    "openalex:W7218317940": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "A PRISMA-guided integrative review of digital preservation and ERMS adoption on e-records accessibility and information literacy in resource-intensive private secondary school libraries in Uganda"
+    },
+    "openalex:W7219610343": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "ENTANGLED WORLDS: BELL’S THEOREM, ỌDỊNANỊ COSMOLOGY, AND THE ETHICS OF AFRICAN TRADITION IN THE AGE OF ARTIFICIAL INTELLIGENCE",
+      "zotero_key": "ER6MI9D9"
+    },
+    "openalex:W7219619953": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "ARTIFICIAL INTELLIGENCE AND THE RECONSTRUCTION OF AFRICAN SOCIETY: AN AFRICAN-IGBO PHILOSOPHICAL FRAMEWORK FOR PUBLIC HEALTH, ENTREPRENEURSHIP AND SUSTAINABLE DEVELOPMENT IN NIGERIA",
+      "zotero_key": "NPLUEK62"
+    },
+    "openalex:W7219620320": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "ANCESTRAL KNOWLEDGE PREDATES AI: EPISTEMOLOGY, EPISTEMICIDE AND THE MATHEMATICAL ARCHITECTURE OF AFA IN AFRICAN KNOWLEDGE SYSTEMS"
+    },
+    "openalex:W7219811397": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "DIGITAL PRESERVATION OF AFRICAN-IGBO CULTURAL HERITAGE: CHALLENGES AND OPPORTUNITIES FOR NIGERIAN SCHOLARS"
+    },
+    "openalex:W7219870882": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "FROM AFRICAN RENAISSANCE TO ARTIFICIAL INTELLIGENCE: RECONSTRUCTING AFRICAN-IGBO INDIGENOUS VALUES FOR ETHICAL GOVERNANCE, HUMAN DEVELOPMENT, AND SOCIAL TRANSFORMATION IN NIGERIA",
+      "zotero_key": "3WZSNGK4"
+    },
+    "openalex:W7220103531": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Igbo Cultural Expression: The Story and Rebirth of Mbari House and Uri Design"
+    },
+    "openalex:W7220274812": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "A Critical Examination of African-Initiated Churches’ Digital Presence and Its Implications for Religious Studies",
+      "zotero_key": "ZP99DYMP"
+    },
+    "openalex:W7220482519": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Ephemeral legacies: transitional aesthetics, gendered agency, and the precarity of Uli body design among the Igbo of southeast Nigeria"
+    },
+    "openalex:W7220691619": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Documenting Endangered Oral Traditions: A Study of Selected Yoruba Proverbs and Folktales"
+    },
+    "openalex:W7220747145": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Stewardship of Creation: Eco theology, Church History, and Artificial Intelligence for Environmental Sustainability in Nigeria"
+    },
+    "openalex:W7220896584": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Transhumanism and Christian Anthropology in Contemporary Africa"
+    },
+    "openalex:W7221009555": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Assessing the Accuracy of Google Translate in the spelling of Northern Sotho syllables",
+      "zotero_key": "MFUP7MXP"
+    },
+    "openalex:W7221171883": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "African Beats and Lyrics Composition Using Recurrent Neural Networks and Transformer-Based Models"
+    },
+    "openalex:W7221183228": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Preparedness and institutional drivers of AI adoption in records management: perspectives of archives and records management professionals in Nigeria",
+      "zotero_key": "H45ABIIU"
+    },
+    "openalex:W7221314786": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Sustaining Afrolongevity Discourse in Imo State and the Igbo Diaspora: A Sociopragmatic Investigation"
+    },
+    "openalex:W7221559779": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "The Raissouni Archive & Northern Morocco Historical Preservation Initiative",
+      "zotero_key": "HZYQJ3RQ"
+    },
+    "openalex:W7222629822": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "An Integrated Approach to Documenting and Preserving Indigenous Food Knowledge in Rural Bushbuckridge, South Africa"
+    },
+    "openalex:W7222967493": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Towards the Preservation of Coptic Cultural Heritage via Digitization by Enquiring Coptic Inscriptions in Cairo Museums",
+      "zotero_key": "JGLE6G4D"
+    },
+    "openalex:W7223251231": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Digitizing Divination! Deconstructing Indigeneity and New Ways of Knowing in African Spiritual Economies"
+    },
+    "openalex:W7223664885": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Decolonizing Community Memory Archives Through Digital Humanities for Living Heritage Preservation in Yoruba Communities of Nigeria",
+      "zotero_key": "ESUWCWYA"
+    },
+    "openalex:W7223665203": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "New molecular and historical evidence on ancient Egyptian embalming"
+    },
+    "openalex:W7223671143": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "On AI and the future of African lexicography",
+      "zotero_key": "LFSFKUA6"
+    },
+    "openalex:W7223697090": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Decolonising the Algorithm: An Afrocentric Framework for AI-Powered Information Repositories in Selected African Tertiary Libraries",
+      "zotero_key": "YFI3KEWN"
+    },
+    "openalex:W7224324108": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Leveraging Technology and Translation in Archiving and Propagating The history of Yoruba Language in Nigeria",
+      "zotero_key": "QF58G55W"
+    },
+    "openalex:W7225047565": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "From Looting to Libricide: A Comparative Analysis of Nazi Intellectual Warfare and Boko Haram Insurgent Attacks on Nigerian Libraries",
+      "zotero_key": "4PLCEP8A"
+    },
+    "openalex:W7225238448": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Beyond the Text: An Akan Perspective on Oral Literature and Literature as a Human Phenomenon"
+    },
+    "openalex:W7225390956": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Theorising Algorithmic Colonialism: Generative AI and the Threat to Indigenous Knowledge Systems in African Higher Education",
+      "zotero_key": "LQA2W4L2"
+    },
+    "openalex:W7225638915": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Christian Leadership in Africa: Insights from Emerging Scholars"
+    },
+    "openalex:W7225640787": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Predictive modeling of sex from proximal femoral morphometry using machine learning algorithms: a radiological study in Egyptian adults"
+    },
+    "openalex:W7225740526": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Artificial Intelligence, Indigenous Knowledge, and Traditional Music in Ghana: Opportunities and Challenges for Composition and Cultural Heritage Preservation",
+      "zotero_key": "QSF5J4F9"
+    },
+    "openalex:W7225776655": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "From Oral Lineage to Digital Archive: Preserving Yoruba Indigenous Knowledge in The 21st Century",
+      "zotero_key": "8CXNYDGR"
+    },
+    "openalex:W7225821224": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The Translation of Humour using AI tools for subtitling and dubbing: case study of Egyptian movie “Foul El-Seen Al-Azeem”"
+    },
+    "openalex:W7233847079": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Artificial Intelligence Integration in the Documentation and Revitalisation of African Oral Traditions: Challenges and Prospects",
+      "zotero_key": "VV6LZ4AT"
+    },
+    "openalex:W7236745693": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Digital Archiving as an Act of Literary Rescue: Challenges and Prospects for Preserving Hausa, Yoruba, and Igbo Oral Texts in Nigeria",
+      "zotero_key": "STX6C6IM"
+    },
+    "openalex:W7236998767": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "The Africa of Promise: Three Lectures in Brazil on Philosophy, Freedom, and the Co-authorship of the World",
+      "zotero_key": "6IBX4PBQ"
+    },
+    "openalex:W7237262195": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Mbuntu in the Digital Age: Reclaiming African Epistemology in Artificial Intelligence Systems",
+      "zotero_key": "YFJR2A7W"
+    },
+    "openalex:W7237360865": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Not All Roads Lead to Paris Any More: The third dynamic of francophone African publishing",
+      "zotero_key": "RWVH6YKE"
+    },
+    "openalex:W7237520696": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Current Trends in Religious Studies in Nigeria (Volume Five)"
+    },
+    "openalex:W7238772675": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The Role of Digital Twin and Post-Digital Philosophy in Developing Narrative Design and Interior Architecture at the Grand Egyptian Museum دور التوأمة الرقمية وفلسفة ما بعد الرقمية في تطوير التصميم السردي و العمارة الداخلية بالمتحف المصري الكبير"
+    },
+    "openalex:W7239763091": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "TECHNOLOGY AND THE “DEATH” OF AFRICAN GODS: A CRITICAL EVALUATION OF DIGITAL MODERNITY AND AFRICAN INDIGENOUS RELIGION"
+    },
+    "openalex:W7240028333": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Reimagining African communication scholarship: strategies for strengthening research capacity and pedagogical innovation in the digital era"
+    },
+    "openalex:W7240028452": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Decolonizing Sport Psychology Through Artificial Intelligence: Towards an Africa-Centered Framework for Integrating Indigenous Knowledge into Athlete Mental Skills Training"
+    },
+    "openalex:W7240082286": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "The Ethics of Archiving And Digitising African Oral Literature",
+      "zotero_key": "PKKX96C5"
+    },
+    "openalex:W7240227839": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Collaboration, technological advancement and creative techne in Nigerian theatre"
+    },
+    "openalex:W7241941902": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Adapting Global Fashion to the Egyptian Market: Social and Economic Dimensions and the Role of Technology in Redesign"
+    },
+    "openalex:W7242218902": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AI and Film Production in Africa: Efficiency vs Creativity Tension",
+      "zotero_key": "9RFTYHQZ"
+    },
+    "openalex:W7242495118": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Usage intention of archival techniques for climate change resilience among libraries in Nigeria: the role of Fifth Industrial Revolution (5IR) adaptation"
+    },
+    "openalex:W7242580646": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Community authority over Digitised Indigenous Knowledge in Nigerian Institutional Repositories: A Conceptual Framework",
+      "zotero_key": "U9LHX4PL"
+    },
+    "openalex:W7245128651": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AFRICAN TOTEMISM AS AN INDIGENOUS INFORMATION RESOURCE FOR CULTURAL HERITAGE PRESERVATION"
     }
   },
   "version": 1
