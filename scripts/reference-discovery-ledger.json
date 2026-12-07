@@ -1,5 +1,777 @@
 {
   "entries": {
+    "acl:2024.acl-long.691": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Cheetah: Natural Language Generation for 517 African Languages",
+      "zotero_key": "W44Q8VU2"
+    },
+    "acl:2024.acl-srw.1": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Feriji: A French-Zarma Parallel Corpus, Glossary & Translator"
+    },
+    "acl:2024.arabicnlp-1.25": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "From Nile Sands to Digital Hands: Machine Translation of Coptic Texts",
+      "zotero_key": "QRZ7SPKR"
+    },
+    "acl:2024.dnd-15.2": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Self-Repair in Tigrinya: Trouble Sources, Mechanisms and Solutions"
+    },
+    "acl:2024.emnlp-main.251": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Voices Unheard: NLP Resources and Models for Yorùbá Regional Dialects",
+      "zotero_key": "KVFJ5CAI"
+    },
+    "acl:2024.emnlp-main.532": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Susu Box or Piggy Bank: Assessing Cultural Commonsense Knowledge between Ghana and the US",
+      "zotero_key": "ZTI6TP6P"
+    },
+    "acl:2024.findings-acl.781": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Toucan: Many-to-Many Translation for 150 African Language Pairs",
+      "zotero_key": "RNU3Y5CH"
+    },
+    "acl:2024.gitt-1.1": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Gender Bias Evaluation in Machine Translation for Amharic, Tigrigna, and Afaan Oromoo",
+      "zotero_key": "GXJM8RXC"
+    },
+    "acl:2024.loresmt-1.14": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AGE: Amharic, Ge’ez and English Parallel Dataset"
+    },
+    "acl:2024.lrec-main.1071": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "NGLUEni: Benchmarking and Adapting Pretrained Language Models for Nguni Languages",
+      "zotero_key": "R2UIWFZZ"
+    },
+    "acl:2024.lrec-main.1384": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "The IgboAPI Dataset: Empowering Igbo Language Technologies through Multi-dialectal Enrichment",
+      "zotero_key": "MLDSTUTI"
+    },
+    "acl:2024.lrec-main.1467": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "TunArTTS: Tunisian Arabic Text-To-Speech Corpus"
+    },
+    "acl:2024.lrec-main.561": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "EthioLLM: Multilingual Large Language Models for Ethiopian Languages with Task Evaluation",
+      "zotero_key": "SGAKW6CG"
+    },
+    "acl:2024.ml4al-1.10": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Neural Lemmatization and POS-tagging models for Coptic, Demotic and Earlier Egyptian"
+    },
+    "acl:2024.naacl-long.334": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AfriMTE and AfriCOMET: Enhancing COMET to Embrace Under-resourced African Languages",
+      "zotero_key": "IRX5P8WS"
+    },
+    "acl:2024.osact-1.4": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Leveraging Corpus Metadata to Detect Template-based Translation: An Exploratory Case Study of the Egyptian Arabic Wikipedia Edition"
+    },
+    "acl:2024.rail-1.1": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Doing Phonetics in the Rift Valley: Sound Systems of Maasai, Iraqw and Hadza"
+    },
+    "acl:2024.rail-1.10": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Early Child Language Resources and Corpora Developed in Nine African Languages by the SADiLaR Child Language Development Node",
+      "zotero_key": "85PAB28J"
+    },
+    "acl:2024.rail-1.13": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Resources for Annotating Hate Speech in Social Media Platforms Used in Ethiopia: A Novel Lexicon and Labelling Scheme",
+      "zotero_key": "MNM38GG8"
+    },
+    "acl:2024.rail-1.2": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Kallaama: A Transcribed Speech Dataset about Agriculture in the Three Most Widely Spoken Languages in Senegal",
+      "zotero_key": "DSBB7TSS"
+    },
+    "acl:2024.rail-1.5": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Compiling a List of Frequently Used Setswana Words for Developing Readability Measures"
+    },
+    "acl:2024.rail-1.6": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "A Qualitative Inquiry into the South African Language Identifier’s Performance on YouTube Comments."
+    },
+    "acl:2024.rail-1.7": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The First Universal Dependency Treebank for Tswana: Tswana-Popapolelo"
+    },
+    "acl:2024.rail-1.8": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Adapting Nine Traditional Text Readability Measures into Sesotho"
+    },
+    "acl:2024.rail-1.9": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Bootstrapping Syntactic Resources from isiZulu to Siswati"
+    },
+    "acl:2024.semeval-1.272": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "SemEval Task 1: Semantic Textual Relatedness for African and Asian Languages"
+    },
+    "acl:2024.sigul-1.43": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Tracing Linguistic Heritage: Constructing a Somali-Italian Terminological Resource through Explorers' Notebooks and Contemporary Corpus Analysis",
+      "zotero_key": "X7YALUGK"
+    },
+    "acl:2024.tlt-1.1": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Developing the Egyptian-UJaen Treebank"
+    },
+    "acl:2024.wmt-1.36": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Evaluating WMT 2024 Metrics Shared Task Submissions on AfriMTE (the African Challenge Set)"
+    },
+    "acl:2024.wmt-1.44": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Correcting FLORES Evaluation Dataset for Four African Languages"
+    },
+    "acl:2025.acl-long.1252": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Finding A Voice: Exploring the Potential of African American Dialect and Voice Generation for Chatbots"
+    },
+    "acl:2025.acl-long.1416": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Data Caricatures: On the Representation of African American Language in Pretraining Corpora"
+    },
+    "acl:2025.acl-long.1601": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AfroCS-xs: Creating a Compact, High-Quality, Human-Validated Code-Switched Dataset for African Languages"
+    },
+    "acl:2025.acl-long.464": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "INJONGO: A Multicultural Intent Detection and Slot-filling Dataset for 16 African Languages",
+      "zotero_key": "HVE7HSJ3"
+    },
+    "acl:2025.acl-long.55": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "PsyDT: Using LLMs to Construct the Digital Twin of Psychological Counselor with Personalized Counseling Style for Psychological Counseling"
+    },
+    "acl:2025.acl-long.96": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "AfriMed-QA: A Pan-African, Multi-Specialty, Medical Question-Answering Benchmark Dataset",
+      "zotero_key": "I34YWC3M"
+    },
+    "acl:2025.acl-srw.1": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Advancing African-Accented English Speech Recognition: Epistemic Uncertainty-Driven Data Selection for Generalizable ASR Models"
+    },
+    "acl:2025.acl-srw.5": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Rethinking Full Finetuning from Pretraining Checkpoints in Active Learning for African Languages"
+    },
+    "acl:2025.africanlp-1.1": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Yankari: Monolingual Yoruba Dataset",
+      "zotero_key": "UYVNIIWM"
+    },
+    "acl:2025.africanlp-1.10": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Exploring Transliteration-Based Zero-Shot Transfer for Amharic ASR"
+    },
+    "acl:2025.africanlp-1.11": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Fine-tuning Whisper Tiny for Swahili ASR: Challenges and Recommendations for Low-Resource Speech Recognition"
+    },
+    "acl:2025.africanlp-1.12": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Who Wrote This? Identifying Machine vs Human-Generated Text in Hausa",
+      "zotero_key": "TMFZUSDI"
+    },
+    "acl:2025.africanlp-1.13": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Automatic Speech Recognition for African Low-Resource Languages: Challenges and Future Directions",
+      "zotero_key": "8A4SNJBU"
+    },
+    "acl:2025.africanlp-1.16": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Story Generation with Large Language Models for African Languages"
+    },
+    "acl:2025.africanlp-1.18": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Challenges and Limitations in Gathering Resources for Low-Resource Languages: The Case of Medumba",
+      "zotero_key": "G2VLDU3Z"
+    },
+    "acl:2025.africanlp-1.2": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Supervised Machine Learning based Amharic Text Complexity Classification Using Automatic Annotator Tool"
+    },
+    "acl:2025.africanlp-1.20": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "YodiV3: NLP for Togolese Languages with Eyaa-Tom Dataset and the Lom Metric",
+      "zotero_key": "GGU6TS2E"
+    },
+    "acl:2025.africanlp-1.22": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Challenging Multimodal LLMs with African Standardized Exams: A Document VQA Evaluation",
+      "zotero_key": "BU8QCCF6"
+    },
+    "acl:2025.africanlp-1.26": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "In-Domain African Languages Translation Using LLMs and Multi-armed Bandits"
+    },
+    "acl:2025.africanlp-1.28": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Beyond Generalization :Evaluating Multilingual LLMs for Yorùbá Animal Health Translation"
+    },
+    "acl:2025.africanlp-1.29": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Evaluating Robustness of LLMs to Typographical Noise in Yorùbá QA"
+    },
+    "acl:2025.africanlp-1.3": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "On the Tolerance of Repetition Before Performance Degradation in Kiswahili Automatic Speech Recognition"
+    },
+    "acl:2025.africanlp-1.30": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Swahili News Classification: Performance, Challenges, and Explainability Across ML, DL, and Transformers"
+    },
+    "acl:2025.africanlp-1.31": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Neural Morphological Tagging for Nguni Languages"
+    },
+    "acl:2025.africanlp-1.32": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Multilingual NLP for African Healthcare: Bias, Translation, and Explainability Challenges",
+      "zotero_key": "289ZEVEI"
+    },
+    "acl:2025.africanlp-1.34": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Y-NQ: English-Yorùbá Evaluation dataset for Open-Book Reading Comprehension with Open-Ended Questions",
+      "zotero_key": "NATTNAMQ"
+    },
+    "acl:2025.africanlp-1.5": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Enhancing AI-Driven Farming Advisory in Kenya with Efficient RAG Agents via Quantized Fine-Tuned Language Models"
+    },
+    "acl:2025.africanlp-1.7": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Designing and Contextualising Probes for African Languages"
+    },
+    "acl:2025.africanlp-1.8": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Building a Functional Machine Translation Corpus for Kpelle"
+    },
+    "acl:2025.alp-1.11": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Towards Ancient Meroitic Decipherment: A Computational Approach",
+      "zotero_key": "IGFU9GX2"
+    },
+    "acl:2025.alp-1.12": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Neural Models for Lemmatization and POS-Tagging of Earlier and Late Egyptian (Supporting Hieroglyphic Input) and Demotic"
+    },
+    "acl:2025.arabicnlp-main.22": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "TEDxTN: A Three-way Speech Translation Corpus for Code-Switched Tunisian Arabic - English"
+    },
+    "acl:2025.arabicnlp-main.25": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Nile-Chat: Egyptian Language Models for Arabic and Latin Scripts"
+    },
+    "acl:2025.arabicnlp-main.30": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Modeling North African Dialects from Standard Languages"
+    },
+    "acl:2025.arabicnlp-main.39": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Shawarma Chats: A Benchmark Exact Dialogue & Evaluation Platter in Egyptian, Maghrebi & Modern Standard Arabic—A Triple-Dialect Feast for Hungry Language Models"
+    },
+    "acl:2025.arabicnlp-main.5": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "TuniFra: A Tunisian Arabic Speech Corpus with Orthographic Transcriptions and French Translations"
+    },
+    "acl:2025.calcs-1.3": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Beyond Monolingual Limits: Fine-Tuning Monolingual ASR for Yoruba-English Code-Switching"
+    },
+    "acl:2025.codi-1.5": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Stance Detection on Nigerian 2023 Election Tweets Using BERT: A Low-Resource Transformer-Based Approach"
+    },
+    "acl:2025.coling-main.174": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Implicit Discourse Relation Classification For Nigerian Pidgin"
+    },
+    "acl:2025.coling-main.322": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Task-Oriented Dialog Systems for the Senegalese Wolof Language"
+    },
+    "acl:2025.coling-main.387": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Uchaguzi-2022: A Dataset of Citizen Reports on the 2022 Kenyan Election",
+      "zotero_key": "NLV3NXW5"
+    },
+    "acl:2025.coling-main.496": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Cognate Detection for Historical Language Reconstruction of Proto-Sabean Languages: the Case of Ge’ez, Tigrinya, and Amharic"
+    },
+    "acl:2025.coling-main.99": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "CEHA: A Dataset of Conflict Events in the Horn of Africa"
+    },
+    "acl:2025.computel-main.9": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Speech Technologies Datasets for African Under-Served Languages",
+      "zotero_key": "Y52PYTLE"
+    },
+    "acl:2025.cxgsnlp-1.21": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "The potential of c2xg’s unsupervised learning for metaphor extraction in African American novels"
+    },
+    "acl:2025.depling-1.12": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "UD Annotation of Experience Clauses in Tigrinya"
+    },
+    "acl:2025.depling-1.9": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "A morpheme-based treebank for Gbaya, an Ubanguian language of Central Africa",
+      "zotero_key": "II5PFW4C"
+    },
+    "acl:2025.emnlp-main.1413": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AFRIDOC-MT: Document-level MT Corpus for African Languages",
+      "zotero_key": "TYY7A84S"
+    },
+    "acl:2025.emnlp-main.1639": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Africa Health Check: Probing Cultural Bias in Medical LLMs",
+      "zotero_key": "5HPK76SR"
+    },
+    "acl:2025.emnlp-main.1756": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "TounsiBench: Benchmarking Large Language Models for Tunisian Arabic",
+      "zotero_key": "F4VZSK4H"
+    },
+    "acl:2025.emnlp-main.559": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Voice of a Continent: Mapping Africa’s Speech Technology Frontier",
+      "zotero_key": "GZ2NH5PG"
+    },
+    "acl:2025.emnlp-main.656": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "SSA-COMET: Do LLMs Outperform Learned Metrics in Evaluating MT for Under-Resourced African Languages?",
+      "zotero_key": "D3B3CBU2"
+    },
+    "acl:2025.findings-acl.510": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Akan Cinematic Emotions (ACE): A Multimodal Multi-party Dataset for Emotion Recognition in Movie Dialogues"
+    },
+    "acl:2025.findings-acl.543": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Optimized Text Embedding Models and Benchmarks for Amharic Passage Retrieval"
+    },
+    "acl:2025.findings-emnlp.842": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AfroXLMR-Social: Adapting Pre-trained Language Models for African Languages Social Media Text",
+      "zotero_key": "83HAJ7N8"
+    },
+    "acl:2025.findings-naacl.417": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Rejected Dialects: Biases Against African American Language in Reward Models"
+    },
+    "acl:2025.findings-naacl.431": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Analysis of LLM as a grammatical feature tagger for African American English"
+    },
+    "acl:2025.findings-naacl.473": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Seeds of Discourse: A Multilingual Corpus of Direct Quotations from African Media on Agricultural Biotechnologies",
+      "zotero_key": "FWRME9UH"
+    },
+    "acl:2025.findings-naacl.85": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Does Generative AI speak Nigerian-Pidgin?: Issues about Representativeness and Bias for Multilingualism in LLMs",
+      "zotero_key": "VCK2ZMPX"
+    },
+    "acl:2025.gebnlp-1.31": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Examining the Cultural Encoding of Gender Bias in LLMs for Low-Resourced African Languages",
+      "zotero_key": "PL7ZBJCX"
+    },
+    "acl:2025.ijcnlp-long.190": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AfriSpeech-MultiBench: A Verticalized Multidomain Multicountry Benchmark Suite for African Accented English ASR",
+      "zotero_key": "QYMMCP3W"
+    },
+    "acl:2025.ijcnlp-long.22": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Ibom NLP: A Step Toward Inclusive Natural Language Processing for Nigeria’s Minority Languages",
+      "zotero_key": "Q6M8HMAE"
+    },
+    "acl:2025.in2writing-1.4": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AI Writing Assistants in Tanzanian Universities: Adoption Trends, Challenges, and Opportunities",
+      "zotero_key": "I9GQAIVR"
+    },
+    "acl:2025.iwslt-1.37": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Bemba Speech Translation: Exploring a Low-Resource African Language"
+    },
+    "acl:2025.jeptalnrecital-recital.14": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Réhabiliter l'écriture Ajami : un levier technologique pour l’alphabétisation en Afrique",
+      "zotero_key": "6A8BZKFK"
+    },
+    "acl:2025.latechclfl-1.4": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "HieroLM: Egyptian Hieroglyph Recovery with Next Word Prediction Language Model"
+    },
+    "acl:2025.loreslm-1.15": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Bridging Literacy Gaps in African Informal Business Management with Low-Resource Conversational Agents",
+      "zotero_key": "SHYZY4VF"
+    },
+    "acl:2025.loreslm-1.19": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "BabyLMs for isiXhosa: Data-Efficient Language Modelling in a Low-Resource Context"
+    },
+    "acl:2025.loreslm-1.7": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Investigating the Impact of Language-Adaptive Fine-Tuning on Sentiment Analysis in Hausa Language Using AfriBERTa"
+    },
+    "acl:2025.loresmt-1.17": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Limitations of Religious Data and the Importance of the Target Domain: Towards Machine Translation for Guinea-Bissau Creole"
+    },
+    "acl:2025.loresmt-1.6": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Fostering Digital Inclusion for Low-Resource Nigerian Languages: A Case Study of Igbo and Nigerian Pidgin",
+      "zotero_key": "3FDZIHPJ"
+    },
+    "acl:2025.lowresnlp-1.16": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Synthetic Voice Data for Automatic Speech Recognition in African Languages",
+      "zotero_key": "SC4Y9PEH"
+    },
+    "acl:2025.naacl-long.338": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Pula: Training Large Language Models for Setswana",
+      "zotero_key": "5J939H7W"
+    },
+    "acl:2025.naacl-long.602": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Bayelemabaga: Creating Resources for Bambara NLP",
+      "zotero_key": "HMKWDY6S"
+    },
+    "acl:2025.naacl-long.92": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "AfriHate: A Multilingual Collection of Hate Speech and Abusive Language Datasets for African Languages",
+      "zotero_key": "BW55SWXZ"
+    },
+    "acl:2025.nlp4dh-1.26": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Beyond Cairo: Sa’idi Egyptian Arabic Literary Corpus Construction and Analysis",
+      "zotero_key": "7I3DF9DE"
+    },
+    "acl:2025.nlp4dh-1.4": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "RAG-Enhanced Neural Machine Translation of Ancient Egyptian Text: A Case Study of THOTH AI"
+    },
+    "acl:2025.resourceful-1.34": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Federated Meta-Learning for Low-Resource Translation of Kirundi"
+    },
+    "acl:2025.semeval-1.185": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Amado at SemEval-2025 Task 11: Multi-label Emotion Detection in Amharic and English Data"
+    },
+    "acl:2025.semeval-1.261": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "HausaNLP at SemEval-2025 Task 11: Advancing Hausa Text-based Emotion Detection"
+    },
+    "acl:2025.semeval-1.289": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "NUST Titans at SemEval-2025 Task 11: AfroEmo: Multilingual Emotion Detection with Adaptive Afro-XLM-R"
+    },
+    "acl:2025.udw-1.12": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Universal Dependencies Treebank for Khoekhoe (KDT)",
+      "zotero_key": "UWF4PMUH"
+    },
+    "acl:2025.udw-1.2": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Annotation of Relative Forms in the Egyptian-UJaen Treebank"
+    },
+    "acl:2025.udw-1.7": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "A UD Treebank for Bohairic Coptic"
+    },
+    "acl:2025.wacl-1.9": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Empirical Evaluation of Pre-trained Language Models for Summarizing Moroccan Darija News Articles",
+      "zotero_key": "PRXZCIWN"
+    },
+    "acl:2025.winlp-main.23": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Amharic News Topic Classification: Dataset and Transformer-Based Model Benchmarks"
+    },
+    "acl:2025.winlp-main.31": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Large Language Models as Detectors or Instigators of Hate Speech in Low-resource Ethiopian Languages",
+      "zotero_key": "J3KN7IGV"
+    },
+    "acl:2025.winlp-main.33": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Improving BGE-M3 Multilingual Dense Embeddings for Nigerian Low Resource Languages"
+    },
+    "acl:2025.wmt-1.65": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Evaluating WMT 2025 Metrics Shared Task Submissions on the SSA-MTE African Challenge Set"
+    },
+    "acl:2025.wmt-1.82": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Correcting the Tamazight Portions of FLORES+ and OLDI Seed Datasets",
+      "zotero_key": "7F9IEIRJ"
+    },
     "acl:2026.abjadnlp-1.23": {
       "date": "2026-11-25",
       "score": 3,
@@ -12,12 +784,32 @@
       "status": "rejected",
       "title": "HACS-TL: Cross-Script Transfer Learning for Hausa Ajami Hate Speech Detection Using Transformer-Based Architecture"
     },
+    "acl:2026.acl-long.1580": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "KinyaProp: Fine-Grained Propaganda Annotation in Kinyarwanda",
+      "zotero_key": "9C4GPY4I"
+    },
+    "acl:2026.acl-long.1869": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Afri-MCQA: Multimodal Cultural Question Answering for African Languages",
+      "zotero_key": "NEGEBT4L"
+    },
     "acl:2026.acl-long.1965": {
       "date": "2026-11-25",
       "score": 5,
       "status": "proposed",
       "title": "The African Languages Lab: A Collaborative Approach to Advancing Low-Resource African NLP",
       "zotero_key": "W9QCP3HD"
+    },
+    "acl:2026.acl-long.267": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "AfriqueLLM: How Data Mixing and Model Architecture Impact Continued Pre-training for African Languages"
     },
     "acl:2026.acl-long.430": {
       "date": "2026-11-25",
@@ -63,6 +855,12 @@
       "status": "rejected",
       "title": "Evaluating Native-Speaker Preferences on Machine Translation and Post-Edits for Five African Languages"
     },
+    "acl:2026.africanlp-main.16": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Building a Conversational AI Assistant for African Travel Services with LLMs and RAG"
+    },
     "acl:2026.africanlp-main.17": {
       "date": "2026-11-25",
       "score": 4,
@@ -70,11 +868,31 @@
       "title": "Morphologically-informed Somali Lemmatization Corpus built with a Web-based Crowdsourcing Platform",
       "zotero_key": "59AZ4LYZ"
     },
+    "acl:2026.africanlp-main.18": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Kunnafonidilaw ka Cadeau: an ASR dataset of present-day Bambara",
+      "zotero_key": "RQIQD8T4"
+    },
     "acl:2026.africanlp-main.19": {
       "date": "2026-11-25",
       "score": 3,
       "status": "rejected",
       "title": "Full Fine-Tuning vs. Parameter-Efficient Adaptation for Low-Resource African ASR: A Controlled Study with Whisper-Small"
+    },
+    "acl:2026.africanlp-main.20": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Real-Time Spoken Instruction Following and Translation in Ugandan Languages"
+    },
+    "acl:2026.africanlp-main.21": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "SALT-31: A Machine Translation Benchmark Dataset for 31 Ugandan Languages",
+      "zotero_key": "45RT2S3Y"
     },
     "acl:2026.africanlp-main.22": {
       "date": "2026-11-25",
@@ -87,6 +905,13 @@
       "score": 3,
       "status": "rejected",
       "title": "Evaluating Yoruba Text-to-Speech Systems for Accessible Computer-Based Testing in Visually Impaired Learners"
+    },
+    "acl:2026.africanlp-main.24": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Power Asymmetries, Bias, and AI, a Reflection of Society on Low-Resourced Languages - African Languages as Case Study",
+      "zotero_key": "C22M49L6"
     },
     "acl:2026.africanlp-main.25": {
       "date": "2026-11-25",
@@ -157,6 +982,24 @@
       "status": "rejected",
       "title": "Beyond Monolithic Libyan Arabic: A Sub-Regional Speech Corpus and Dialect Identification Benchmark"
     },
+    "acl:2026.arabicnlp-sharedtasks.42": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "L3IA Morocco at ArGuard 2026: Intent over Words - Uncovering Implicit Harm in Arabic LLM Prompts"
+    },
+    "acl:2026.arabicnlp-sharedtasks.8": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "CIS-OpenSLU at NADI 2026 Shared Task: ASR-Matched Training and Confidence-Based Rejection for Open-Set Tunisian Arabic Intent Recognition"
+    },
+    "acl:2026.eacl-long.102": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Computational Benchmarks for Egyptian Arabic Child Directed Speech"
+    },
     "acl:2026.eacl-long.171": {
       "date": "2026-11-25",
       "score": 4,
@@ -171,12 +1014,25 @@
       "title": "SAFARI: A Community-Engaged Approach and Dataset of Stereotype Resources in the Sub-Saharan African Context",
       "zotero_key": "DNRBMRSN"
     },
+    "acl:2026.emnlp-main.133": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "AfrIFact: Cultural Information Retrieval, Evidence Extraction And Fact Checking for African Languages",
+      "zotero_key": "9VR5GDVI"
+    },
     "acl:2026.emnlp-main.1896": {
       "date": "2026-11-25",
       "score": 4,
       "status": "proposed",
       "title": "AfriSUD: A Dependency Treebank Collection for Evaluating Models on African Languages",
       "zotero_key": "SLFMAQ8M"
+    },
+    "acl:2026.emnlp-main.2293": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Twin Worlds: Equivariance-Based Abstention for Evidence-Grounded Reasoning"
     },
     "acl:2026.emnlp-main.665": {
       "date": "2026-11-25",
@@ -206,6 +1062,24 @@
       "title": "UbuntuGuard: A Culturally-Grounded Policy Benchmark for Equitable AI Safety in African Languages.",
       "zotero_key": "7ECIHKNH"
     },
+    "acl:2026.findings-acl.17": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "PUMA: Projected Universal Multilingual ASR for Low-Resource Settings. Application to Diverse African Languages"
+    },
+    "acl:2026.findings-acl.1803": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Syntax as a Rosetta Stone: Universal Dependencies for In-Context Coptic Translation"
+    },
+    "acl:2026.findings-acl.493": {
+      "date": "2026-12-07",
+      "score": 1,
+      "status": "rejected",
+      "title": "Toward A Digital Twin of U.S. Congress"
+    },
     "acl:2026.findings-eacl.179": {
       "date": "2026-11-25",
       "score": 4,
@@ -232,6 +1106,13 @@
       "status": "proposed",
       "title": "AFROSCOPE: A Framework for Studying the Linguistic Landscape of Africa",
       "zotero_key": "WQF7GZ7R"
+    },
+    "acl:2026.findings-emnlp.1946": {
+      "date": "2026-12-07",
+      "score": 5,
+      "status": "proposed",
+      "title": "Toward Cultural Alignment: Human-Centered Evaluation of Multimodal AI Stories Across Five African Communities",
+      "zotero_key": "VHEQ69RP"
     },
     "acl:2026.gitt-1.7": {
       "date": "2026-11-25",
@@ -284,6 +1165,12 @@
       "title": "Uhura: A Benchmark for Evaluating Scientific Question Answering and Truthfulness in Low-Resource African Languages",
       "zotero_key": "BHY6QM5K"
     },
+    "acl:2026.lrec-1.119": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "SLURP-TN : Resource for Tunisian Dialect Spoken Language Understanding"
+    },
     "acl:2026.lrec-1.253": {
       "date": "2026-11-25",
       "score": 5,
@@ -335,11 +1222,24 @@
       "title": "Amharic DBpedia Chapter: A Knowledge Graph for a Low-Resource Language",
       "zotero_key": "LS2XCWS9"
     },
+    "acl:2026.lrec-1.639": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Enhancing Multi-Label Emotion Analysis and Corresponding Intensities for Ethiopian Languages",
+      "zotero_key": "44UM5VHF"
+    },
     "acl:2026.lrec-1.702": {
       "date": "2026-11-25",
       "score": 2,
       "status": "rejected",
       "title": "Semantic Alignment across Ancient Egyptian Language Stages via Normalization-Aware Multitask Learning"
+    },
+    "acl:2026.lt4hala-1.50": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Neural Machine Translation for Coptic-French: Strategies for Low-Resource Ancient Languages"
     },
     "acl:2026.mellm-1.17": {
       "date": "2026-11-25",
@@ -359,6 +1259,19 @@
       "status": "rejected",
       "title": "Geometric Representations of African Languages: A Regional Semantic Hub and Cultural Steering"
     },
+    "acl:2026.mrl-1.20": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Is TunisianMMLU Actually Tunisian? A Native-Speaker Audit of a Machine-Translated Dialect Benchmark",
+      "zotero_key": "49HRRCVP"
+    },
+    "acl:2026.mrl-1.30": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "When Multilingual Embeddings Collapse: Representation Failure and Metric (Un)reliability for Hausa and Fongbe Machine Translation"
+    },
     "acl:2026.mrl-1.40": {
       "date": "2026-11-25",
       "score": 3,
@@ -370,6 +1283,13 @@
       "score": 3,
       "status": "rejected",
       "title": "MGhana-ST: A Low-Resource Speech Translation Dataset for Ghanaian Languages and an Analysis of Multilingual Training Trade-offs"
+    },
+    "acl:2026.nlp4pi-1.20": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Hate Speech as a Conflict-Period Marker: Evidence from Arabic Telegram in Sudan",
+      "zotero_key": "D3JLPGNY"
     },
     "acl:2026.politicalnlp-1.3": {
       "date": "2026-11-25",
@@ -404,6 +1324,13 @@
       "title": "Open but Unvetted: The Ethics of African Language Data",
       "zotero_key": "V86HKPIT"
     },
+    "acl:2026.rail-1.2": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "Extension of Linguistic Resources for South African Languages: Part-of-Speech Annotated Domain-Specific Data",
+      "zotero_key": "3UGBMBUX"
+    },
     "acl:2026.rail-1.3": {
       "date": "2026-11-25",
       "score": 3,
@@ -429,6 +1356,12 @@
       "title": "Improving Amharic Information Retrieval with Translative and Multi-Agent Debate Retrieval Augmented Generation",
       "zotero_key": "QNSQTVUD"
     },
+    "acl:2026.rail-1.7": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Less can be More: Towards a Parameter-Efficient Fine-Tuning of Wav2Vec2 XLSR for Low-Resource Cape Verdean Creole ASR"
+    },
     "acl:2026.rail-1.8": {
       "date": "2026-11-25",
       "score": 3,
@@ -441,6 +1374,12 @@
       "status": "proposed",
       "title": "HaYo: Repurposing DiaSafety Dataset for Dialogue Safety Evaluation in Hausa and Yoruba",
       "zotero_key": "72ZKENZM"
+    },
+    "acl:2026.semeval-1.218": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "HausaNLP at SemEval-2026 Task 7: A Locale-Conditional, Multi-Model Prompting Pipeline for Hausa Cultural Question Answering"
     },
     "acl:2026.semeval-1.8": {
       "date": "2026-11-25",
@@ -467,6 +1406,12 @@
       "status": "rejected",
       "title": "Adapting Foundational ASR Models to Efik: An Empirical Study of an Extremely Low-Resource Tonal Language"
     },
+    "acl:2026.stereacult-1.7": {
+      "date": "2026-12-07",
+      "score": 3,
+      "status": "rejected",
+      "title": "Whose Pragmatics? Cultural Grounding as a Bottleneck for Stereotype Detection in Egyptian Arabic Social Media"
+    },
     "acl:2026.trustaudio-1.2": {
       "date": "2026-11-25",
       "score": 3,
@@ -484,6 +1429,19 @@
       "score": 2,
       "status": "rejected",
       "title": "Cross-Dialectal Transfer for Low-Resource Arabic: The Tunisian Arabic Dependency Treebank"
+    },
+    "acl:2026.udw-1.3": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "Clefting and beyond in Tigrinya"
+    },
+    "acl:2026.winlp-main.3": {
+      "date": "2026-12-07",
+      "score": 4,
+      "status": "proposed",
+      "title": "AmharicStoryQA: A Multicultural Story Question Answering Benchmark in Amharic",
+      "zotero_key": "K9WT9U5A"
     },
     "acl:2026.winlp-main.5": {
       "date": "2026-11-25",
@@ -509,6 +1467,12 @@
       "status": "proposed",
       "title": "Closing the Resource Gap for Tigre: A Diaspora-Sourced English–Tigre Parallel Dataset for SMOL",
       "zotero_key": "CFN6RIZD"
+    },
+    "acl:2026.wmt-main.68": {
+      "date": "2026-12-07",
+      "score": 2,
+      "status": "rejected",
+      "title": "CUNI-AR Team at WMT26 General Translation Task for Egyptian Arabic"
     },
     "acl:2026.woah-1.35": {
       "date": "2026-11-25",
