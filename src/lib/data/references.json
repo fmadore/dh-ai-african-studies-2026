@@ -256,6 +256,59 @@
     "type": "paper-conference"
   },
   {
+    "DOI": "10.11648/j.ijecs.20261104.13",
+    "ISSN": "2575-3363",
+    "URL": "https://doi.org/10.11648/j.ijecs.20261104.13",
+    "abstract": "Background: The integration of Artificial Intelligence (AI) into historical research presents both opportunities and challenges for Nigerian historiography, yet cultural perceptions and academic attitudes toward its adoption remain underexplored. This study investigates scholarly perspectives on AI integration in Nigerian historical studies, examining the tension between technological innovation and traditional research practices. By exploring the socio-cultural frameworks, institutional disparities, and post-colonial dynamics that influence how local scholars perceive and adopt these technologies, this study argues that AI must not be viewed as an autonomous interpretive agent. Instead, it must remain a subordinate, complementary tool subject to rigorous human source criticism, safeguarding the rich interpretive traditions unique to African historiography. Method: Mixed-methods research design was employed, combining semi-structured interviews with established historians, a comprehensive desk review of archival and published materials, and a stratified survey of 400 respondents across two of Nigeria's major geopolitical zones the north central and south western Nigeria. Findings: Findings indicate widespread awareness of AI tools among scholars, with 78% reporting familiarity and 72% actively using AI applications in their research. However, 55% expressed reservations regarding cultural appropriateness and the potential erosion of interpretive dimensions in historical scholarship. Practical benefits identified include archival digitization, automated transcription, and spatial reconstruction, while epistemological concerns, algorithmic biases, and infrastructural limitations constrain effective deployment. Conclusion: The study concludes that to preserve the integrity of African historiographical traditions AI should serve as a complementary tool under rigorous human oversight, rather than as an autonomous interpretive agent.",
+    "author": [
+      {
+        "family": "Ezra",
+        "given": "Akoti"
+      },
+      {
+        "family": "Best",
+        "given": "Manji"
+      },
+      {
+        "family": "Bukar",
+        "given": "Telaki"
+      },
+      {
+        "family": "Paul",
+        "given": "Tongshinen"
+      },
+      {
+        "family": "Ladan",
+        "given": "Patience Nanep"
+      }
+    ],
+    "citation-key": "ezraCulturalPerceptionsUse2026",
+    "container-title": "International Journal of Education Culture and Society",
+    "id": "3005271/2GDF7XKR",
+    "issue": "4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          17
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7203760185",
+    "page": "141-146",
+    "publisher": "Science Publishing Group",
+    "tags": [
+      "Nigeria",
+      "artificial intelligence",
+      "digital history",
+      "historiography"
+    ],
+    "title": "Cultural Perceptions on the Use of Artificial Intelligence: A Study on the Integration of AI Technology in Nigerian Historical Studies",
+    "type": "article-journal",
+    "volume": "11"
+  },
+  {
     "DOI": "10.4324/9781315730479-8",
     "URL": "https://doi.org/10.4324/9781315730479-8",
     "abstract": "The relationship between digital humanities and decolonization has become a popular one, representing a range of interventions. These include decolonizing digital archives, addressing representation in digital knowledge production, and using digital media to create spaces for voices that go unheard in dominant narratives of literature, history, and culture. This chapter examines the complex politics of decolonization in digital humanities. It begins by considering how discourses of decolonization have been deployed in the context of digital humanities and situating them in postcolonial theory and science and technology studies. The chapter then explores digital humanities projects that participate in decolonizing knowledge production. In doing so, it makes the case for culturally located approaches to digital humanities that resist reinscribing the politics of colonialism.",
@@ -394,7 +447,6 @@
     "shortTitle": "Tournant archivistique et tournant numérique en Afrique",
     "tags": [
       "Endangered Archives Programme",
-      "Lu",
       "Nigeria",
       "South Africa",
       "archival turn",
@@ -643,6 +695,47 @@
     "type": "webpage"
   },
   {
+    "DOI": "10.36349/alqajolls.2026.v01i02.017",
+    "ISSN": "1595-577X",
+    "URL": "https://doi.org/10.36349/alqajolls.2026.v01i02.017",
+    "abstract": "The paper will discuss how indigenous oral traditions in Anglophone and Francophone West Africa have been aesthetically reorganised in the contemporary digital spaces. Although mass media tend to describe digital mediation as the process of conservation or destruction, the current paper claims that the digital platforms completely reorganise, instead of destroying, the fundamental narrative aesthetics. Based on the performance theory, transmedial narratology, multimodal analysis, platform studies, and African digital humanities scholarship, the paper examines the work of rhythmic repetition, tonal modulation, invocation formula, genealogical anchoring, and linguistic hybridity in the technologically mediated storytelling. By presenting qualitative narrative analysis and digital ethnographic observation of online Nigerian digital folktale narration and Senegalese griot performance that circulated between 2018 and 2024, the paper shows how the indigenous epistemological structure is maintained in the conditions of algorithmic visibility and time compression. The digital infrastructures change the temporality, the involvement of the audience, the position of authority and the dynamics of translation; nevertheless, they do not override the aesthetic principles that used to guide oral traditions in West Africa in the past. They instead produce hybrid possibilities where the logics of indigenous narratives are reconfigured to occupy the networked publics. This work, by foregrounding narrative aesthetics as a mode of critical analysis, carries an input into African digital humanities, postcolonial media studies by discarding any technologically deterministic narratives of cultural change. It postulates that digital mediation is aesthetic reconfiguration in continuity, as opposed to tradition discontinuity.",
+    "author": [
+      {
+        "family": "Olaoye",
+        "given": "Olutunji Adetunji"
+      },
+      {
+        "family": "Olatunji",
+        "given": "Temilade Afolasade"
+      }
+    ],
+    "citation-key": "olaoyeNarrativeAestheticsDigital2026",
+    "container-title": "AL-QALAMA Journal of Languages and Literary Studies",
+    "id": "3005271/3MW88K75",
+    "issue": "02",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          19
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7165382996",
+    "page": "168-175",
+    "publisher": "Federal University Gusau",
+    "tags": [
+      "West Africa",
+      "digital humanities",
+      "digital media",
+      "oral tradition"
+    ],
+    "title": "Narrative Aesthetics and the Digital Revolution in Indigenous Oral Traditions in the Anglophone and Francophone West Africa",
+    "type": "article-journal",
+    "volume": "1"
+  },
+  {
     "DOI": "10.58079/173o1",
     "ISSN": "2824-2807",
     "URL": "https://doi.org/10.58079/173o1",
@@ -821,7 +914,6 @@
     "shortTitle": "Connected Ogres",
     "tags": [
       "Africa",
-      "Lu",
       "archival turn",
       "archivist",
       "digital history",
@@ -1110,7 +1202,6 @@
     "shortTitle": "Introduction to the Special Issue",
     "tags": [
       "DHASA",
-      "Lu",
       "Southern Africa",
       "computational linguistics",
       "decolonisation",
@@ -1292,7 +1383,6 @@
     "shortTitle": "Decolonizing Digital Humanities",
     "tags": [
       "African scholar",
-      "Lu",
       "Nigeria",
       "academic structure",
       "collaborative research",
@@ -1306,6 +1396,149 @@
     "title": "Decolonizing Digital Humanities: Africa in Perspective",
     "title-short": "Decolonizing Digital Humanities",
     "type": "chapter"
+  },
+  {
+    "DOI": "10.58144/20260827-000",
+    "ISSN": "2191-3242",
+    "URL": "https://doi.org/10.58144/20260827-000",
+    "abstract": "African Studies scholars have been involved in Digital Humanities (DH) projects since the 2000s. Recent advances in artificial intelligence (AI), particularly large language models (LLMs), have expanded the possibilities for textual analysis and archival research, but implementation raises difficult questions: who controls access, whose data trains these systems without consent, whose languages remain underserved, and who bears the labour and environmental costs. This position paper is the collective work of a Volkswagen Foundation-funded scoping workshop in Hanover, Germany, in February 2026, with twenty-six scholars from sixteen countries. Across four working groups – language technologies; archives and visual heritage; infrastructure, governance, and access; and epistemologies, decoloniality, and ethics – one question recurred: for whom and for what purpose is this work undertaken? Ownership and sovereignty, access, sustainability, and standardisation emerged as transversal problems, which we set in dialogue with critiques of data colonialism and extractivism. We propose situated practices: licensing that conditions openness on return to source communities; digitisation agreements as living documents; ontologies built collaboratively; design grounded in access, governance, and sovereignty; and ethics treated as a process rather than a deliverable. Many of the problems we examine are common across DH and AI: consent, standardisation that erases variation, algorithmic bias, hidden labour, and the funding of innovation over maintenance. African contexts make them sharper and more visible, and Africa-based practice has produced concrete responses. We therefore argue that African epistemologies and decolonial critique belong at the centre of both fields, and that African scholars, practitioners, and institutions belong where these technologies are designed and governed.",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          9
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Madore",
+        "given": "Frédérick"
+      },
+      {
+        "family": "Hiribarren",
+        "given": "Vincent"
+      },
+      {
+        "family": "Błoch",
+        "given": "Agata"
+      },
+      {
+        "family": "Hofheinz",
+        "given": "Albrecht"
+      },
+      {
+        "family": "Harris",
+        "given": "Ashleigh"
+      },
+      {
+        "family": "Ndione",
+        "given": "Augustin"
+      },
+      {
+        "family": "Frede",
+        "given": "Britta"
+      },
+      {
+        "family": "Mark-Thiesen",
+        "given": "Cassandra"
+      },
+      {
+        "family": "Money",
+        "given": "Duncan"
+      },
+      {
+        "family": "Ngue Um",
+        "given": "Emmanuel"
+      },
+      {
+        "family": "Delgado",
+        "given": "Érika"
+      },
+      {
+        "family": "Ngom",
+        "given": "Fallou"
+      },
+      {
+        "family": "Lawal",
+        "given": "Fu’ad"
+      },
+      {
+        "family": "Mwendwa",
+        "given": "Irene"
+      },
+      {
+        "family": "Yékú",
+        "given": "James"
+      },
+      {
+        "family": "David Nzenga",
+        "given": "Janeth"
+      },
+      {
+        "family": "Sibeko",
+        "given": "Johannes"
+      },
+      {
+        "family": "Byera Ijumba",
+        "given": "Karen"
+      },
+      {
+        "family": "Túbọ̀sún",
+        "given": "Kólá"
+      },
+      {
+        "family": "Junck",
+        "given": "Leah"
+      },
+      {
+        "family": "Zaanen",
+        "given": "Menno"
+      },
+      {
+        "family": "Aman",
+        "given": "Nuraddin"
+      },
+      {
+        "family": "Sidibé",
+        "given": "Oumou"
+      },
+      {
+        "family": "Gagliardi",
+        "given": "Susan"
+      },
+      {
+        "family": "Kwarkye",
+        "given": "Thompson"
+      }
+    ],
+    "citation-key": "madoreWhomWhatPurpose2026",
+    "container-title": "ZMO Programmatic Texts",
+    "id": "3005271/4VYFT978",
+    "issue": "16",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          9
+        ]
+      ]
+    },
+    "language": "en",
+    "shortTitle": "For Whom and For What Purpose?",
+    "tags": [
+      "AI ethics",
+      "African studies",
+      "artificial intelligence",
+      "data sovereignty",
+      "decolonisation",
+      "digital humanities"
+    ],
+    "title": "For Whom and For What Purpose? A Position Paper on Digital Humanities and AI in African Studies",
+    "title-short": "For Whom and For What Purpose?",
+    "type": "article-journal"
   },
   {
     "URL": "https://www.globalcenter.ai/research/development-knowledge-politics-and-imagining-the-future-of-ai-in-africa",
@@ -1403,7 +1636,6 @@
       "African diaspora",
       "African history",
       "Digital Black Atlantic",
-      "Lu",
       "Timbuktu manuscripts",
       "apartheid",
       "colonial archive",
@@ -1421,6 +1653,46 @@
     "title-short": "Editors' Introduction",
     "type": "article-journal",
     "volume": "48"
+  },
+  {
+    "DOI": "10.61298/jampl.2026.1.2.417",
+    "ISSN": "3156-4992",
+    "URL": "https://doi.org/10.61298/jampl.2026.1.2.417",
+    "abstract": "Advances in artificial intelligence (AI) create another opportunity for Western epistemological frameworks to dominate the global knowledge landscape and further marginalise diverse African Knowledge Systems (AKS). At the same time, AI has the potential to harness and amplify AKS rather than perpetuate their exclusion. Knowledge production is shaped by power relations among institutions, cultures, and nations and has historically favoured the West through colonisation and the interruption of African civilisations. This paper examines the prospective relationship between AI and AKS and its potential to promote epistemic diversity, preserve and disseminate indigenous African knowledge, and support culturally relevant technologies and a more inclusive global knowledge economy. Drawing normatively on Miranda Fricker's theory of epistemic justice, which concerns fairness in who is recognised as a knower and whose ways of knowing count as knowledge, the paper argues that a strategic integration of AI and AKS can help decolonise the politics of knowledge and open new possibilities for socio-economic development in Africa.",
+    "author": [
+      {
+        "family": "Agede",
+        "given": "Jesse Iorfaga"
+      },
+      {
+        "family": "Idachaba",
+        "given": "Philip Adah"
+      }
+    ],
+    "citation-key": "agedeArtificialIntelligencePolitics2026",
+    "container-title": "Journal of Arts Meaning and Public Life",
+    "id": "3005271/525L8E4T",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          21
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7213871833",
+    "page": "417",
+    "publisher": "Flayoo Publishing House Ltd",
+    "tags": [
+      "AI ethics",
+      "artificial intelligence",
+      "decolonisation",
+      "epistemic justice",
+      "knowledge production"
+    ],
+    "title": "Artificial intelligence and the politics of knowledge: how african knowledge systems can benefit",
+    "type": "article-journal"
   },
   {
     "DOI": "10.5281/zenodo.17655158",
@@ -1517,7 +1789,6 @@
       "Ghana",
       "IFRA Nigeria",
       "Lagos",
-      "Lu",
       "Nigeria",
       "Nigerian Pidgin",
       "West Africa",
@@ -1678,7 +1949,6 @@
     "publisher-place": "Minneapolis, MN",
     "shortTitle": "Digitizing the Humanities in an Emerging Space",
     "tags": [
-      "Lu",
       "Nigeria",
       "University of Lagos",
       "capacity building",
@@ -1777,7 +2047,6 @@
     "tags": [
       "AI ethics",
       "AI industry",
-      "Lu",
       "OpenAI",
       "Sam Altman",
       "data colonialism",
@@ -1916,7 +2185,6 @@
     "tags": [
       "Africa",
       "African languages",
-      "Lu",
       "artificial intelligence",
       "data sovereignty",
       "decolonisation",
@@ -2634,6 +2902,56 @@
     "volume": "16"
   },
   {
+    "DOI": "10.51583/ijltemas.2026.150500018",
+    "ISSN": "2278-2540",
+    "URL": "https://doi.org/10.51583/ijltemas.2026.150500018",
+    "abstract": "The rapid expansion of digital technologies has fundamentally transformed research, teaching, and knowledge production globally, leading to the emergence of Digital Humanities (DH) as a dynamic interdisciplinary field. Despite this global shift, the integration of DH within African Open and Distance Learning (ODL) institutions remains underexplored and under-theorized. This study investigated the institutional and pedagogical viability of integrating Digital Humanities programmes in Nigerian ODL universities, with particular reference to the National Open University of Nigeria. Adopting a mixed-methods research design, the study drew on data collected from 200 respondents, including academic staff, postgraduate students, and ICT personnel. Quantitative data were analysed using both descriptive and inferential statistics, including Pearson correlation and multiple regression analyses, while qualitative data were subjected to thematic analysis. Reliability testing yielded Cronbach’s alpha coefficients ranging from 0.76 to 0.84, with an overall reliability index of 0.82, indicating strong internal consistency. The findings revealed a moderate level of institutional readiness for DH integration, accompanied by significant infrastructural, pedagogical, and policy-related constraints. Inferential analysis shows that digital infrastructure is the strongest predictor of pedagogical viability (β = 0.41, p < 0.001), followed by faculty competence (β = 0.35) and curriculum adaptability (β = 0.29). Qualitative insights further highlight challenges related to funding, digital literacy gaps, and the absence of structured policy frameworks. The study contributes to scholarship by proposing a context-sensitive, multidimensional model of DH integration in ODL systems, and by extending the application of Connectivism, TPACK, and Diffusion of Innovation theories within developing educational contexts. It also advances ongoing efforts to decolonize Digital Humanities by foregrounding African institutional realities. The study concludes that while DH integration in Nigerian ODL universities is both viable and strategically necessary, its success depends on coordinated investments in infrastructure, faculty development, curriculum innovation, and policy support.",
+    "author": [
+      {
+        "family": "Adamu",
+        "given": "Zuhura Liloka Athumani"
+      },
+      {
+        "family": "Iyere",
+        "given": "Theodore Osagie"
+      },
+      {
+        "family": "Adamu",
+        "given": "Ummulkhayr"
+      },
+      {
+        "family": "Aneni",
+        "given": "Monica"
+      }
+    ],
+    "citation-key": "adamuInvestigatingInstitutionalPedagogical2026",
+    "container-title": "International Journal of Latest Technology in Engineering Management & Applied Science",
+    "id": "3005271/76NRJYYP",
+    "issue": "5",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          25
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7162328507",
+    "page": "182-204",
+    "publisher": "RSIS International",
+    "tags": [
+      "African digital humanities",
+      "Nigeria",
+      "digital humanities",
+      "digital literacy",
+      "higher education"
+    ],
+    "title": "Investigating the Institutional and Pedagogical Viability of Integrating Digital Humanities Programmes in Nigerian Open and Distance Learning (ODL) Universities",
+    "type": "article-journal",
+    "volume": "15"
+  },
+  {
     "ISSN": "1938-4122",
     "URL": "https://www.digitalhumanities.org/dhq/vol/19/1/000781/000781.html",
     "abstract": "This introduction provides a broad overview to the context of digital humanities projects dealing with enslaved people and frames the debate over the ethics and politics of using the names of enslaved people. For some descendant communities, listing the names of enslaved people contributes to searches for genealogical connections; for other communities where the stigma of enslaved descent still prevails, such projects may do harm. This introduction explores these issues in relationship to the articles included in this special collection.",
@@ -2839,6 +3157,43 @@
     "volume": "59"
   },
   {
+    "DOI": "10.4102/sajim.v28i1.2157",
+    "ISSN": "1560-683X",
+    "URL": "https://doi.org/10.4102/sajim.v28i1.2157",
+    "abstract": "Background: Knowledge sharing is increasingly recognised as a strategic enabler for the sustainable digital curation of archives, particularly in resource-constrained environments. In South Africa, governmental institutions and archival bodies face financial, technical and infrastructural challenges that hinder effective digital preservation and long-term access to information. Free and open-source software offers a cost-effective alternative for supporting digital curation and facilitating knowledge sharing; however, its successful implementation depends on institutional capacity, staff competencies and effective knowledge-sharing practices. Objectives: This study investigated the role of knowledge sharing in supporting the digital curation of archives through the use of free and open-source software (FOSS) within South African governmental institutions. Method: The study adopted an interpretivist paradigm to explore participants’ experiences and perspectives. Data were collected through semi-structured interviews with 13 purposively selected participants, including records managers, archivists, information technology specialists and officials from National Archives and Records Services of South Africa (NARSSA) and State Information Technology Agency (SITA). Thematic analysis was employed to analyse the data. Results: The findings reveal that knowledge sharing is essential for enhancing collaboration and strengthening the skills, tools and infrastructure required for digital archive curation through FOSS. Participants highlighted the importance of knowledge exchange in supporting institutional readiness and capacity development. Conclusion: Knowledge sharing plays a critical role in informing decisions regarding the adoption, implementation and use of FOSS for digital archive curation in governmental institutions. Contribution: The study provides practical strategies for enhancing knowledge sharing to support sustainable digital archive curation through FOSS in South Africa.",
+    "author": [
+      {
+        "family": "Shekgola",
+        "given": "Mahlatse Moses"
+      }
+    ],
+    "citation-key": "shekgolaKnowledgeSharingCatalyst2026",
+    "container-title": "South African journal of information management",
+    "id": "3005271/7GVQUJA7",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          27
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7170837725",
+    "publisher": "AOSIS",
+    "tags": [
+      "South Africa",
+      "archival science",
+      "digital archive",
+      "digital preservation",
+      "open source"
+    ],
+    "title": "Knowledge sharing as a catalyst for the curation of archives through free and open-source software in South Africa",
+    "type": "article-journal",
+    "volume": "28"
+  },
+  {
     "DOI": "10.3167/armw.2024.120104",
     "ISSN": "2049-6729, 2049-6737",
     "URL": "https://doi.org/10.3167/armw.2024.120104",
@@ -2893,6 +3248,44 @@
     "volume": "12"
   },
   {
+    "DOI": "10.46654/qvtnz790",
+    "ISSN": "3027-1649",
+    "URL": "https://doi.org/10.46654/qvtnz790",
+    "abstract": "Hausa oral poetry — Waƙoƙin Baka — is among the most formally sophisticated and culturally embedded genres of oral literature in Northern Nigeria, yet it faces an accelerating crisis of documentation and transmission. This study presents the findings of a systematic field documentation project conducted across eight communities in Jigawa and Kano States, combining audio-visual performance recording, semi-structured interviews, focus group discussions, and structured digital archiving to produce the most comprehensive contemporaneous corpus of Hausa oral poetry in the region. Forty-seven participants — 28 traditional performers (mawaka, makada, maroka) and 19 community elders and cultural stakeholders — contributed to a corpus of 89 poetic texts spanning six genres: waƙar yabo (38.2%), waƙar faɗa (22.5%), waƙar wa'azi (18.0%), waƙar soyayya (12.4%), waƙar zambo (6.7%), and waƙar tarihi (2.2%). The digital archive comprises 52 audio files (31.4 hours), 34 video files (18.7 hours), 218 photographs, 89 transcriptions, 89 translations, and 67 annotated texts. Linguistic analysis identified 347 formulaic expressions, 12 metaphorical semantic clusters, 8 prosodic patterns (including 4 previously undocumented), and 23 symbolic images not previously attested in the published literature. Thematic analysis of interview and FGD data identified institutional neglect (93.6%), transmission crisis (89.4%), and patronage decline (80.9%) as the three most critical threats. The study concludes that Waƙoƙin Baka is a living, adaptive, and socially indispensable tradition — not a dying relic — whose structural conditions of survival have been severely undermined, and that technology-mediated documentation is both feasible and urgent. The archive produced constitutes the most extensive contemporaneous repository of Hausa oral poetry in Jigawa and Kano States.",
+    "author": [
+      {
+        "family": "Sulaiman",
+        "given": "Samira"
+      }
+    ],
+    "citation-key": "sulaimanPreservingVoicesThey2026",
+    "container-title": "International Journal of Socio-Cultural Research",
+    "id": "3005271/7RFX2VYE",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          26
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7155686407",
+    "page": "1-11",
+    "publisher": "IJAAR Publishing",
+    "tags": [
+      "Hausa",
+      "Nigeria",
+      "digital archive",
+      "language documentation",
+      "oral tradition"
+    ],
+    "title": "Preserving Voices Before they Fall Silent: Digital Documentation of Hausa Oral Poetry (Waƙoƙin Baka) in Jigawa and Kano States, Nigeria",
+    "type": "article-journal",
+    "volume": "4"
+  },
+  {
     "DOI": "10.1017/hia.2016.1",
     "ISSN": "1558-2744",
     "URL": "https://doi.org/10.1017/hia.2016.1",
@@ -2934,7 +3327,6 @@
       "Congo",
       "French Equatorial Africa",
       "Gabon",
-      "Lu",
       "archival science",
       "archive inventory",
       "colonial archive",
@@ -3215,7 +3607,6 @@
     "tags": [
       "AI equity",
       "African languages",
-      "Lu",
       "Masakhane",
       "NLP",
       "benchmarks",
@@ -3226,6 +3617,43 @@
     ],
     "title": "The value of inclusion of African Languages in AI",
     "type": "post-weblog"
+  },
+  {
+    "DOI": "10.54117/459e7r28",
+    "ISSN": "2846-8392",
+    "URL": "https://doi.org/10.54117/459e7r28",
+    "abstract": "In Yoruba traditional societies, indigenous knowledge is maintained by the traditions of collective memory, apprenticeship, performance, and ritual usage, as well as oral transmission. These forms remain living because communities continually interpret, adapt, and transmit them. However, when transmission is interrupted there is a possibility of loss. Also, when knowledge is digitized there is a second problem of separation from custodians, performance contexts and ethical boundaries. This paper questions the possibility of capturing and preserving Yoruba indigenous knowledge. It uses a qualitative, conceptual and policy-focused lens, informed by the scholarship of the Yoruba communities of origin and comparative literature on Indigenous data governance, with a particular focus on UNESCO documents. The paper argues that preservation should not be equated with unrestricted online access. Instead, a Yoruba-centred archive should be community-controlled and culturally differentiated. Its design should combine community-led selection, six levels of access, culturally rich metadata, multimodal documentation, continuing consent, periodic review, and collective benefit. Brief attention to Yoruba oral performance, language-learning platforms, datasets, and emerging risks of artificial-intelligence scraping demonstrates why archive architecture matters. The proposed framework does not prescribe a universal template. It offers an adaptable basis for consultation with knowledge-holders, archivists, educators, and younger users, ensuring that technology strengthens living transmission rather than replacing the relationships through which knowledge endures across generations.",
+    "author": [
+      {
+        "family": "Odeyemi",
+        "given": "Olufemi"
+      }
+    ],
+    "citation-key": "odeyemiOralLineageDigital2026",
+    "container-title": "IPS Interdisciplinary Journal of Social Sciences",
+    "id": "3005271/8CXNYDGR",
+    "issue": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7225776655",
+    "page": "219-227",
+    "tags": [
+      "Indigenous knowledge",
+      "Yoruba",
+      "cultural heritage",
+      "digital archive",
+      "digital preservation"
+    ],
+    "title": "From Oral Lineage to Digital Archive: Preserving Yoruba Indigenous Knowledge in The 21st Century",
+    "type": "article-journal",
+    "volume": "4"
   },
   {
     "DOI": "10.48550/arXiv.2602.02734",
@@ -3726,10 +4154,58 @@
     "language": "en",
     "page": "1-27",
     "publisher": "Indiana University Press",
-    "tags": [],
+    "tags": [
+      "African languages",
+      "African literature",
+      "Uganda",
+      "cataloguing",
+      "decolonisation",
+      "library science",
+      "linked open data",
+      "metadata",
+      "oral literature"
+    ],
     "title": "African Literary Metadata and Makerere University's Library",
     "type": "article-journal",
     "volume": "55"
+  },
+  {
+    "DOI": "10.51317/jhss.v5i1.1187",
+    "ISSN": "2958-1052",
+    "URL": "https://doi.org/10.51317/jhss.v5i1.1187",
+    "abstract": "This study examined how the historical development of Kenya's archives, from colonial record-keeping to the present digital archive, has shaped what the public can know about the past and what will be available to future historians, and whether digitisation addresses the resulting gaps. It employed a qualitative documentary analysis of institutional records from the Kenya National Archives and Documentation Service (KNADS), legislation, archival catalogue descriptions, press reports, and published scholarship. It identifies three related ruptures in Kenya's documentary record: the deliberate destruction and removal of colonial records at independence, known as Operation Legacy; the gap between the scope of KNADS's mandate and its resources and more recently, a mismatch between the pace at which government business has moved onto digital platforms and the development of systems to preserve born-digital records. Additionally, more recently, a mismatch between the pace at which government business has moved onto digital platforms and the development of systems to preserve born-digital records. The study concludes that digitisation is not the same as preservation: it has widened access to some materials while leaving older inequalities in place and leaving born-digital records exposed. The study recommends that, for public memory, who can consult the record, and whether today's government records survive to be consulted, depend on decisions about preservation and not only on the digitisation of services. The study contributes an integrated account of colonial archival loss, institutional capacity, digitisation and unequal access, and draws policy implications for digital preservation and public memory in Kenya.",
+    "author": [
+      {
+        "family": "Omwoyo",
+        "given": "Samson Moenga"
+      }
+    ],
+    "citation-key": "omwoyoPreservingKenyasDigital2026",
+    "container-title": "Journal of Humanities and Social Sciences (JHSS)",
+    "id": "3005271/8TMFNQZS",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          13
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7212281595",
+    "page": "54-64",
+    "publisher": "Editon Consortium Publishing",
+    "tags": [
+      "Kenya",
+      "archival science",
+      "colonial archive",
+      "digital archive",
+      "digital preservation"
+    ],
+    "title": "Preserving Kenya's Past in the Digital Age: A History of Archives and Public Memory",
+    "type": "article-journal",
+    "volume": "5"
   },
   {
     "ISBN": "978-1-5095-5309-9",
@@ -3942,7 +4418,6 @@
     "tags": [
       "Cameroon",
       "Equatorial Guinea",
-      "Lu",
       "Nigeria",
       "colonial archive",
       "digital montage",
@@ -4069,7 +4544,6 @@
       "Africa",
       "African diaspora",
       "East Africa",
-      "Lu",
       "West Africa",
       "West Central Africa",
       "controlled vocabulary",
@@ -4118,7 +4592,6 @@
     "note": "Citation Key: ReflectionsAfricanDH2020",
     "tags": [
       "African digital humanities",
-      "Lu",
       "Nigeria",
       "South Africa",
       "University of Kansas",
@@ -4174,7 +4647,6 @@
     "shortTitle": "Freedom Narratives",
     "tags": [
       "Global South",
-      "Lu",
       "Sierra Leone",
       "West Africa",
       "database design",
@@ -4399,7 +4871,6 @@
     "page": "305-317",
     "shortTitle": "Thoughts on a Changing Landscape for Research Archiving in the Cloud Era",
     "tags": [
-      "Lu",
       "South Africa",
       "archival restitution",
       "cloud computing",
@@ -4463,10 +4934,62 @@
       ]
     },
     "language": "en",
-    "tags": [],
+    "tags": [
+      "African literature",
+      "FAIR principles",
+      "Wikidata",
+      "cataloguing",
+      "cultural heritage",
+      "decolonisation",
+      "digital infrastructure",
+      "linked open data",
+      "metadata",
+      "multilingualism"
+    ],
     "title": "Wikibase Solutions for African Literary Metadata",
     "type": "article-journal",
     "volume": "11"
+  },
+  {
+    "DOI": "10.67305/443zt939",
+    "ISSN": "2306-5087",
+    "URL": "https://doi.org/10.67305/443zt939",
+    "abstract": "This study examines the integration of Artificial Intelligence (AI) into Audiovisual Translation (AVT) enhances efficiency, accessibility, and cost-effectiveness in Cameroon, where over 279 indigenous languages alongside English and French challenge content localization. AI-powered tools offer solutions, but concerns about job displacement, ethical issues, data privacy, and cultural misrepresentation persist. This study investigates AI’s influence on AVT practices in Cameroon, focusing on opportunities, challenges, and ethical implications, while proposing recommendations for sustainable integration. Framed by four research questions, it evaluates AI’s impact on translation quality and accessibility, identifies barriers to adoption, assesses ethical concerns, and recommends best practices. Using a mixed-methods approach, data were collected through questionnaires, interviews, and focus groups with AVT professionals, media practitioners, scholars, and students in Buea, selected through purposive sampling. Descriptive statistics and thematic analysis reveal that 75% of respondents affirm AI’s efficiency gains, 82% note improved translation quality, and 87.5% report enhanced accessibility. However, 61% cite inaccuracies in cultural nuances, 70.8% express job displacement concerns, and ethical issues like algorithmic bias (25%) and data privacy (20%) remain. Recommendations include targeted training, collaborative AI development, human oversight, and ethical guidelines. The study contributes to AVT literature by providing empirical evidence on AI’s role in Cameroon’s multilingual context, emphasizing culturally sensitive models and regulatory enhancements.",
+    "author": [
+      {
+        "family": "Ngong",
+        "given": "Munteh Philimon"
+      },
+      {
+        "family": "Suzanne",
+        "given": "Ayonghe Lum"
+      }
+    ],
+    "citation-key": "ngongBravingNewWorld2026",
+    "container-title": "EPASA MOTO",
+    "id": "3005271/AF2IJINL",
+    "issue": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          9
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7164358846",
+    "page": "158-185",
+    "tags": [
+      "Cameroon",
+      "artificial intelligence",
+      "digital media",
+      "machine translation",
+      "multilingual AI"
+    ],
+    "title": "Braving a new world: Audiovisual translation in the era of artificial intelligence in Cameroon",
+    "type": "article-journal",
+    "volume": "1"
   },
   {
     "DOI": "10.1002/aiv2.70004",
@@ -4597,7 +5120,6 @@
       "AI companions",
       "AI ethics",
       "ELIZA effect",
-      "Lu",
       "anthropomorphism",
       "emotional AI",
       "human-AI relationships",
@@ -4694,7 +5216,6 @@
     "shortTitle": "The Usambara Knowledge Project",
     "tags": [
       "Indigenous knowledge",
-      "Lu",
       "Tanzania",
       "Usambara Mountains",
       "agroforestry",
@@ -5088,7 +5609,6 @@
     "shortTitle": "Mapping Senufo",
     "tags": [
       "Komo",
-      "Lu",
       "Senufo",
       "West Africa",
       "art history",
@@ -5155,7 +5675,6 @@
       "African art",
       "African digital humanities",
       "Kenya",
-      "Lu",
       "Nigeria",
       "South Africa",
       "counter-narratives",
@@ -5202,6 +5721,76 @@
     "tags": [],
     "title": "Nǀuuki Namagowab Afrikaans English ǂXoakiǂxanisi/Mîdi di ǂKhanis/Woordeboek/Dictionary",
     "type": "book"
+  },
+  {
+    "DOI": "10.48550/arXiv.2608.16910",
+    "URL": "https://arxiv.org/abs/2608.16910",
+    "abstract": "National AI strategies increasingly guide governance, workforce development, innovation, and competitiveness, but less is known about how they frame education as a sector with pedagogical, cultural, ethical, and implementation demands. This study develops and applies an Education-Centered AI Policy Framework to analyze Ghana's National Artificial Intelligence Strategy, 2025-2035. Using critical qualitative policy document analysis, we examined the strategy through six components: policy purpose, teacher agency and professional learning, curriculum and assessment, language and culture, responsible AI and learner protection, and participation and implementation governance. Findings show that Ghana's strategy is ambitious and timely, especially in its emphasis on AI literacy, youth skills, TVET, workforce readiness, rural outreach, local language data, inclusion, and responsible AI governance. However, the education agenda is stronger on national AI readiness than on school-level implementation. Teacher agency, pre-service teacher education, curriculum progression, assessment guidance, AI disclosure, multilingual pedagogy, culturally responsive AI use, child-centered safeguards, and participatory governance remain underdeveloped. We also identify document-level concerns about transparency and coherence, including apparent AI-styled visual content without visible disclosure and a mismatch between a vision and mission figure and its textual explanation. We argue that Ghana needs a sector-specific, education-centered AI policy and implementation pathway that connects workforce readiness with teacher preparation, curriculum reform, assessment redesign, learner protection, infrastructure, local language instruction, culturally responsive pedagogy, locally responsive AI tools, and participatory governance.",
+    "author": [
+      {
+        "family": "Nyaaba",
+        "given": "Matthew"
+      },
+      {
+        "family": "Bugri",
+        "given": "Vida Awinime"
+      },
+      {
+        "family": "Majialuwe",
+        "given": "Eric Kojo"
+      },
+      {
+        "family": "Akanzire",
+        "given": "Bismark Nyaaba"
+      },
+      {
+        "family": "Nantomah",
+        "given": "Ibrahim"
+      },
+      {
+        "family": "Boateng",
+        "given": "Felicia"
+      },
+      {
+        "family": "Kyeremeh",
+        "given": "Patrick"
+      },
+      {
+        "family": "Quarshie",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Kwarteng",
+        "given": "Ellen"
+      },
+      {
+        "family": "Nabang",
+        "given": "Macharious"
+      }
+    ],
+    "citation-key": "nyaabaEducationcenteredCriticalPolicy2026",
+    "id": "3005271/CIEZ3U6E",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          11
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2608.16910",
+    "number": "arXiv:2608.16910",
+    "publisher": "arXiv",
+    "tags": [
+      "AI governance",
+      "AI policy",
+      "African languages",
+      "Ghana",
+      "education"
+    ],
+    "title": "Education-centered critical policy analysis of AI: Ghana's AI strategy as a case",
+    "type": "article"
   },
   {
     "URL": "https://rpublc.com/africa-2/digital-technology-in-africa/",
@@ -5375,6 +5964,52 @@
     "volume": "25"
   },
   {
+    "DOI": "10.46654/xcgbdk64",
+    "ISSN": "2488-9849",
+    "URL": "https://doi.org/10.46654/xcgbdk64",
+    "abstract": "The preservation and digitization of Indigenous Knowledge (IK) materials in Nigerian academic libraries remains critically neglected despite the cultural, historical, and scholarly irreplaceability of these resources. This study examined the current state of IK preservation in selected academic libraries across five northern Nigerian states, identified the institutional, technical, financial, and cultural barriers to effective digitization, and developed the PIKAD Framework, a five-phase Preservation and Indigenous Knowledge Archiving and Digitization model contextualised to Nigerian academic library realities. A mixed-methods design combining structured questionnaires, semi-structured interviews, direct observation, document analysis, and digital content audits was applied to a purposive sample of 135 participants across six academic libraries in Jigawa, Kano, Katsina, Kaduna, and Bauchi States. Findings reveal that seven types of IK materials are present across surveyed libraries, with 77% in fair or poor physical condition. No institution possessed any functional policy provision for IK preservation across any of six dimensions assessed: written policy, digitization workflow, metadata standards, community consent protocols, digital repository, or dedicated budget. The three most severe challenges are inadequate funding (major challenge: 72%), absence of institutional digitization policies (68%), and insufficient ICT infrastructure (65%). ICT readiness scores fall below the adequate threshold on five of six dimensions across all institution types. The PIKAD Framework, comprising five sequential phases (Assessment and Audit; Preservation Planning; Digitization Workflow; Repository and Access; Sustainability and Review) underpinned by enabling foundations of institutional policy, ethical protocols, community consent, funding, and IK-adapted metadata standards, was validated by 15 subject matter experts. All five framework dimensions received validation ratings above the 0.80 minimum acceptable threshold, with ethical and cultural protocols achieving 100% endorsement (mean 3.80 on a four-point scale). The study concludes that IK heritage in Nigerian academic libraries faces an urgent and compounding preservation crisis that requires institutional policy mandates, dedicated funding, professional capacity building, and the adoption of community-centred digitization frameworks.",
+    "author": [
+      {
+        "family": "Aminu",
+        "given": "Gali"
+      },
+      {
+        "family": "Danjummai",
+        "given": "Magaji"
+      },
+      {
+        "family": "Adamu",
+        "given": "Shafiu"
+      }
+    ],
+    "citation-key": "aminuPreservationDigitizationIndigenous2026",
+    "container-title": "International Journal of Advanced Academic Research",
+    "id": "3005271/CQLNXCDF",
+    "issue": "5",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7160757906",
+    "page": "1-11",
+    "publisher": "IJAAR Publishing",
+    "tags": [
+      "Indigenous knowledge",
+      "Nigeria",
+      "academic libraries",
+      "digital preservation",
+      "digitisation"
+    ],
+    "title": "Preservation and Digitization of Indigenous Knowledge Materials in Academic Libraries: Evidence from Northern Nigeria and the PIKAD Framework",
+    "type": "article-journal",
+    "volume": "12"
+  },
+  {
     "DOI": "10.58144/20260430-000",
     "URL": "https://doi.org/10.58144/20260430-000",
     "abstract": "On 9 November 2023, the Islam West Africa Collection (IWAC) was officially launched at the offices of Media in Cooperation and Transition (MiCT) in Berlin. Directed by Frédérick Madore (ZMO), the IWAC is a collaborative, open-access digital database that currently contains over 5,000 archival documents, newspaper articles, Islamic publications of various kinds, audio and video recordings, and photographs on Islam and Muslims in Burkina Faso, Benin, Niger, Nigeria, Togo, and Côte d'Ivoire. The site also indexes over 800 relevant bibliographic references. This project was funded by the Berlin Senate Department for Science, Health, and Care.",
@@ -5449,7 +6084,6 @@
     "tags": [
       "African studies",
       "Ghana",
-      "Lu",
       "citizen history",
       "community engagement",
       "decolonisation",
@@ -5561,7 +6195,6 @@
       "Ashesi University",
       "Ghana",
       "Global South",
-      "Lu",
       "WhatsApp",
       "Wikipedia",
       "decolonisation",
@@ -5757,7 +6390,6 @@
     "tags": [
       "French West Africa",
       "French empire",
-      "Lu",
       "Mali",
       "Senegal",
       "aggregate analysis",
@@ -6305,6 +6937,52 @@
     "type": "post-weblog"
   },
   {
+    "DOI": "10.48550/arXiv.2610.27269",
+    "URL": "https://arxiv.org/abs/2610.27269",
+    "abstract": "With the widespread adoption of large language models (LLMs) across languages and domains, AI safety has emerged as a critical global concern. However, due to resource constraints, research and development efforts tend to prioritize a limited number of high-resource languages, leaving many others, especially those spoken in Africa, underrepresented. While existing research on language \"resource-ness\" has largely examined whether sufficient resources are available to develop language technologies, the question of whether languages are adequately represented in AI safety research has received attention only more recently. This report examines the readiness of African languages for inclusion in AI safety discussions, drawing on existing literature and data. It considers four factors: the availability of AI-relevant resources, including text data; national AI policy support; performance on established text benchmarks; and speaker population. Based on these factors, languages are grouped into four readiness categories: fully ready, mostly ready, emerging, and foundational support needed. This classification is intended to inform the inclusion of African languages in AI safety benchmarks, highlight varying levels of preparedness, and guide strategic investment in data development, policy, and community engagement for underrepresented languages.",
+    "author": [
+      {
+        "family": "Azime",
+        "given": "Israel Abebe"
+      },
+      {
+        "family": "Alabi",
+        "given": "Jesujoba O."
+      },
+      {
+        "family": "Gwadabe",
+        "given": "Tajuddeen"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "azimeAfricanLanguagesAI2026",
+    "id": "3005271/GCU3NHX5",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          19
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2610.27269",
+    "number": "arXiv:2610.27269",
+    "publisher": "arXiv",
+    "tags": [
+      "AI policy",
+      "AI readiness",
+      "AI safety",
+      "African languages",
+      "low-resource languages"
+    ],
+    "title": "African Languages AI Safety Readiness Report",
+    "type": "article"
+  },
+  {
     "DOI": "10.1007/s00146-024-02008-9",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-024-02008-9",
@@ -6442,7 +7120,6 @@
     "page": "376-399",
     "shortTitle": "History Uploaded",
     "tags": [
-      "Lu",
       "South Africa",
       "Southern Africa",
       "archival activism",
@@ -6592,6 +7269,52 @@
     "type": "book"
   },
   {
+    "DOI": "10.48550/arXiv.2604.08070",
+    "URL": "https://arxiv.org/abs/2604.08070",
+    "abstract": "Darija, the Moroccan Arabic dialect, is rich in visual content yet lacks specialized Optical Character Recognition (OCR) tools. This paper introduces AtlasOCR, the first open-source Darija OCR model built by fine-tuning a 3B parameter Vision Language Model (VLM). We detail our comprehensive approach, from curating a unique Darija-specific dataset leveraging both synthetic generation with our OCRSmith library and carefully sourced real-world data, to implementing efficient fine-tuning strategies. We utilize QLoRA and Unsloth for parameter-efficient training of Qwen2.5-VL 3B and present comprehensive ablation studies optimizing key hyperparameters. Our evaluation on the newly curated AtlasOCRBench and the established KITAB-Bench demonstrates state-of-the-art performance, challenging larger models and highlighting AtlasOCR's robustness and generalization capabilities for both Darija and standard Arabic OCR tasks.",
+    "author": [
+      {
+        "family": "Momayiz",
+        "given": "Imane"
+      },
+      {
+        "family": "Elaouad",
+        "given": "Soufiane Ait"
+      },
+      {
+        "family": "Elmajjodi",
+        "given": "Abdeljalil"
+      },
+      {
+        "family": "Bouanane",
+        "given": "Haitame"
+      }
+    ],
+    "citation-key": "momayizAtlasOCRBuildingFirst2026",
+    "id": "3005271/GYTIF57S",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          9
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2604.08070",
+    "number": "arXiv:2604.08070",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "Morocco",
+      "OCR",
+      "low-resource languages",
+      "natural language processing"
+    ],
+    "title": "AtlasOCR: Building the First Open-Source Darija OCR Model with Vision Language Models",
+    "type": "article"
+  },
+  {
     "DOI": "10.1080/14650045.2025.2521548",
     "ISSN": "1465-0045",
     "URL": "https://doi.org/10.1080/14650045.2025.2521548",
@@ -6685,7 +7408,6 @@
     "tags": [
       "African languages",
       "CEDHUL",
-      "Lu",
       "Nigeria",
       "SADiLaR",
       "digital humanities",
@@ -6745,7 +7467,6 @@
       "Bard",
       "Central Africa",
       "East Africa",
-      "Lu",
       "digital humanities",
       "gender",
       "historical linguistics",
@@ -6822,6 +7543,70 @@
     "type": "chapter"
   },
   {
+    "DOI": "10.1108/pmm-01-2026-0005",
+    "ISSN": "1467-8047",
+    "URL": "https://doi.org/10.1108/pmm-01-2026-0005",
+    "abstract": "Purpose This study investigates the preparedness of archives and records management (ARM) professionals in Nigeria for the adoption of artificial intelligence (AI) technologies. It also examines the influence of institutional drivers on AI integration efforts. The research addresses a critical gap in localized understanding of how individual and organizational readiness intersect to shape AI adoption in the Nigerian records management sector. Design/methodology/approach The study employed a cross-sectional survey design targeting ARM professionals registered with the Society of Nigerian Archivists. A structured questionnaire was administered via an online platform. Data from 217 respondents were analysed using descriptive statistics, t-tests and Pearson correlation to assess levels of awareness, preparedness, institutional support and perceived barriers. Findings The findings reveal individual preparedness, positive perceptions of AI benefits and strong willingness to adopt AI if trained. However, institutional support was weak, particularly in leadership engagement, strategic planning and funding. A significant positive correlation was found between institutional drivers and AI preparedness, while no gender-based differences in readiness were observed. Research limitations/implications The study emphasizes the importance of institutional reform in driving AI readiness. It suggests that national and organizational policies should prioritize AI training, leadership commitment and infrastructural investment. The results offer a basis for evidence-driven policy, professional development and curriculum design to support digital transformation in records management. Originality/value This research is among the first empirical studies to assess AI adoption readiness specifically within Nigeria’s records management sector. It contributes a localized understanding of how individual competencies and institutional enablers jointly affect AI integration. The findings provide a foundation for comparative research across similar contexts in developing nations.",
+    "author": [
+      {
+        "family": "Yahaya",
+        "given": "Dauda Oseni"
+      },
+      {
+        "family": "Ajani",
+        "given": "Yusuf Ayodeji"
+      },
+      {
+        "family": "Adigun",
+        "given": "Ganiyu Ojo"
+      },
+      {
+        "family": "Oladokun",
+        "given": "Bolaji David"
+      },
+      {
+        "family": "Olatunbosun",
+        "given": "Iyanu Emmanuel"
+      },
+      {
+        "family": "Jibrin",
+        "given": "Yakubu Azaki"
+      },
+      {
+        "family": "Yemi-peters",
+        "given": "Eyitayo Oladimeji"
+      },
+      {
+        "family": "Enakrire",
+        "given": "Rexwhite Tega"
+      }
+    ],
+    "citation-key": "yahayaPreparednessInstitutionalDrivers2026",
+    "container-title": "Performance Measurement and Metrics",
+    "id": "3005271/H45ABIIU",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7221183228",
+    "page": "1-20",
+    "publisher": "Emerald Publishing Limited",
+    "tags": [
+      "AI policy",
+      "Nigeria",
+      "archival science",
+      "archives",
+      "artificial intelligence"
+    ],
+    "title": "Preparedness and institutional drivers of AI adoption in records management: perspectives of archives and records management professionals in Nigeria",
+    "type": "article-journal"
+  },
+  {
     "DOI": "10.1007/s00146-025-02222-z",
     "ISSN": "1435-5655",
     "URL": "https://doi.org/10.1007/s00146-025-02222-z",
@@ -6869,7 +7654,6 @@
     "tags": [
       "AI ethics",
       "GLAM",
-      "Lu",
       "archives",
       "artificial intelligence",
       "cultural heritage",
@@ -6882,6 +7666,65 @@
     "title-short": "How can we improve the diversity of archival collections with AI?",
     "type": "article-journal",
     "volume": "40"
+  },
+  {
+    "DOI": "10.5334/johd.687",
+    "ISSN": "2059-481X",
+    "URL": "https://doi.org/10.5334/johd.687",
+    "abstract": "ÌròyìnSpeech is a 42-hour, 80-speaker Yorùbá read-speech corpus whose audio has been distributed by ELRA since 2024. This paper describes the release of its text component: 24,905 unique, hand-verified, tone-marked Yorùbá sentences (275,897 tokens; 15,686 types), curated in 2022 as recording prompts. Roughly 11,000 sentences were adapted from openly licensed news material; the remainder were written in-house to broaden coverage beyond the religious translations that dominate existing Yorùbá corpora. Every sentence was checked by hand for tone-mark accuracy, edited for read-aloud clarity and a neutral register, and localised so that non-Yorùbá personal and place names appear in Yorùbá form. Preparing the text for release brought to the surface systematic Unicode normalisation failures affecting more than 60% of lines (with precomposed and decomposed forms of the same letter co-occurring within single sentences), which we document and correct. The corpus serves as a validated prompt set for new recordings, and as tone-marked text for diacritic restoration, orthographic research, as well as TTS front-end and rule-based grapheme-to-phoneme work.",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Túbọ̀sún",
+        "given": "Kọ́lá"
+      },
+      {
+        "family": "Aremu",
+        "given": "Anuoluwapo"
+      },
+      {
+        "family": "Ògúnrẹ̀mí",
+        "given": "Tolúlọpẹ́"
+      },
+      {
+        "family": "Orife",
+        "given": "Iroro"
+      },
+      {
+        "family": "Adelani",
+        "given": "David Ifeoluwa"
+      }
+    ],
+    "citation-key": "tubosunIroyinSpeechTextCorpus2026",
+    "container-title": "Journal of Open Humanities Data",
+    "id": "3005271/H8Q8ZZV8",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "language": "en",
+    "page": "153-153",
+    "publisher": "Ubiquity Press",
+    "section": "Journal of Open Humanities Data",
+    "shortTitle": "The ÌròyìnSpeech Text Corpus",
+    "source": "reference-global.com",
+    "tags": [],
+    "title": "The ÌròyìnSpeech Text Corpus: 24,905 Curated Yorùbá Sentences for Speech and Language Technology",
+    "title-short": "The ÌròyìnSpeech Text Corpus",
+    "type": "article-journal",
+    "volume": "12"
   },
   {
     "URL": "https://achpr.au.int/en/documents/2025-04-08/draft-study-human-peoples-rights-artificial-intelligence-robotics",
@@ -7139,6 +7982,43 @@
     "type": "article"
   },
   {
+    "DOI": "10.1017/s1479409826101116",
+    "ISSN": "1479-4098",
+    "URL": "https://doi.org/10.1017/s1479409826101116",
+    "abstract": "The multifaceted nature of South Africa's nineteenth-century history makes it a rich site for understanding how musical cultures are instantiated and enacted, and how they interact with one other.1 Digitized source material documenting the societal and cultural aspects of the country's music, however, is only starting to become available and large gaps remain in the material available from South African repositories. This review, therefore, will move between discussing sources that could be available and those that are, and will provide some reflections on the usefulness of both in order to show some of the ways in which the digitization of source material could enhance research into music of the South African nineteenth century. Before proceeding, however, it is necessary to provide some context for readers who may not be familiar with South Africa's history in this period, and to say something about what is meant by 'South Africa' and 'nineteenth century'.At the outset, it should be noted that South Africa's nineteenth century was shaped by colonial activity, part of which involved complicated and fraught entanglements between societies and cultures.2 The period was marked by war and conflict between the various groups in the region. The wars that occurred between 1779 and 1879 in the Eastern Cape, involved not only amaXhosa, in whose territory the conflicts took place, but also various indigenous nations, and alliances of colonial, white settler forces.3 In 1879, the British Empire launched an 1 The research and writing of this review were undertaken during a Leverhulme Early Career Fellowship at the University of York, UK.I am grateful to Heather Platt",
+    "author": [
+      {
+        "family": "Burnett",
+        "given": "Philip C."
+      }
+    ],
+    "citation-key": "burnettLaggingLeapingDigital2026",
+    "container-title": "Nineteenth-Century Music Review",
+    "id": "3005271/HV6G22NL",
+    "issue": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          17
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7154686463",
+    "page": "466-483",
+    "publisher": "Cambridge University Press",
+    "tags": [
+      "South Africa",
+      "digital archive",
+      "digitisation",
+      "ethnomusicology"
+    ],
+    "title": "Lagging or Leaping? Digital Sources for Researchers of Music in Nineteenth-Century South Africa",
+    "type": "article-journal",
+    "volume": "23"
+  },
+  {
     "DOI": "10.21428/3e88f64f.c79d3856",
     "ISSN": "2766-9297",
     "URL": "https://doi.org/10.21428/3e88f64f.c79d3856",
@@ -7175,7 +8055,6 @@
     "tags": [
       "Africa",
       "African heritage",
-      "Lu",
       "Open Restitution Africa",
       "data humanism",
       "digital humanities",
@@ -7532,7 +8411,6 @@
       "Amharic",
       "Global South",
       "Google",
-      "Lu",
       "Somali",
       "Swahili",
       "algorithm",
@@ -8405,7 +9283,6 @@
       "Burkina Faso",
       "Islam",
       "Islamic sources",
-      "Lu",
       "Omeka S",
       "West Africa",
       "book review",
@@ -9119,7 +9996,6 @@
     "tags": [
       "Ajami",
       "Kigelia Arabic",
-      "Lu",
       "Unicode",
       "Wolof",
       "character encoding",
@@ -9133,6 +10009,43 @@
     "title-short": "African ʿAjamī in the Digital Environment",
     "type": "article-journal",
     "volume": "15"
+  },
+  {
+    "DOI": "10.18535/sshj.v10i08.2452",
+    "ISSN": "2456-2653",
+    "URL": "https://doi.org/10.18535/sshj.v10i08.2452",
+    "abstract": "Africa’s rich cultural heritage continues to face significant threats from climate change, conflict, institutional neglect, the enduring effects of colonial extraction and archival dispersal, placing both its physical survival and cultural representation at risk. In this context, the emergence of artificial intelligence (AI) offers new possibilities for digitally preserving, documenting, and disseminating African heritage, while simultaneously introducing complex technical, ethical, and institutional challenges. This study examines three research questions: how AI affordances intersect with African heritage's core characteristics; how bias manifests across tangible versus intangible heritage forms; and what governance mechanisms can reconcile AI standardization with community sovereignty. Through comparative analysis of 10 documented cases across diverse African contexts, applying a three-layer coding framework (Technical Affordance, Heritage Characteristics, Outcome/Friction), the findings reveal a bifurcated pattern. For tangible heritage, AI demonstrates strong technical alignment. For intangible heritage oral traditions, languages, and music. AI generates epistemic friction by flattening living heritage into static data. The study contributes the Decolonial AI Heritage Framework, a three-stage governance model integrating assessment, community engagement, and reflexive governance. The findings support strengthening digital infrastructure, developing culturally grounded ethical frameworks, and fostering regional cooperation. The study argues that the question is not whether AI can preserve African heritage, but whether preservation through AI serves communities or reproduces colonial extraction.",
+    "author": [
+      {
+        "family": "Joshua",
+        "given": "Okechukwu"
+      }
+    ],
+    "citation-key": "joshuaArtificialIntelligenceAfrican2026",
+    "container-title": "Social Science and Humanities Journal",
+    "id": "3005271/M2FHUGI9",
+    "issue": "09",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          1,
+          1
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7211965526",
+    "page": "10435-10449",
+    "tags": [
+      "AI governance",
+      "artificial intelligence",
+      "cultural heritage",
+      "decolonisation",
+      "digital preservation"
+    ],
+    "title": "Artificial Intelligence and African Digital Heritage Preservation: Opportunities, Challenges, and Future Prospects",
+    "type": "article-journal",
+    "volume": "10"
   },
   {
     "URL": "https://repositorium.zmo.de/receive/zmo_mods_00002426",
@@ -9235,6 +10148,43 @@
     "title-short": "Researching post-independence Africa in regional archives",
     "type": "article-journal",
     "volume": "93"
+  },
+  {
+    "DOI": "10.69739/jahss.v3i3.2379",
+    "ISSN": "3006-9491",
+    "URL": "https://doi.org/10.69739/jahss.v3i3.2379",
+    "abstract": "Google Translate (GT) is a multilingual, neutral machine designed specifically for translation services between global languages. It assists in translating terms, phrases, sentences, paragraphs, and whole documents from one language into another. Although GT is regarded as a valuable daily supplementary tool for communication, a concerning issue is how it treats the spelling of target languages, particularly those with complex linguistic patterns such as African languages. This paper seeks to assess the (in)accuracy of GT in Northern Sotho spelling with special attention to syllables in the adopted loanwords. This is qualitative research that utilized the interpretivist paradigm to assess how Northern Sotho syllables are (mis)spelled on the GT service. Data were collected through a document review technique supported by observations, randomly inputting twenty (20) English and Afrikaans words into GT to be translated into Northern Sotho and observing the results thereafter. The findings reveal that Google Translate does not conform to the consonant-vowel (CV) syllabic structure adopted in Northern Sotho syllabification. This study contributes to the intellectualization of African languages in the digital era of Artificial Intelligence (AI), thereby advocating for the standardization of Northern Sotho spelling patterns on Google Translate. It provides a foundation for future research on GT and grammar accuracy in African linguistic scholarship.",
+    "author": [
+      {
+        "family": "Seanego",
+        "given": "James"
+      }
+    ],
+    "citation-key": "seanegoAssessingAccuracyGoogle2026",
+    "container-title": "Journal of arts, humanities and social science.",
+    "id": "3005271/MFUP7MXP",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          8
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7221009555",
+    "page": "250-256",
+    "publisher": "Stecab Publishing",
+    "tags": [
+      "African languages",
+      "language bias",
+      "low-resource languages",
+      "machine translation"
+    ],
+    "title": "Assessing the Accuracy of Google Translate in the spelling of Northern Sotho syllables",
+    "type": "article-journal",
+    "volume": "3"
   },
   {
     "DOI": "10.1080/19386389.2025.2546702",
@@ -9741,6 +10691,40 @@
     "type": "report"
   },
   {
+    "DOI": "10.66837/iijop01/22/02",
+    "ISSN": "3156-5581",
+    "URL": "https://doi.org/10.66837/iijop01/22/02",
+    "abstract": "Artificial intelligence is rapidly transforming the structural conditions of social life in Africa, and Nigeria in particular faces both the promise and the peril of this transformation across several critical sectors. This article develops an African-Igbo philosophical framework for guiding the engagement of AI with three domains that are pivotal to Nigeria's future: public health, entrepreneurship, and sustainable development. The paper argues that existing AI application frameworks, largely borrowed from Western contexts, fail to account for the relational, communal, and ecological dimensions of African social existence as articulated in the Igbo philosophical tradition. Drawing on core Igbo concepts, including mmadụ bụ ihe kachasi mma (the human person is the most precious value), ọrụ mmadụ (the work of humanity), and the ecological ethic embedded in Igbo land tenure and agricultural practice, the article proposes a tripartite framework that foregrounds human dignity, enterprise ethics, and ecological sustainability as foundational principles for AI adoption in Nigeria. In public health, the framework challenges AI systems that reduce patients to data points and argues for a relational model of AI-assisted care. In entrepreneurship, it draws on the Igbo tradition of Ịgba bọọlụ (collective venture) to propose a communally oriented model of AI-enabled enterprise. In sustainable development, it engages Igbo ecological thought to argue for AI systems that support rather than undermine local environmental knowledge. The article concludes that a reconstructed Igbo philosophical framework, far from being a parochial exercise, offers universally relevant insights for the ethical and socially productive deployment of AI in African and global contexts.",
+    "author": [
+      {
+        "family": "Onyedikachukwu",
+        "given": "Joseph"
+      }
+    ],
+    "citation-key": "onyedikachukwuARTIFICIALINTELLIGENCERECONSTRUCTION2026",
+    "container-title": "IKEMBA INTERNATIONAL JOURNAL OF PHYLOSOPHY",
+    "id": "3005271/NPLUEK62",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          28
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7219619953",
+    "tags": [
+      "AI ethics",
+      "AI governance",
+      "Nigeria",
+      "artificial intelligence",
+      "decolonisation"
+    ],
+    "title": "ARTIFICIAL INTELLIGENCE AND THE RECONSTRUCTION OF AFRICAN SOCIETY: AN AFRICAN-IGBO PHILOSOPHICAL FRAMEWORK FOR PUBLIC HEALTH, ENTREPRENEURSHIP AND SUSTAINABLE DEVELOPMENT IN NIGERIA",
+    "type": "article-journal"
+  },
+  {
     "URL": "https://restofworld.org/2023/ai-content-moderation-hate-speech/",
     "abstract": "New research raises concerns that moderation tools can't detect violent threats in Tigray and elsewhere.",
     "accessed": {
@@ -9980,7 +10964,6 @@
       "Dalit",
       "Global North",
       "Global South",
-      "Lu",
       "Roopika Risam",
       "South Asian studies",
       "citation practices",
@@ -10095,7 +11078,6 @@
     "shortTitle": "Refiguring the Archive for Eras before Writing",
     "tags": [
       "KwaZulu-Natal",
-      "Lu",
       "South Africa",
       "affordance",
       "archaeology",
@@ -10261,7 +11243,6 @@
     "tags": [
       "Africa",
       "Endangered Archives Programme",
-      "Lu",
       "Mali",
       "Timbuktu manuscripts",
       "West Africa",
@@ -10365,7 +11346,6 @@
     "tags": [
       "African languages",
       "African studies",
-      "Lu",
       "NLP",
       "West Africa",
       "artificial intelligence",
@@ -10682,7 +11662,6 @@
       "Billy Waters",
       "Britain",
       "Digital Black Atlantic",
-      "Lu",
       "New Union Club",
       "Prince Saunders",
       "annotation",
@@ -10843,7 +11822,6 @@
     "page": "243-255",
     "tags": [
       "COVID-19",
-      "Lu",
       "Zimbabwe",
       "archival research",
       "digital divide",
@@ -11330,6 +12308,48 @@
     "type": "paper-conference"
   },
   {
+    "DOI": "10.3390/higheredu5030092",
+    "ISSN": "2813-4346",
+    "URL": "https://doi.org/10.3390/higheredu5030092",
+    "abstract": "The convergence of decoloniality, artificial intelligence (AI), and university classroom practice has emerged as a pressing concern in African higher education. While decolonial movements such as Rhodes Must Fall and #FeesMustFall have reignited debates regarding epistemic justice within African universities, the rapid mainstreaming of generative AI has introduced new inquiries concerning whose knowledge is valued, which languages are acknowledged, and whose pedagogies are perpetuated through machine learning systems. This systematic review maps the trends in studies that engage with decoloniality, AI, and university classrooms, focusing specifically on African universities and African scholarship from 2010 to 2025. Adhering to the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 guidelines, the review examined Scopus, Web of Science, African Journals Online, Sabinet, ERIC, and Google Scholar, supplemented by citation chasing. A total of twenty-five studies of varying types and peer-review status met the inclusion criteria. The findings indicate a marked acceleration in scholarly output following 2020, the emergence of three dominant thematic clusters (epistemic injustice and curriculum, algorithmic coloniality and data extractivism, and pedagogical adaptation of generative AI), and a significant concentration of research in South Africa, alongside emerging Pan-African scholarship on African-language AI. The review concludes that African scholarship is formulating a coherent decolonial AI research agenda; however, the scarcity of empirical evidence from classroom settings, the marginalisation of African languages within AI corpora, and uneven regional representation hinder the advancement of the field. Implications are discussed for institutional policy, curriculum design, and future research directions.",
+    "author": [
+      {
+        "family": "Omodan",
+        "given": "Bunmi Isaiah"
+      },
+      {
+        "family": "Ngubane",
+        "given": "Sindile Amina"
+      }
+    ],
+    "citation-key": "omodanTrendStudiesDecoloniality2026",
+    "container-title": "Trends in Higher Education",
+    "id": "3005271/SQQ2HQVQ",
+    "issue": "3",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          7
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7211918214",
+    "page": "92",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "tags": [
+      "African languages",
+      "artificial intelligence",
+      "decolonisation",
+      "epistemic injustice",
+      "higher education"
+    ],
+    "title": "The Trend in Studies on Decoloniality, Artificial Intelligence and University Classrooms: A Systematic Review of African Higher Education Scholarship",
+    "type": "article-journal",
+    "volume": "5"
+  },
+  {
     "DOI": "10.18653/v1/2026.africanlp-main.26",
     "ISBN": "979-8-89176-364-7",
     "URL": "https://doi.org/10.18653/v1/2026.africanlp-main.26",
@@ -11413,6 +12433,44 @@
     "tags": [],
     "title": "Where Are We at with Automatic Speech Recognition for the Bambara Language?",
     "type": "paper-conference"
+  },
+  {
+    "DOI": "10.57233/tjllc.2026.v06i01.007",
+    "ISSN": "2782-8182",
+    "URL": "https://doi.org/10.57233/tjllc.2026.v06i01.007",
+    "abstract": "Nigeria is home to over 520 languages, many of which carry rich oral literary traditions, including Hausa Waƙoƙin Baka (oral poetry), Yoruba oriki (praise poetry), and Igbo epic and proverb traditions that are disappearing faster than researchers can document them. Twelve Nigerian languages have already gone extinct, one in five faces severe endangerment, and researchers warn that without urgent intervention, several major languages face significant challenges to their vitality (Lanfrica, 2025). Despite this urgency, existing digital archiving initiatives in Nigeria approach the problem primarily as a linguistic documentation exercise, treating oral texts as specimens of endangered languages rather than as the fully realised literary objects they are. This paper employs a conceptual-analytical methodology based on systematic review and synthesis of scholarship in oral literature studies, digital humanities, and community-engaged archiving practice to argue for a paradigm shift: from archiving as documentation to archiving as literary rescue, an approach that treats Hausa, Yoruba, and Igbo oral texts with the same literary-analytical rigour accorded to canonical written literature. Drawing on Okpewho's (1992) oral performance theory, Turin and colleagues' (2013) framework for ethical digital archiving, and recent empirical scholarship on Hausa oral literary documentation (Sani & Bakura, 2023; Sani, Bakura, & Birnin Magaji, 2024), the paper identifies five critical challenges facing literary-centred digital archiving in Nigeria and proposes a five-component Literary Rescue Framework (LRF). The paper concludes by arguing that Nigerian universities are uniquely positioned to lead this urgent cultural work.",
+    "author": [
+      {
+        "family": "Jooda",
+        "given": "Eden Benefit"
+      }
+    ],
+    "citation-key": "joodaDigitalArchivingAct2026",
+    "container-title": "TASAMBO JOURNAL OF LANGUAGE LITERATURE AND CULTURE",
+    "id": "3005271/STX6C6IM",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7236745693",
+    "page": "73",
+    "publisher": "Federal University Gusau",
+    "tags": [
+      "African languages",
+      "Nigeria",
+      "cultural heritage",
+      "digital archive",
+      "oral tradition"
+    ],
+    "title": "Digital Archiving as an Act of Literary Rescue: Challenges and Prospects for Preserving Hausa, Yoruba, and Igbo Oral Texts in Nigeria",
+    "type": "article-journal",
+    "volume": "6"
   },
   {
     "DOI": "10.1007/s00146-025-02731-x",
@@ -11561,7 +12619,6 @@
     "page": "178-194",
     "tags": [
       "Kony 2012",
-      "Lu",
       "Save Darfur",
       "Sudan",
       "Uganda",
@@ -11575,6 +12632,39 @@
     "title": "Africa and the Digital Savior Complex",
     "type": "article-journal",
     "volume": "32"
+  },
+  {
+    "DOI": "10.48550/arXiv.2611.39022",
+    "URL": "https://arxiv.org/abs/2611.39022",
+    "abstract": "Evaluations of large language models in African languages rarely test whether a model's confidence can guide deferral to a human, and cross-lingual confidence comparisons seldom adjust for question difficulty. We study three confidence signals from four model families (1.5-32B) on five multiple-choice benchmarks in 16 African languages and English. On AfriMMLU, token-probability confidence ranks answers far worse in African languages than in English, with an area under the ROC curve (AUROC) of 0.60 vs. 0.82. Restricting English to its hardest questions until accuracy matches almost removes this gap, because English confidence also ranks those questions poorly. At equal English difficulty most of the gap remains, but African accuracy is lower at almost every level, so this comparison cannot separate weaker confidence from questions that are harder for the model. On AfriMMLU, verbalised confidence, stated in words, is worse calibrated than token probability in African languages and not in English. A model held to its English error rate can answer only 7.6% (95% interval 5.1-10.4%) of African AfriMMLU questions, and recalibration that keeps the ranking does not raise it. We recommend that such comparisons report a difficulty-adjusted gap alongside the raw one and name the English questions and difficulty score used.",
+    "author": [
+      {
+        "family": "Grimbly",
+        "given": "St John"
+      }
+    ],
+    "citation-key": "grimblyEqualDifficultyUnequal2026",
+    "id": "3005271/T73WNUL8",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2611.39022",
+    "number": "arXiv:2611.39022",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "large language models",
+      "low-resource languages"
+    ],
+    "title": "Equal Difficulty, Unequal Confidence: LLM Calibration and Abstention in African Languages",
+    "type": "article"
   },
   {
     "URL": "https://au.int/sites/default/files/documents/44004-doc-EN-_Continental_AI_Strategy_July_2024.pdf",
@@ -11837,7 +12927,6 @@
     "page": "830-851",
     "tags": [
       "Global South",
-      "Lu",
       "archival science",
       "colonial archive",
       "cultural heritage",
@@ -11979,7 +13068,6 @@
     "note": "Citation Key: ginouvesCassetteAuFichier2024",
     "shortTitle": "De la cassette au fichier numérique",
     "tags": [
-      "Lu",
       "MMSH",
       "Niger",
       "digital humanities",
@@ -11993,6 +13081,49 @@
     ],
     "title": "De la cassette au fichier numérique : enjeux de l'archivage, du partage et de la restitution des archives orales enregistrées au Niger",
     "title-short": "De la cassette au fichier numérique",
+    "type": "article-journal"
+  },
+  {
+    "DOI": "10.1177/02666669261513759",
+    "ISSN": "0266-6669",
+    "URL": "https://doi.org/10.1177/02666669261513759",
+    "abstract": "Nigerian and African library and information science (LIS) scholarship has, for over a decade, identified the absence of community control as a barrier to preserving indigenous knowledge in libraries and repositories. A separate body of scholarship and practice on Indigenous Data Sovereignty, expressed in the CARE Principles for Indigenous Data Governance, Traditional Knowledge Labels and Mukurtu, has built mechanisms for exactly this kind of control, and African instruments such as the Swakopmund Protocol and the San Code of Research Ethics assert community authority over knowledge. While recent frameworks have begun integrating these principles into broad African digital archiving, no study identified in the present review has operationalised these mechanisms specifically for the design and governance of Nigerian institutional repositories. Reading them alongside decolonial and Afrikology perspectives, the paper proposes the Community-Authority Repository Framework (CARF). CARF has three interdependent components: an extended metadata layer, a consent-based deposit workflow, and standing community authority over circulation. A cross-cutting epistemic equity check applies to all three. Each mechanism has precedents. The paper's contribution is to integrate them into one cycle, to contextualise them for Nigerian custodianship structures and Nigerian law, and to add the equity check.",
+    "author": [
+      {
+        "family": "Oguche",
+        "given": "David Enekai"
+      },
+      {
+        "family": "Ali",
+        "given": "Hussaini"
+      },
+      {
+        "family": "Ngbodichima",
+        "given": "Jummai Nwabugwu"
+      }
+    ],
+    "citation-key": "ogucheCommunityAuthorityDigitised2026",
+    "container-title": "Information Development",
+    "id": "3005271/U9LHX4PL",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7242580646",
+    "publisher": "SAGE Publishing",
+    "tags": [
+      "Indigenous knowledge",
+      "Nigeria",
+      "data sovereignty",
+      "decolonisation",
+      "digital archive"
+    ],
+    "title": "Community authority over Digitised Indigenous Knowledge in Nigerian Institutional Repositories: A Conceptual Framework",
     "type": "article-journal"
   },
   {
@@ -12074,6 +13205,44 @@
     "type": "webpage"
   },
   {
+    "DOI": "10.4324/9781003690511-12",
+    "URL": "https://doi.org/10.4324/9781003690511-12",
+    "abstract": "In recent years, afrobeats, a popular music genre from West Africa (Nigeria in particular), has spread across much of the world. This is happening significantly through digital platforms, most recently on TikTok, where digital subjects from the continent and the diaspora, alongside non-African enthusiasts, participate in afrobeats culture through content creation. Afrobeats is thus a prime example of a novel digital culture that is shaped by young Africans who are at the heart of global music networks. As with the globalization of other genres – rap or reggae, for example – this process brings with it debates about representation, ownership, and appropriation, from the question of who participated in the genre’s creation and to what extent, to that who is allowed to participate in it today and thus profit from its popularity. These debates go back to a historical experience of the exploitation of marginalized musical styles and musicians by privileged colleagues, but especially by companies and superordinate structures. At the same time, they are often characterized by exaggeration and reduction, causing a stir and increasing reach in social media. With our contribution, however, we would like to show, in contrast, that the discussions that take place in our research fields are often contributions to the negotiation of a new ethics of cultural property and its appropriation. Our two research projects use ethnographic, digital-ethnographic, and native digital methods to examine transcontinental appropriations of afrobeats and their reception by African and Afrodiasporic music fans, in order to address the following questions: how did appropriations contribute to the creation of afrobeats and its global success? What role do collaborations and the open thematization of creative influences play? What affective qualities do transcultural creative contents release and to what extent do they interfere with ethical issues? We explore content and commentary that can provide polyphonic answers to these questions, making productive a debate heated by apparent polarity. At the same time, we want to take our own positionalities seriously and critically consider the role we ourselves play as scholars, music enthusiasts, and digital subjects.",
+    "author": [
+      {
+        "family": "Jeduah",
+        "given": "Bakar Abdul-Rashid"
+      },
+      {
+        "family": "Simmert",
+        "given": "Tom"
+      }
+    ],
+    "citation-key": "jeduahDebatingEthicsOwnership2026",
+    "id": "3005271/UNNW36RC",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          18
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7161576930",
+    "page": "163-179",
+    "publisher": "Routledge",
+    "tags": [
+      "African music",
+      "digital media",
+      "ethnomusicology",
+      "intellectual property",
+      "social media"
+    ],
+    "title": "Debating the ethics of ownership and appropriation in global digital afrobeats culture",
+    "type": "chapter"
+  },
+  {
     "DOI": "10.1007/s00146-024-02065-0",
     "ISSN": "0951-5666",
     "URL": "https://doi.org/10.1007/s00146-024-02065-0",
@@ -12152,7 +13321,6 @@
       "African languages",
       "Africana librarianship",
       "LLM bias",
-      "Lu",
       "colonial library",
       "data sovereignty",
       "diaspora",
@@ -12418,7 +13586,6 @@
       "Amharic",
       "Ethiopia",
       "Ge'ez script",
-      "Lu",
       "large language models",
       "low-resource languages",
       "machine translation",
@@ -12561,7 +13728,6 @@
       "Burkina Faso",
       "Islam",
       "Islamic publications",
-      "Lu",
       "Omeka",
       "Omeka S",
       "West Africa",
@@ -12944,7 +14110,6 @@
     "shortTitle": "Rebalancing the Historical Narrative or Perpetuating Bias?",
     "tags": [
       "Copperbelt",
-      "Lu",
       "Zambia",
       "archival preservation",
       "digitisation",
@@ -13011,7 +14176,6 @@
       "Islamic Cultural Archive",
       "Islamic learning",
       "Islamic studies",
-      "Lu",
       "WissKI",
       "crosslingual ontology",
       "digital humanities",
@@ -13022,6 +14186,52 @@
     "title": "Developing Crosslingual Ontologies in WissKI: Transcontinental Research Collaboration in the Africa Multiple Cluster of Excellence",
     "title-short": "Developing Crosslingual Ontologies in WissKI",
     "type": "article-journal"
+  },
+  {
+    "DOI": "10.1093/llc/fqag105",
+    "ISSN": "2055-7671",
+    "URL": "https://doi.org/10.1093/llc/fqag105",
+    "abstract": "This article examines how anthropomorphism, the attribution of human characteristics to non-human systems, acquires distinctive cultural, ethical, and technological significance in African societies, and develops a relational framework for understanding human–machine interaction that challenges prevailing Western narratives. The study adopts a critical interpretivist, narrative–synthesis approach, drawing on African philosophy, science and technology studies, artificial intelligence (AI) ethics, cultural anthropology, and posthumanism to construct an interpretive account of how technologies are domesticated, reinterpreted, and morally evaluated within African cosmologies. African anthropomorphism is rooted in traditions such as animism, totemism, oral storytelling, and communal ethics, and embodies a relational ontology in which personhood and agency are shared among human and non-human actors. Robots, AI systems, and Information and Communication Technologies are variously interpreted as moral subjects, children-in-training, or spiritually charged instruments, with notable regional variation across West, East, and Southern Africa. The article synthesizes a fragmented body of African scholarship on technology, animism, and relational ethics into a single, sustained framework for anthropomorphism, treating African cosmologies as a primary analytical lens rather than a comparative aside to Euro-American theory. The article contributes to a pluralistic understanding of technology ethics and offers a framework relevant to the design, governance, and study of AI and robotics in culturally diverse settings. This is done by foregrounding African relational epistemologies in debates on human–machine interaction.",
+    "author": [
+      {
+        "family": "Akerele",
+        "given": "Tosin Sina"
+      },
+      {
+        "family": "Folorunso",
+        "given": "Sakinat Oluwabukonla"
+      },
+      {
+        "family": "Àìná",
+        "given": "Akíndélé Àkànjí"
+      }
+    ],
+    "citation-key": "akereleCulturalEthicalDimensions2026",
+    "container-title": "Digital Scholarship in the Humanities",
+    "id": "3005271/WPTEWJFD",
+    "issue": "4",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          28
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7171497575",
+    "page": "1895-1909",
+    "publisher": "Oxford University Press",
+    "tags": [
+      "AI ethics",
+      "African philosophy",
+      "Indigenous knowledge",
+      "anthropomorphism",
+      "decolonisation"
+    ],
+    "title": "Cultural and ethical dimensions of anthropomorphizing technology in Africa",
+    "type": "article-journal",
+    "volume": "41"
   },
   {
     "DOI": "10.2979/mnd.2022.a908479",
@@ -13057,7 +14267,6 @@
     "page": "251-263",
     "shortTitle": "Mapping Senufo",
     "tags": [
-      "Lu",
       "Senufo",
       "West Africa",
       "art history",
@@ -13073,6 +14282,51 @@
     "title-short": "Mapping Senufo",
     "type": "article-journal",
     "volume": "24"
+  },
+  {
+    "DOI": "10.48550/arXiv.2611.31578",
+    "URL": "https://arxiv.org/abs/2611.31578",
+    "abstract": "Low-resource languages remain underrepresented in ASR benchmarks, limiting the ability to reliably assess and compare model performance. We present a large-scale benchmark for automatic speech recognition (ASR) on low-resource languages in Africa. The benchmark harmonizes six public corpora into a unified, reproducible evaluation framework and evaluates 52 state-of-the-art ASR models spanning three model architectural paradigms across 39 African languages on diverse datasets. Models are evaluated using standard accuracy and efficiency metrics, word error rate (WER), character error rate (CER), and inverse real-time factor (RTFx). This benchmark introduces architecture-aware comparison that systematically analyzes both individual models and broader model families. In addition, we quantify linguistic variance across language families, revealing how these factors shape ASR performance across diverse African languages. We also provide a comprehensive accuracy and efficiency trade-off analysis directly relevant to deployment in low-resource settings. Together, the benchmark, evaluation pipeline, and results support transparent, reproducible, and deployment-aware evaluation of ASR models for low-resource languages.",
+    "author": [
+      {
+        "family": "Muchai",
+        "given": "Mercy"
+      },
+      {
+        "family": "Mwangi",
+        "given": "Nick Mumero"
+      },
+      {
+        "family": "Chege",
+        "given": "Kevin"
+      },
+      {
+        "family": "Maina",
+        "given": "Samuel Chege"
+      }
+    ],
+    "citation-key": "muchaiPazaBenchLargeScaleASR2026",
+    "id": "3005271/WT7QNGSR",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2611.31578",
+    "number": "arXiv:2611.31578",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "benchmarks",
+      "low-resource languages",
+      "speech recognition"
+    ],
+    "title": "PazaBench: Large-Scale ASR Benchmark for Low-Resource Languages in Africa",
+    "type": "article"
   },
   {
     "DOI": "10.4314/innovation.v30i1.26493",
@@ -13169,7 +14423,6 @@
     "tags": [
       "Angola",
       "Kimbundu",
-      "Lu",
       "Portugal",
       "artificial intelligence",
       "colonial archive",
@@ -13790,6 +15043,53 @@
     "volume": "16"
   },
   {
+    "DOI": "10.38159/ehass.2026778",
+    "ISSN": "2720-7722",
+    "URL": "https://doi.org/10.38159/ehass.2026778",
+    "abstract": "South Africa’s cultural landscape is deeply intertwined with oral traditions that have long served as vital vehicles for the transmission of history, ethics, and societal values. However, the lack of written records creates significant challenges to preserving these traditions. This article examines secrecy as a form of gatekeeping in the preservation of South African oral knowledge and considers how Digital Humanities (DH) initiatives can navigate these dynamics. Using a conceptual, literature-based approach, this article reviewed scholarship on oral transmission, DH practices for intangible heritage preservation, and community-based participatory research, focusing on collaboration with knowledge holders. The discussion highlights key challenges, including the digital divide, language barriers, dialectical variations, and the absence of standardised orthographies, all of which complicate documentation and access. In response, the article advocates for African-led, community-driven digitisation strategies that prioritise inclusivity, transparency, and active participation of knowledge holders. This article provides a conceptual framework for the preservation of culturally sensitive DHs, offering guidance for future scholarship and policy aimed at safeguarding South Africa’s oral heritage.",
+    "author": [
+      {
+        "family": "Sibeko",
+        "given": "Johannes"
+      },
+      {
+        "family": "Mvanyashe",
+        "given": "Andiswa"
+      },
+      {
+        "family": "Jacobs",
+        "given": "Vuyelwa"
+      }
+    ],
+    "citation-key": "sibekoChallengesDocumentingSouth2026",
+    "container-title": "E-Journal of Humanities Arts and Social Sciences",
+    "id": "3005271/XU3E2ZWL",
+    "issue": "7",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          10
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7202160019",
+    "page": "1849",
+    "publisher": "Noyam Publishers",
+    "tags": [
+      "South Africa",
+      "community engagement",
+      "cultural heritage",
+      "digital humanities",
+      "digitisation",
+      "oral tradition"
+    ],
+    "title": "Challenges in documenting South Africa’s oral traditions and indigenous languages",
+    "type": "article-journal",
+    "volume": "7"
+  },
+  {
     "URL": "https://community.mozilladatacollective.com/building-an-african-voice-for-ai-inside-the-institute-of-african-digital-humanities/",
     "abstract": "When you ask a voice assistant a question in English, French, or Mandarin, the underlying models have been trained on billions of words and millions of hours of speech. Ask the same question in Bafia, Mada, or Suundi, and the technology simply doesn't know how to listen. The Institute of African Digital Humanities (IADH) is helping to change that, one carefully curated dataset at a time.",
     "accessed": {
@@ -13832,6 +15132,48 @@
     "type": "webpage"
   },
   {
+    "DOI": "10.3390/philosophies11060225",
+    "ISSN": "2409-9287",
+    "URL": "https://doi.org/10.3390/philosophies11060225",
+    "abstract": "Artificial intelligence (AI) increasingly functions as an epistemic infrastructure that shapes how knowledge is accessed, produced, interpreted, validated, and circulated. In African contexts, critiques of AI have appropriately emphasized language bias, cultural inclusion, and the underrepresentation of African languages and knowledge traditions. While these concerns remain significant, this paper argues that representational and language-centered approaches are insufficient because expanding linguistic or cultural coverage does not necessarily transform how knowledge is interpreted, validated, or accorded authority within AI-mediated environments. Drawing on Ubuntu’s relational ethical foundations and African epistemological traditions, this paper proposes Mbuntu as an African relational epistemic framework for technologically mediated knowing. Mbuntu extends Ubuntu’s relational orientation from relational humanity toward relational knowing under technological mediation and is organized around four interrelated principles: relational intelligence, communal knowledge validation, moral accountability, and context sensitivity. Together, these principles provide conceptual heuristics for examining how computational representations acquire credibility and epistemic authority, while distinguishing the apparent accuracy of AI-mediated knowledge from the justification for treating it as authoritative within particular social and cultural contexts. This paper develops the implications of this distinction for education, AI design and evaluation, and governance, including questions of epistemic sovereignty. Rather than prescribing a universal technical model, Mbuntu provides a diagnostic and normative framework for moving beyond epistemic inclusion toward epistemic reorientation, in which the conditions through which AI mediates, validates, and authorizes knowledge themselves become objects of critical scrutiny.",
+    "author": [
+      {
+        "family": "Ajayi",
+        "given": "Olufunke Esther"
+      },
+      {
+        "family": "Letseka",
+        "given": "Moeketsi"
+      }
+    ],
+    "citation-key": "ajayiMbuntuDigitalAge2026",
+    "container-title": "Philosophies",
+    "id": "3005271/YFJR2A7W",
+    "issue": "6",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          20
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7237262195",
+    "page": "225",
+    "publisher": "Multidisciplinary Digital Publishing Institute",
+    "tags": [
+      "AI ethics",
+      "AI governance",
+      "African philosophy",
+      "Ubuntu",
+      "epistemic justice"
+    ],
+    "title": "Mbuntu in the Digital Age: Reclaiming African Epistemology in Artificial Intelligence Systems",
+    "type": "article-journal",
+    "volume": "11"
+  },
+  {
     "DOI": "10.1163/21540993-20230010",
     "ISSN": "2154-0993, 0803-0685",
     "URL": "https://doi.org/10.1163/21540993-20230010",
@@ -13868,7 +15210,6 @@
     "shortTitle": "African ʿAjamī Library Project",
     "tags": [
       "Ajami",
-      "Lu",
       "Nigeria",
       "Senegal",
       "West Africa",
@@ -14020,7 +15361,6 @@
       "China",
       "Global South",
       "Latin America",
-      "Lu",
       "Russia",
       "South Asia",
       "decolonisation",
@@ -14032,6 +15372,48 @@
     ],
     "title": "Global Debates in the Digital Humanities",
     "type": "book"
+  },
+  {
+    "DOI": "10.48550/arXiv.2612.04941",
+    "URL": "https://arxiv.org/abs/2612.04941",
+    "abstract": "To advance pretraining for low-resource languages, we construct NaijaWeb, a filtered and cleaned corpus of 527.4M tokens (856,317 documents) in Hausa, Igbo and Yorùbá. We process Common Crawl snapshots from 2024 to 2026, filter and deduplicate them, and remove machine-translated localisation sites, which we screen manually. Next, we recruit native-speaker annotators to label documents as keep or drop, and train a classifier on these labels to select high-quality documents. To test this selection, we pretrain a small language model on it and on a random sample of the same size from the deduplicated pool, and compare the loss on held-out sets in the three languages: our selection has lower loss after one epoch and is on par after ten. We then expand the corpus by adding a re-crawl of news and community sites and the FineWeb-2 documents in these languages, from crawls up to 2024, that are not already in our pool, and pass all of them through the classifier. In our evaluation, where a 134.1M-parameter model is pretrained for ten epochs on each corpus, holding the token budget constant, NaijaWeb reaches the lowest mean held-out loss of the six corpora, ahead of WURA, FineWeb-2, MADLAD-400 (noisy and clean) and HPLT 2.0. By token count, it is also the largest in total of the filtered corpora we compare.",
+    "author": [
+      {
+        "family": "Lazzaroni",
+        "given": "Ruggero Marino"
+      },
+      {
+        "family": "Moluga",
+        "given": "Olaniyi"
+      },
+      {
+        "family": "Lasser",
+        "given": "Jana"
+      }
+    ],
+    "citation-key": "lazzaroniNaijaWebAdvancingPretraining2026",
+    "id": "3005271/Z92X7MMN",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          3
+        ]
+      ]
+    },
+    "note": "Citation Key: arxiv-2612.04941",
+    "number": "arXiv:2612.04941",
+    "publisher": "arXiv",
+    "tags": [
+      "African languages",
+      "Hausa",
+      "Yoruba",
+      "low-resource languages",
+      "training data"
+    ],
+    "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
+    "type": "article"
   },
   {
     "URL": "https://digitalorientalist.com/2025/09/23/islam-west-africa-collection-dataset-distant-reading-and-uses-of-ai-for-discourse-analysis/",
@@ -14128,6 +15510,41 @@
     "volume": "41"
   },
   {
+    "ISSN": "2006-0785",
+    "URL": "https://nsukkajcs.com/index.php/NJCS/article/view/35",
+    "abstract": "This study critically examined the digital presence of African Initiated Churches and its implications for religious studies, focusing on Worship Harvest and Phaneero Ministries in Uganda. The research aimed to investigate how African Initiated Churches utilize digital platforms to represent their beliefs and practices and the implications for decolonizing digital archives in religious studies. The study employed a critical digital humanities approach, combining qualitative content analysis of African Initiated Churches ' digital platforms (websites, social media, and online liturgies) with interviews of African Initiated Churches leaders and members. Decolonial theory was used to analyze the power dynamics of digital representation and its impact on African knowledge systems. The findings reflect that, African Instituted Churches are actively utilizing digital platforms to promote their beliefs and practices, however, despite their efforts, African Instituted Churches' digital presence is often marginalized in mainstream digital archives. This research contributes to a more inclusive and localizing study of African religions in the digital age. The findings highlight the need for indigenizing digital archives to amplify African voices and knowledge systems. By examining the digital presence of African Initiated Churches, this study sheds light on the importance of contextualizing archives and promoting African voices in the digital landscape. The study recommends prioritizing African perspectives and knowledge systems in digital archives, promoting a more nuanced understanding of African Christianity and its diverse expressions.",
+    "author": [
+      {
+        "family": "Susan",
+        "given": "Kemigisha"
+      }
+    ],
+    "citation-key": "susanCriticalExaminationAfricanInitiated2026",
+    "container-title": "Nsukka Journal of Communication Studies",
+    "id": "3005271/ZP99DYMP",
+    "issue": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          17
+        ]
+      ]
+    },
+    "note": "Citation Key: openalex-W7220274812",
+    "tags": [
+      "Uganda",
+      "decolonisation",
+      "digital archive",
+      "digital humanities",
+      "digital religion"
+    ],
+    "title": "A Critical Examination of African-Initiated Churches’ Digital Presence and Its Implications for Religious Studies",
+    "type": "article-journal",
+    "volume": "2"
+  },
+  {
     "URL": "https://euppublishingblog.com/2023/01/05/digital-humanities-research-in-africa/",
     "abstract": "by Emmanuel Ngué Um The main challenge facing Digital Humanities research in Africa is the race to catch up with […]",
     "accessed": {
@@ -14162,7 +15579,6 @@
     "tags": [
       "Africa",
       "Emmanuel Ngué Um",
-      "Lu",
       "algorithmic bias",
       "digital humanities",
       "digitality",
