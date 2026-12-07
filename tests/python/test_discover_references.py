@@ -297,9 +297,8 @@ HIA = {'display_name': 'History in Africa', 'issn_l': '0361-5413', 'type': 'jour
        'host_organization_name': 'Cambridge University Press'}
 
 
-def openalex_page(works, next_cursor=None, count=None):
-    return json.dumps({'meta': {'count': len(works) if count is None else count, 'next_cursor': next_cursor},
-                       'results': works})
+def openalex_page(works, count=None):
+    return json.dumps({'meta': {'count': len(works) if count is None else count}, 'results': works})
 
 
 EMPTY = openalex_page([])
@@ -329,12 +328,12 @@ class OpenAlexTests(unittest.TestCase):
         self.assertEqual(discovery.openalex_abstract(index), 'Bantu history & Bantu words')
         self.assertEqual(discovery.openalex_abstract(None), '')
 
-    def test_pages_with_a_cursor_and_builds_csl(self):
+    def test_pages_by_number_and_builds_csl(self):
         first = work(4211102452, 'Leza, Sungu, and Samba: Digital Humanities and Early Bantu History',
                      year=2021, doi='10.1017/hia.2021.13', source=HIA,
                      abstract='Abstract: In 2016 we began a digital history of Bantu societies.')
         second = work(4211102453, 'Unrelated <i>digital</i> archives in Europe', doi='10.1/x')
-        opener = Opener(Response(openalex_page([first], 'c2', 2)), Response(openalex_page([second], None, 2)),
+        opener = Opener(Response(openalex_page([first], 2)), Response(openalex_page([second], 2)),
                         Response(EMPTY), Response(EMPTY))
         sleeps = []
         found = self.quiet(opener, sleep=sleeps.append)
@@ -359,8 +358,10 @@ class OpenAlexTests(unittest.TestCase):
         self.assertEqual(len(opener.requests), 4)
         self.assertEqual(sleeps, [discovery.OPENALEX_DELAY_SECONDS] * 3)
         urls = [request.full_url for request in opener.requests]
-        self.assertIn('cursor=%2A', urls[0])
-        self.assertIn('cursor=c2', urls[1])
+        self.assertIn('page=1&', urls[0])
+        self.assertIn('page=2&', urls[1])
+        # Keyless cursor paging past page one is refused (401).
+        self.assertNotIn('cursor', urls[0])
         for request in opener.requests:
             self.assertTrue(request.full_url.startswith(discovery.OPENALEX_API_URL + '?'))
             self.assertNotIn('api_key', request.full_url)
@@ -378,6 +379,16 @@ class OpenAlexTests(unittest.TestCase):
         for paper in found:
             self.assertNotIn('container-title', json.loads(paper.zotero_source)[0])
         self.assertEqual(json.loads(found[1].zotero_source)[0]['author'], [{'literal': 'Plato'}])
+
+    def test_a_repository_is_neither_container_nor_publisher(self):
+        zenodo = {'display_name': 'Zenodo (CERN European Organization for Nuclear Research)', 'type': 'repository',
+                  'host_organization_name': 'European Organization for Nuclear Research'}
+        deposit = work(7, 'African Literature in the Digital Age', kind='book', source=zenodo, doi='10.5281/z.7')
+        [paper] = self.quiet(Opener(Response(openalex_page([deposit])), Response(EMPTY), Response(EMPTY)))
+        [csl] = json.loads(paper.zotero_source)
+        self.assertEqual(paper.venue, 'Book')
+        self.assertNotIn('publisher', csl)
+        self.assertNotIn('container-title', csl)
 
     def test_skips_acl_and_arxiv_papers_old_works_and_repeats(self):
         acl = work(1, 'Speech Recognition for Bambara', doi='10.18653/v1/2026.rail-1.4')
@@ -404,10 +415,10 @@ class OpenAlexTests(unittest.TestCase):
         throttled = urllib.error.HTTPError('u', 429, 'Too Many Requests', {'Retry-After': '9999'}, None)
         page = openalex_page([work(5, 'Digitising the Senegal liberation registers')])
         sleeps = []
-        works, cursor, total = discovery.fetch_openalex_page(
-            'q', '*', opener=Opener(throttled, Response('<html>busy</html>'), Response('{"error": "x"}'),
+        works, total = discovery.fetch_openalex_page(
+            'q', 1, opener=Opener(throttled, Response('<html>busy</html>'), Response('{"error": "x"}'),
                                     Response(page)), sleep=sleeps.append)
-        self.assertEqual((len(works), cursor, total), (1, None, 1))
+        self.assertEqual((len(works), total), (1, 1))
         self.assertEqual(sleeps, [discovery.OPENALEX_MAX_WAIT_SECONDS, discovery.OPENALEX_BACKOFF_SECONDS * 2,
                                   discovery.OPENALEX_BACKOFF_SECONDS * 4])
 
@@ -415,11 +426,11 @@ class OpenAlexTests(unittest.TestCase):
         bad = urllib.error.HTTPError('u', 400, 'Bad Request', {}, None)
         sleeps = []
         with self.assertRaises(discovery.DiscoveryError):
-            discovery.fetch_openalex_page('q', '*', opener=Opener(bad), sleep=sleeps.append)
+            discovery.fetch_openalex_page('q', 1, opener=Opener(bad), sleep=sleeps.append)
         self.assertEqual(sleeps, [])
 
     def test_hitting_the_result_cap_is_reported(self):
-        page = openalex_page([work(5, 'Digitising the Senegal liberation registers')], 'next', 9)
+        page = openalex_page([work(5, 'Digitising the Senegal liberation registers')], 9)
         warnings = []
         found = self.quiet(Opener(Response(page), Response(EMPTY), Response(EMPTY)),
                            max_results=1, warnings=warnings)

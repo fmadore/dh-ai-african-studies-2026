@@ -55,7 +55,8 @@ works since 2020, in about ten 200-work pages. It sends no API key and no contac
 the generic User-Agent; keep it that way, since anything else would carry the user's identity.
 Keyless requests share a small daily budget per IP address (about 100 list requests), so do not
 rerun the harvest repeatedly in one day: once it is spent, OpenAlex answers 429 and its queries
-end up under `warnings`. OpenAlex leaves ACL Anthology papers (DOI `10.18653/…`) and arXiv
+end up under `warnings`. Keyless `cursor=` paging is refused past the first page (401), so the
+script uses numbered pages, which reach the first 10,000 results without a key. OpenAlex leaves ACL Anthology papers (DOI `10.18653/…`) and arXiv
 preprints to their own sources.
 
 The first harvest found about 1,150 new candidates since 2020. Take them in runs of the default

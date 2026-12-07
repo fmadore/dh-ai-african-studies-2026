@@ -68,7 +68,7 @@ OPENALEX_PAGE_SIZE = 200
 OPENALEX_DELAY_SECONDS = 2
 OPENALEX_BACKOFF_SECONDS = 5
 OPENALEX_MAX_WAIT_SECONDS = 120
-OPENALEX_MAX_RESULTS = 2000
+OPENALEX_MAX_RESULTS = 2000  # per query; keyless paging stops at 10,000
 ACL_RETRIES = 3
 ACL_BACKOFF_SECONDS = 20
 ABSTRACT_LIMIT = 1800
@@ -676,11 +676,16 @@ def openalex_queries(since_year):
     }
 
 
-def fetch_openalex_page(query, cursor, *, opener=urllib.request.urlopen, sleep=time.sleep, retries=4):
-    """Return (works, next cursor, total) for one page. No key and no contact address are sent."""
+def fetch_openalex_page(query, page, *, opener=urllib.request.urlopen, sleep=time.sleep, retries=4):
+    """Return (works, total) for one page. No key and no contact address are sent.
+
+    Numbered pages, not cursor=: since 2026 OpenAlex answers 401 to keyless cursor paging past
+    the first page, while page=N works without a key for the first 10,000 results. A fixed
+    sort keeps the pages from shifting under a relevance ranking.
+    """
     params = urllib.parse.urlencode({
-        'filter': query, 'per-page': OPENALEX_PAGE_SIZE, 'cursor': cursor,
-        'select': ','.join(OPENALEX_SELECT),
+        'filter': query, 'per-page': OPENALEX_PAGE_SIZE, 'page': page,
+        'sort': 'publication_date:desc', 'select': ','.join(OPENALEX_SELECT),
     })
     request = urllib.request.Request(f'{OPENALEX_API_URL}?{params}', headers={'User-Agent': USER_AGENT})
     for attempt in range(retries + 1):
@@ -693,7 +698,7 @@ def fetch_openalex_page(query, cursor, *, opener=urllib.request.urlopen, sleep=t
                 raise DiscoveryError('OpenAlex response has no results; it may be an error page')
             meta = data['meta']
             total = meta.get('count') if isinstance(meta.get('count'), int) else 0
-            return data['results'], meta.get('next_cursor'), total
+            return data['results'], total
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError,
                 http.client.IncompleteRead, UnicodeDecodeError) as error:
             # ValueError covers a JSON decoding error and DiscoveryError.
@@ -755,6 +760,11 @@ def openalex_csl(work):
     # A book's "source" is its publisher's catalogue ("Routledge eBooks"), not a container.
     if csl_type == 'book' or re.search(r'\beBooks$', container):
         container = ''
+    publisher = source.get('host_organization_name')
+    # A repository (Zenodo, Figshare, a university's) only hosts the deposit: it is neither the
+    # container nor the publisher, and Zenodo's host would make CERN the publisher.
+    if source.get('type') == 'repository':
+        container = publisher = None
     date = [int(part) for part in (work.get('publication_date') or '').split('-') if part.isdigit()]
     if not date and isinstance(work.get('publication_year'), int):
         date = [work['publication_year']]
@@ -766,7 +776,7 @@ def openalex_csl(work):
         # OpenAlex gives "Given Family", like arXiv.
         'author': [arxiv_name(name) for name in openalex_authors(work)],
         'container-title': container,
-        'publisher': source.get('host_organization_name'),
+        'publisher': publisher,
         'issued': {'date-parts': [date]} if date else None,
         'volume': biblio.get('volume'),
         'issue': biblio.get('issue'),
@@ -785,8 +795,8 @@ def openalex_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time
     warnings = [] if warnings is None else warnings
     seen, requests_made = set(), 0
     for name, query in openalex_queries(since_year).items():
-        cursor, read = '*', 0
-        while cursor:
+        page, read, total = 1, 0, None
+        while total is None or read < total:
             if read >= max_results:
                 warnings.append(f'OpenAlex "{name}" results capped at {max_results}; the rest were not read')
                 log(f'  Warning: {warnings[-1]}')
@@ -795,7 +805,7 @@ def openalex_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time
                 sleep(OPENALEX_DELAY_SECONDS)
             requests_made += 1
             try:
-                works, cursor, total = fetch_openalex_page(query, cursor, opener=opener, sleep=sleep)
+                works, total = fetch_openalex_page(query, page, opener=opener, sleep=sleep)
             except DiscoveryError as error:
                 # Keep what this and the other queries returned; nothing unseen is ledgered.
                 warnings.append(f'OpenAlex "{name}" incomplete: {error}')
@@ -803,11 +813,12 @@ def openalex_candidates(since_year, *, opener=urllib.request.urlopen, sleep=time
                 break
             read += len(works)
             log(f'  OpenAlex ({name}): {min(read, total)} of {total} results read')
-            if not works:
-                break
             for work in works:
                 if candidate := openalex_candidate(work, since_year, seen):
                     yield candidate
+            if not works:
+                break
+            page += 1
 
 
 def openalex_candidate(work, since_year, seen):
