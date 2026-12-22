@@ -133,7 +133,7 @@ npm run test:scripts   # image pipeline, prerendered-text helper and Python reso
 npm run check:epub     # verify the downloadable edition matches current sources
 BASE_PATH=/dh-ai-african-studies-2026 npm run build
 npm run test:static    # core archive content is present before hydration
-npm run test:bundle    # global and per-route static-import budgets
+npm run test:bundle    # site, map, HTML and per-route budgets
 BASE_PATH=/dh-ai-african-studies-2026 npm run test:links
 BASE_PATH=/dh-ai-african-studies-2026 npm run test:e2e
 ```
@@ -203,6 +203,8 @@ src/
 │   │   └── ...
 │   ├── data/           # Centralized data
 │   │   ├── participants/   # Individual participant files (auto-imported)
+│   │   ├── photo-descriptions.ts # Alternative text for each gallery photo
+│   │   ├── publications.ts # Reports, citing works and talks
 │   │   ├── references.json # Zotero-fetched bibliography
 │   │   ├── schedule.ts
 │   │   ├── thematic-groups.ts
@@ -221,7 +223,7 @@ src/
 │   ├── photos/         # Photo gallery
 │   ├── position-paper/ # Paper landing page and read/ reader
 │   ├── publications/   # Publications & reports
-│   ├── references/     # Bibliography page (+ data.json)
+│   ├── references/     # Bibliography page (+ index.json, data.json, bibliography.bib)
 │   ├── schedule/       # Workshop schedule
 │   └── sitemap.xml/    # Sitemap generated at build time
 └── app.css             # Global styles & design system
@@ -286,7 +288,7 @@ After adding images to `static/images/participants/` or `static/images/photos/`:
 npm run optimize:images
 ```
 
-Portraits are converted to 640px WebP; gallery photos are resized to 1920px JPEG
+Portraits are converted to 640px WebP with a 192px avatar; gallery photos are resized to 1920px JPEG
 with 640px WebP thumbnails. Capture dates and attribution are retained; unrelated
 camera metadata is removed from new derivatives. The committed optimization manifest
 records source/settings/output hashes, so unchanged images are not recompressed.
@@ -294,6 +296,7 @@ Existing optimized assets were adopted without changing their bytes. New origina
 are kept under ignored `assets/image-originals/`, outside public `static/`; back these
 up separately and commit the manifest with generated derivatives. A fresh clone can
 skip unchanged derivatives without the originals, but rebuilding needs the source.
+Each new gallery photo also needs a line in `src/lib/data/photo-descriptions.ts`.
 Output and manifest writes are transactional. Use `--offline` to skip poster downloads;
 `--adopt-existing` is a migration-only option already applied to the 94 legacy assets.
 

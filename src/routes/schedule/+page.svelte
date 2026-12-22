@@ -128,11 +128,11 @@
 		>
 			{#snippet tabTitle(tab)}
 				{@const day = tab as DayTab}
-				<div class="gap-xs px-sm py-xs flex flex-col items-center sm:flex-row">
+				<!-- Stacked, so three themes of any length share one row -->
+				<span class="day-tab">
 					<span class="font-semibold">{day.label}</span>
-					<span class="text-subtle-ink hidden sm:inline">•</span>
 					<span class="text-body-sm hidden sm:inline">{day.theme}</span>
-				</div>
+				</span>
 			{/snippet}
 
 			{#snippet children(_activeTabId, tab)}
@@ -295,6 +295,13 @@
 		max-width: none;
 	}
 
+	.day-tab {
+		display: grid;
+		gap: var(--space-3xs);
+		justify-items: center;
+		text-align: center;
+	}
+
 	.day-head {
 		margin-bottom: var(--space-lg);
 	}
@@ -379,14 +386,22 @@
 		color: var(--text-muted);
 	}
 
+	/* `list-item` children in a block list: Tailwind's reset removes the marker. */
 	.day-row__details {
-		display: grid;
-		gap: var(--space-3xs);
+		list-style: disc outside;
 		margin: 0;
 		padding-left: 1.1em;
 		font-size: var(--text-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--text-secondary);
+	}
+
+	.day-row__details li + li {
+		margin-top: var(--space-3xs);
+	}
+
+	.day-row__details li::marker {
+		color: var(--text-accent);
 	}
 
 	.day-row__deliverable {

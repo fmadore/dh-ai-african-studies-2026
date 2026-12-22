@@ -53,8 +53,8 @@
 	const columns = footerNavigation;
 </script>
 
-<footer class="site-footer band-sunken mt-auto">
-	<div class="footer-inner content-width-wide padding-inline-lg">
+<footer class="site-footer band-sunken padding-inline-section mt-auto">
+	<div class="footer-inner content-width-wide">
 		<!-- One plate, not four chips. Two of these marks are raster files with
 		     their own white background and a third is a red brand block, so a
 		     light plate is unavoidable; making it a single band means it reads

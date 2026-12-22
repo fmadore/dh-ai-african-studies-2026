@@ -5,100 +5,66 @@
 		createScholarlyMeta,
 		createScholarlyArticleJsonLd
 	} from '#lib/utils/seo';
-
 	import AppButton from '#lib/components/AppButton.svelte';
-
 	import PdfDownloadButton from '#lib/components/reader/PdfDownloadButton.svelte';
-
 	import SeoHead from '#lib/components/SeoHead.svelte';
-
 	import AuthorByline from '#lib/components/AuthorByline.svelte';
 	import PaperKeywords from '#lib/components/PaperKeywords.svelte';
-
 	import { positionPaperSeries as series } from '#lib/data/position-paper-series';
-
 	import { paperSummary, positionPaperMeta } from '#lib/data/position-paper-meta';
-
 	import { recommendedCitation } from '#lib/reader/citation-formatters';
-
 	import { resolveAppPath, resolveAssetPath } from '#lib/utils/paths';
-
 	import CopyCitationButton from '#lib/components/CopyCitationButton.svelte';
-
 	import { paperScholarlyOptions } from '#lib/utils/paper-scholarly';
-
 	import { formatLongDate } from '#lib/utils/formatters';
 
 	const seo = createSeoMeta({
 		path: '/position-paper',
-
 		title: 'Position Paper',
-
 		// The short summary, not the abstract: search results and social cards
 		// truncate at ~160 characters. citation_abstract keeps the full text.
 		description: paperSummary,
-
 		type: 'article',
-
 		// Same author list as citation_author and the ScholarlyArticle JSON-LD;
 		// without it, the author meta tags fell back to the two conveners.
 		authors: [...positionPaperMeta.authors],
-
 		keywords: ['Position Paper', 'ZMO Programmatic Texts', ...positionPaperMeta.keywords]
 	});
 
 	const webPageJsonLd = createWebPageJsonLd({
 		name: seo.title,
-
 		description: seo.description,
-
 		url: seo.canonical
 	});
 
 	/** Publication date from the shared bibliographic record. */
-
 	const published = formatLongDate(positionPaperMeta.publicationDate);
 
 	const { licence } = positionPaperMeta;
 
 	const status = [
 		{ term: 'Status', detail: 'Published / Open access' },
-
 		{ term: 'Published', detail: published },
-
 		{ term: 'Issue', detail: positionPaperMeta.issue },
-
 		{ term: 'Pages', detail: `${positionPaperMeta.pageStart}–${positionPaperMeta.pageEnd}` },
-
 		{ term: 'Series', detail: series.name, href: series.url },
-
 		// ISSN identifies the publication series.
-
 		...(positionPaperMeta.issn ? [{ term: 'ISSN', detail: positionPaperMeta.issn }] : []),
-
 		{ term: 'Publisher', detail: series.publisher, href: series.publisherUrl },
-
 		{
 			term: 'Access',
-
 			detail: licence
 				? `Open access · ${licence.name}`
 				: 'Open access · licence confirmed on publication',
-
 			href: licence?.url
 		},
-
 		{ term: 'DOI', detail: positionPaperMeta.doi, href: `https://doi.org/${positionPaperMeta.doi}` }
 	];
 
 	/**
-
 	 * The paper is meant to be cited, so the page offers the citation up front —
-
 	 * with every contributor named and the publication's total length.
-
 	 */
-
 	const citation = recommendedCitation(positionPaperMeta, seo.canonical);
 
 	// This page is the landing page Scholar indexes; the reader is its full text.
@@ -133,7 +99,6 @@
 
 				<div class="paper__actions">
 					<AppButton href={resolveAppPath('/position-paper/read')}>Read the full paper</AppButton>
-
 					{#if import.meta.env.PAPER_EPUB_AVAILABLE}
 						<AppButton
 							variant="secondary"
@@ -143,7 +108,6 @@
 							Download EPUB
 						</AppButton>
 					{/if}
-
 					<PdfDownloadButton
 						size="lg"
 						pdfPath={positionPaperMeta.pdfPath}
@@ -156,7 +120,6 @@
 					{#each status as row (row.term)}
 						<div class="status-row">
 							<dt>{row.term}</dt>
-
 							<dd>
 								{#if row.href}
 									<a
@@ -176,23 +139,19 @@
 				</dl>
 
 				<!-- Citation up front: the point of publishing this open access is
-
 				     that it gets cited, so the reference is offered rather than
-
 				     left to be reconstructed from the masthead. -->
 
 				<div class="cite-block">
 					<p class="text-label text-accent">Cite this paper</p>
-
 					<p class="cite-block__text">
 						{citation.beforeSeries} <em>{citation.series}</em>{citation.afterSeries}
 					</p>
-
 					<CopyCitationButton text={citation.text} class="cite-block__copy tap-target" />
 				</div>
 			</header>
 
-			<section aria-labelledby="paper-abstract">
+			<section class="stack-md" aria-labelledby="paper-abstract">
 				<h2 id="paper-abstract" class="heading-section">Abstract</h2>
 
 				<p class="prose-serif">{positionPaperMeta.abstract}</p>
@@ -213,107 +172,72 @@
 
 	.paper__body {
 		display: grid;
-
 		gap: var(--space-3xl);
-
 		min-width: 0;
-
 		max-width: 46rem;
-
 		margin-inline: auto;
 	}
 
 	.paper__masthead {
 		display: grid;
-
 		gap: var(--space-sm);
-
 		padding-bottom: var(--space-xl);
-
 		border-bottom: 1px solid var(--border-default);
 	}
 
 	.paper__authors {
 		font-size: var(--text-sm);
-
 		font-weight: var(--font-weight-medium);
-
 		color: var(--text-secondary);
 	}
 
 	/* ---------- Status block ---------- */
-
 	.status-block {
 		display: grid;
-
 		gap: 0;
-
 		margin: var(--space-md) 0 0;
-
 		border-top: 1px solid var(--border-subtle);
 	}
 
 	.status-row {
 		display: grid;
-
 		grid-template-columns: 8rem minmax(0, 1fr);
-
 		gap: var(--space-md);
-
 		padding-block: var(--space-2xs);
-
 		border-bottom: 1px solid var(--border-subtle);
 	}
 
 	.status-row dt {
 		font-size: var(--text-xs);
-
 		font-weight: var(--font-weight-bold);
-
 		letter-spacing: var(--tracking-wider);
-
 		text-transform: uppercase;
-
 		color: var(--text-subtle);
 	}
 
 	.status-row dd {
 		margin: 0;
-
 		font-size: var(--text-sm);
-
 		color: var(--text-secondary);
 	}
 
 	/* ---------- Citation ---------- */
-
 	.cite-block {
 		display: grid;
-
 		justify-items: start;
-
 		gap: var(--space-2xs);
-
 		margin-top: var(--space-sm);
-
 		padding: var(--space-md);
-
 		border-radius: var(--radius-card);
-
 		background-color: var(--bg-sunken);
-
 		border: 1px solid var(--border-subtle);
 	}
 
 	.cite-block__text {
 		font-family: var(--font-family-serif);
-
 		font-size: var(--text-sm);
-
 		line-height: var(--leading-relaxed);
-
 		color: var(--text-secondary);
-
 		max-width: var(--measure-prose);
 	}
 </style>
