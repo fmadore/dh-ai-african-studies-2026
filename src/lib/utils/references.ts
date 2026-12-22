@@ -25,6 +25,110 @@ export function stripReadingStatusTags(refs: CslReference[]): CslReference[] {
 	}));
 }
 
+/** Case, hyphenation and spacing apart, the same keyword. */
+function tagVariantKey(tag: string): string {
+	return tag
+		.normalize('NFKC')
+		.toLowerCase()
+		.replace(/[\s\-\u2010-\u2015_]+/g, ' ')
+		.trim();
+}
+
+const capitals = (tag: string) => tag.replace(/[^\p{Lu}]/gu, '').length;
+const hyphens = (tag: string) => tag.replace(/[^-]/g, '').length;
+
+/**
+ * Merge keywords that differ only in case or hyphenation ("generative AI",
+ * "generative ai"), which Zotero keeps apart: each spelling was a facet of its
+ * own, and choosing one hid the works filed under the other. The most used
+ * spelling wins; ties go to the one with more capitals, then more hyphens.
+ */
+export function unifyTagVariants(refs: CslReference[]): {
+	references: CslReference[];
+	tagAliases: Record<string, string>;
+} {
+	const counts = new Map<string, number>();
+	for (const tag of refs.flatMap((ref) => ref.tags ?? []))
+		counts.set(tag, (counts.get(tag) ?? 0) + 1);
+
+	const preferred = new Map<string, string>();
+	for (const [tag, count] of counts) {
+		const key = tagVariantKey(tag);
+		const current = preferred.get(key);
+		const rank =
+			current === undefined
+				? 1
+				: count - counts.get(current)! ||
+					capitals(tag) - capitals(current) ||
+					hyphens(tag) - hyphens(current) ||
+					(tag < current ? 1 : -1);
+		if (rank > 0) preferred.set(key, tag);
+	}
+
+	const tagAliases: Record<string, string> = {};
+	for (const tag of [...counts.keys()].sort()) {
+		const canonical = preferred.get(tagVariantKey(tag))!;
+		if (canonical !== tag) tagAliases[tag] = canonical;
+	}
+
+	return {
+		references: refs.map((ref) =>
+			ref.tags ? { ...ref, tags: [...new Set(ref.tags.map((tag) => tagAliases[tag] ?? tag))] } : ref
+		),
+		tagAliases
+	};
+}
+
+export interface ReferenceFacetSummary {
+	types: string[];
+	years: string[];
+	/** Language codes present, with UNSPECIFIED_LANGUAGE last when any record has none. */
+	languages: string[];
+	/** Works per keyword; only the most used ones when built with a limit. */
+	tagCounts: Record<string, number>;
+	/** How many keywords there are in all, whatever the limit. */
+	tagTotal: number;
+}
+
+/** Everything the facets panel offers, from the full records or the lean index. */
+export function summariseFacets(
+	refs: Pick<CslReference, 'type' | 'issued' | 'tags' | 'language'>[],
+	tagLimit = Infinity
+): ReferenceFacetSummary {
+	const distinct = (values: (string | null | undefined)[]) => [
+		...new Set(values.filter((value): value is string => Boolean(value)))
+	];
+	const counts = new Map<string, number>();
+	for (const tag of refs.flatMap((ref) => ref.tags ?? []))
+		counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	const ranked = [...counts].sort(
+		([a, countA], [b, countB]) =>
+			countB - countA || a.toLowerCase().localeCompare(b.toLowerCase(), 'en')
+	);
+	const languages = distinct(refs.map((ref) => ref.language)).sort();
+	if (refs.some((ref) => !ref.language)) languages.push(UNSPECIFIED_LANGUAGE);
+
+	return {
+		types: distinct(refs.map((ref) => ref.type)),
+		years: distinct(refs.map((ref) => getCslYear(ref.issued)))
+			.sort()
+			.reverse(),
+		languages,
+		tagCounts: Object.fromEntries(tagLimit === Infinity ? ranked : ranked.slice(0, tagLimit)),
+		tagTotal: ranked.length
+	};
+}
+
+/** The references page opens on this many works; the prerendered page holds them. */
+export const DEFAULT_PAGE_SIZE = 20;
+
+/**
+ * Facet value for records without a language in Zotero. Two in five have none,
+ * and choosing "English" dropped them without a word; as an option of its own
+ * the gap is visible and those works stay reachable.
+ */
+export const UNSPECIFIED_LANGUAGE = 'unspecified';
+
 export interface ReferenceFilters {
 	searchQuery: string;
 	selectedTypes: string[];
@@ -95,7 +199,7 @@ export function filterReferences<T extends Filterable>(
 
 		const matchesLanguage =
 			filters.selectedLanguages.length === 0 ||
-			(ref.language != null && filters.selectedLanguages.includes(ref.language));
+			filters.selectedLanguages.includes(ref.language || UNSPECIFIED_LANGUAGE);
 
 		return matchesSearch && matchesType && matchesYear && matchesTags && matchesLanguage;
 	});
@@ -104,25 +208,34 @@ export function filterReferences<T extends Filterable>(
 export type ReferenceSort = 'newest' | 'oldest' | 'title' | 'author';
 
 export function sortReferences<T extends Sortable>(references: T[], sort: string): T[] {
-	const numericYear = (ref: Sortable): number | null => {
-		const year = Number(ref.issued?.['date-parts']?.[0]?.[0]);
-		return Number.isFinite(year) && year > 0 ? year : null;
+	const datePart = (ref: Sortable, index: number): number | null => {
+		const part = Number(ref.issued?.['date-parts']?.[0]?.[index]);
+		return Number.isFinite(part) && part > 0 ? part : null;
 	};
-	/** Undated works go last in either direction rather than heading "oldest". */
-	const byYear = (a: Sortable, b: Sortable, direction: 1 | -1) => {
-		const yearA = numericYear(a);
-		const yearB = numericYear(b);
-		if (yearA === null || yearB === null)
-			return (yearA === null ? 1 : 0) - (yearB === null ? 1 : 0);
-		return direction * (yearA - yearB);
+	/**
+	 * Year, then month, then day. At each step a work without that part goes
+	 * last in either direction: undated works never head "oldest", and one dated
+	 * "2026" follows those with a known month instead of posing as January.
+	 */
+	const byDate = (a: Sortable, b: Sortable, direction: 1 | -1) => {
+		for (let index = 0; index < 3; index++) {
+			const partA = datePart(a, index);
+			const partB = datePart(b, index);
+			if (partA === null || partB === null) {
+				if (partA === partB) return 0;
+				return partA === null ? 1 : -1;
+			}
+			if (partA !== partB) return direction * (partA - partB);
+		}
+		return 0;
 	};
 
 	return [...references].sort((a, b) => {
 		switch (sort) {
 			case 'newest':
-				return byYear(a, b, -1);
+				return byDate(a, b, -1);
 			case 'oldest':
-				return byYear(a, b, 1);
+				return byDate(a, b, 1);
 			case 'title':
 				return (a.title || '').localeCompare(b.title || '');
 			case 'author':

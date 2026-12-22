@@ -41,7 +41,8 @@ const languageMap: Record<string, string> = {
 	pt: 'Portuguese',
 	ar: 'Arabic',
 	sw: 'Swahili',
-	de: 'German'
+	de: 'German',
+	unspecified: 'Not specified'
 };
 
 export function formatLanguage(langCode: string): string {

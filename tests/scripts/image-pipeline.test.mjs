@@ -43,16 +43,20 @@ async function picture(root, path, options = {}) {
 
 const portrait = 'static/images/participants/person.png';
 const portraitOutput = 'static/images/participants/person.webp';
+const portraitThumb = 'static/images/participants/thumbs/person.webp';
+// Every portrait counts twice: itself, then the avatar rendered from it.
 
 test('new portrait keeps an original outside static and skips byte-for-byte on rerun', async (t) => {
 	const root = workspace(t);
 	const original = await picture(root, portrait);
 	assert.deepEqual(await optimizeImages({ root, offline: true }), {
 		adopted: 0,
-		optimized: 1,
+		optimized: 2,
 		skipped: 0
 	});
 	assert.equal(existsSync(join(root, portrait)), false);
+	const thumb = await sharp(readFileSync(join(root, portraitThumb))).metadata();
+	assert.deepEqual([thumb.width, thumb.height], [192, 192], 'cropped square, not squeezed');
 	const manifest = loadManifest(root);
 	const entry = manifest.assets['participants/person'];
 	assert.match(entry.source.path, /^assets\/image-originals\//);
@@ -62,7 +66,7 @@ test('new portrait keeps an original outside static and skips byte-for-byte on r
 	assert.deepEqual(await optimizeImages({ root, offline: true }), {
 		adopted: 0,
 		optimized: 0,
-		skipped: 1
+		skipped: 2
 	});
 	assert.deepEqual(readFileSync(join(root, portraitOutput)), derivative);
 	assert.deepEqual(readFileSync(join(root, MANIFEST_PATH)), manifestBytes);
@@ -80,13 +84,13 @@ test('adoption preserves legacy bytes and refuses settings changes without an or
 	rmSync(join(root, portrait));
 	assert.deepEqual(await optimizeImages({ root, offline: true, adoptExisting: true }), {
 		adopted: 1,
-		optimized: 0,
+		optimized: 1,
 		skipped: 0
 	});
 	assert.deepEqual(await optimizeImages({ root, offline: true }), {
 		adopted: 0,
 		optimized: 0,
-		skipped: 1
+		skipped: 2
 	});
 	assert.deepEqual(readFileSync(join(root, portraitOutput)), legacy);
 	await assert.rejects(
@@ -109,7 +113,7 @@ test('changed original rebuilds only its own outputs and can restore a deleted d
 	await optimizeImages({ root, offline: true });
 	const originalEntry = loadManifest(root).assets['participants/person'];
 	await picture(root, portrait, { width: 900 });
-	assert.equal((await optimizeImages({ root, offline: true })).optimized, 1);
+	assert.equal((await optimizeImages({ root, offline: true })).optimized, 2);
 	const entry = loadManifest(root).assets['participants/person'];
 	assert.notEqual(entry.source.sha256, originalEntry.source.sha256);
 	assert.ok(existsSync(join(root, originalEntry.source.path)), 'older original retained');
@@ -217,7 +221,7 @@ test('a fresh checkout skips unchanged derivatives even without the private orig
 	await optimizeImages({ root, offline: true });
 	const entry = loadManifest(root).assets['participants/person'];
 	rmSync(join(root, entry.source.path));
-	assert.equal((await optimizeImages({ root, offline: true })).skipped, 1);
+	assert.equal((await optimizeImages({ root, offline: true })).skipped, 2);
 	rmSync(join(root, portraitOutput));
 	await assert.rejects(optimizeImages({ root, offline: true }), /Original required/);
 });

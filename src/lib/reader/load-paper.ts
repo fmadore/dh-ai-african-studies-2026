@@ -1,7 +1,6 @@
-import referencesData from '#lib/data/references.json';
 import { positionPaperMeta } from '#lib/data/position-paper-meta';
 import { processPaper } from './process-paper';
-import type { CslReference, PositionPaperMeta, ProcessedPaper } from './types';
+import type { PositionPaperMeta, ProcessedPaper } from './types';
 
 import source from '../content/position-paper.md?raw';
 
@@ -15,7 +14,7 @@ export interface PositionPaperData {
  * `src/routes/position-paper/read/+page.server.ts` during prerendering.
  */
 export function loadPositionPaper(): PositionPaperData {
-	const paper = processPaper(source, referencesData as unknown as CslReference[]);
+	const paper = processPaper(source);
 
 	// The paper's citations are plain text extracted from the PDF, so the only
 	// check that an in-text citation matches the reference list is this one.

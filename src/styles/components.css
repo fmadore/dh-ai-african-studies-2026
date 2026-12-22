@@ -267,8 +267,11 @@
 		);
 	}
 
+	/* `start`: stretched to the row height, a default grid shares the slack out
+	   between its rows and sets the shorter card's text lower than its neighbours'. */
 	.theme-card {
 		display: grid;
+		align-content: start;
 		gap: var(--space-sm);
 		height: 100%;
 	}
@@ -284,15 +287,16 @@
 		border-radius: var(--radius-lg);
 		padding: var(--space-2xs);
 		gap: var(--space-2xs);
-		flex-wrap: wrap;
-		justify-content: center;
 	}
 
 	.dark .schedule-tabs .url-tabs__list {
 		background-color: var(--bg-overlay);
 	}
 
+	/* Equal shares of one row. Set here rather than as a grid on the list, whose
+	   `display` belongs to UrlTabs' unlayered scoped styles and would win. */
 	.schedule-tabs .url-tabs__tab {
+		flex: 1 1 0;
 		min-width: 0;
 		transition:
 			background-color var(--transition-micro),

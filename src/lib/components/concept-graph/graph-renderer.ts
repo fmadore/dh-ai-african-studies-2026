@@ -1,5 +1,6 @@
 import type { ConceptNode } from '#lib/types/concept-graph';
 import { EDGE_COLOR } from './graph-config';
+import { LABEL_OFFSET_PX, labelFontUnits, placeLabels } from './graph-labels';
 
 /** An edge after d3-force has resolved its string ids to node objects. */
 export type ResolvedGraphEdge = { s: ConceptNode; t: ConceptNode };
@@ -45,6 +46,9 @@ export class GraphRenderer {
 	#frame = 0;
 	#positionsDirty = true;
 	#getNodeRadius: GraphRendererOptions['getNodeRadius'];
+	/** Label widths at a font size of 1; cleared when the webfont arrives. */
+	#labelWidths = new Map<string, number>();
+	#labelFont = '';
 
 	constructor({ getNodeRadius }: GraphRendererOptions) {
 		this.#getNodeRadius = getNodeRadius;
@@ -58,6 +62,12 @@ export class GraphRenderer {
 	setCanvas(canvas: HTMLCanvasElement | null) {
 		this.#canvas = canvas;
 		this.#canvasContext = canvas?.getContext('2d') ?? null;
+		if (!canvas) return;
+		this.#labelFont = getComputedStyle(canvas).fontFamily;
+		document.fonts?.ready.then(() => {
+			this.#labelWidths.clear();
+			this.scheduleRender();
+		});
 	}
 
 	setNodeElements(nodes: SVGGElement[], labels: SVGTextElement[]) {
@@ -169,15 +179,30 @@ export class GraphRenderer {
 		ctx.globalAlpha = 1;
 	}
 
-	#labelVisible(node: ConceptNode): boolean {
-		if (this.#paint.spot && this.#paint.spotIds?.has(node.id)) return true;
-		if (this.view.k >= 2.5) return true;
-		if (this.view.k >= 1.5 && node.degree >= 10) return true;
-		return node.degree >= 15;
-	}
+	#measureLabel = (label: string): number => {
+		let width = this.#labelWidths.get(label);
+		if (width === undefined) {
+			const ctx = this.#canvasContext;
+			if (!ctx) return label.length * 0.55;
+			ctx.font = `500 100px ${this.#labelFont || 'sans-serif'}`;
+			width = ctx.measureText(label).width / 100;
+			this.#labelWidths.set(label, width);
+		}
+		return width;
+	};
 
 	#layoutNodes() {
 		const { nodes, spot, spotIds } = this.#paint;
+		const { k } = this.view;
+		const labelled = placeLabels(nodes, {
+			view: this.view,
+			width: this.#width,
+			height: this.#height,
+			getNodeRadius: this.#getNodeRadius,
+			measure: this.#measureLabel,
+			spot,
+			spotIds
+		});
 		for (let index = 0; index < nodes.length; index++) {
 			const node = nodes[index];
 			const group = this.#nodeElements[index];
@@ -193,21 +218,16 @@ export class GraphRenderer {
 			const label = this.#labelElements[index];
 			if (!label) continue;
 
-			if (this.#labelVisible(node)) {
-				const wasHidden = label.style.display === 'none';
-				if (wasHidden) label.style.display = '';
-				// Hidden labels are not kept up to date, so one revealed by a zoom
-				// or a spotlight must be placed even when nothing has moved.
-				if (this.#positionsDirty || wasHidden) {
-					label.setAttribute('x', String(x));
-					label.setAttribute('y', String(y - this.#getNodeRadius(node.degree) - 5));
-				}
+			if (labelled.has(node.id)) {
+				if (label.style.display === 'none') label.style.display = '';
 				const focused = spot?.id === node.id;
-				const size = focused ? '12' : '10';
-				const weight = focused ? '600' : '400';
+				label.setAttribute('x', String(x));
+				label.setAttribute('y', String(y - this.#getNodeRadius(node.degree) - LABEL_OFFSET_PX / k));
+				// In graph units; held between a readable minimum and a maximum on screen
+				const size = labelFontUnits(k, focused).toFixed(2);
+				const weight = focused ? '700' : '500';
 				if (label.getAttribute('font-size') !== size) label.setAttribute('font-size', size);
 				if (label.getAttribute('font-weight') !== weight) label.setAttribute('font-weight', weight);
-				if (label.style.opacity !== alpha) label.style.opacity = alpha;
 			} else if (label.style.display !== 'none') {
 				label.style.display = 'none';
 			}

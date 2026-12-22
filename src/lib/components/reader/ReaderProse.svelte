@@ -1,19 +1,15 @@
 <script lang="ts">
-	import type { ResolvedReference } from '#lib/reader/types';
 	import { copyToClipboard } from '#lib/utils/clipboard';
-	import FootnotePopover from './FootnotePopover.svelte';
 	import CitationPopover from './CitationPopover.svelte';
 
 	interface Props {
 		/** Server-rendered HTML of the position paper body. */
 		html: string;
-		/** slug → resolved reference map for footnote popovers. */
-		resolvedRefs: Record<string, ResolvedReference>;
 		/** Expose the root element for the progress bar + TOC observer. */
 		onRootMount?: (_el: HTMLElement) => void;
 	}
 
-	let { html, resolvedRefs, onRootMount }: Props = $props();
+	let { html, onRootMount }: Props = $props();
 
 	let proseEl = $state<HTMLElement | null>(null);
 
@@ -75,5 +71,4 @@
 	{@html html}
 </div>
 
-<FootnotePopover container={proseEl} {resolvedRefs} />
 <CitationPopover container={proseEl} />

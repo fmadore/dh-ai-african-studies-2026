@@ -22,8 +22,7 @@ try {
 	const { processPaper } = await server.ssrLoadModule('/src/lib/reader/process-paper.ts');
 	const { toChicago } = await server.ssrLoadModule('/src/lib/reader/citation-formatters.ts');
 	const { mediaCredit } = await server.ssrLoadModule('/src/lib/data/photos.ts');
-	const refs = JSON.parse(readFileSync(resolve(root, 'src/lib/data/references.json'), 'utf8'));
-	const paper = processPaper(readFileSync(source, 'utf8'), refs);
+	const paper = processPaper(readFileSync(source, 'utf8'));
 	const result = spawnSync(
 		resolvePython({ override: 'EPUB_PYTHON' }),
 		[resolve(root, 'scripts/package-paper-epub.py'), ...args],

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { sitePath } from './helpers';
+import { showMap, sitePath } from './helpers';
 
 const themes = [
 	'Methodological Integration & Digital Preservation',
@@ -66,9 +66,11 @@ test('programme tabs hydrate deep links and support roving keyboard navigation',
 });
 
 test('map pins switch from thematic groups to the filtered participant directory', async ({
-	page
+	page,
+	isMobile
 }) => {
 	await page.goto(sitePath('/participants?view=groups'));
+	await showMap(page, isMobile);
 	await expect(page.getByRole('tab', { name: 'By Thematic Group' })).toHaveAttribute(
 		'aria-selected',
 		'true'
@@ -125,12 +127,16 @@ test('gallery selection follows same-route navigation and browser Back', async (
 	await expect(page).not.toHaveURL(/day=/);
 });
 
-test('failed basemap styles show a useful fallback and can be retried', async ({ page }) => {
+test('failed basemap styles show a useful fallback and can be retried', async ({
+	page,
+	isMobile
+}) => {
 	let failStyle = true;
 	await page.route('https://tiles.openfreemap.org/styles/*', (route) =>
 		failStyle ? route.fulfill({ status: 503, body: 'Unavailable' }) : route.fallback()
 	);
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	await expect(page.getByText('The interactive map could not be loaded.')).toBeVisible();
 	await expect(page.locator('.participant-grid')).toBeVisible();
 	failStyle = false;
@@ -140,7 +146,7 @@ test('failed basemap styles show a useful fallback and can be retried', async ({
 	await expect(page.locator('.custom-map-marker').first()).toBeVisible();
 });
 
-test('tile errors retain the map and participant controls', async ({ page }) => {
+test('tile errors retain the map and participant controls', async ({ page, isMobile }) => {
 	await page.route('https://tiles.openfreemap.org/styles/*', (route) =>
 		route.fulfill({
 			json: {
@@ -160,6 +166,7 @@ test('tile errors retain the map and participant controls', async ({ page }) => 
 		route.fulfill({ status: 503, body: 'Unavailable' })
 	);
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	await expect(
 		page.getByText('Some map tiles could not be loaded.', { exact: false })
 	).toBeVisible();

@@ -15,6 +15,9 @@ import { dirname, join, relative, sep } from 'node:path';
 export const MANIFEST_PATH = 'scripts/image-optimization-manifest.json';
 export const SETTINGS = {
 	participants: { version: 1, format: 'webp', size: 640, quality: 82 },
+	// Avatars are at most 6rem wide, so 192px covers a 2x screen. Rendered from the
+	// 640px portrait: the originals of the first portraits are not in the repo.
+	participantThumbs: { version: 1, format: 'webp', size: 192, quality: 80, fit: 'cover' },
 	interviews: { version: 1, format: 'webp', size: 640, quality: 82 },
 	photos: {
 		version: 1,
@@ -95,7 +98,10 @@ async function render(bytes, settings, outputs) {
 		if (!hasAlpha) full = full.flatten({ background: '#ffffff' });
 		full = full.trim({ threshold: settings.trim });
 	}
-	full = full.resize(settings.size, settings.size, { fit: 'inside', withoutEnlargement: true });
+	full = full.resize(settings.size, settings.size, {
+		fit: settings.fit ?? 'inside',
+		withoutEnlargement: true
+	});
 	full =
 		settings.format === 'jpeg'
 			? full.jpeg({ quality: settings.quality, mozjpeg: true })

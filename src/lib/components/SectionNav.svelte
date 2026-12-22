@@ -32,7 +32,8 @@
 		return observeActiveSection(
 			targets,
 			(id) => {
-				activeId = id;
+				// Above the first section the reader is about to enter it
+				activeId = id ?? sections[0]?.id ?? '';
 			},
 			{ top: 0.15, bottom: 0.7 }
 		);

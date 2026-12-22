@@ -112,14 +112,13 @@
 	}
 
 	/**
-	 * A uniform thumbnail grid flattens 65 images into wallpaper. Portraits keep
-	 * their shape, and one frame per day is given a wide span, so the gallery
-	 * reads with an editorial rhythm instead of a single repeating tile.
+	 * Each cell takes width in proportion to its photo's own shape, which makes
+	 * every row one height and leaves no holes: a justified gallery. Mixed grid
+	 * spans left about 30% of it empty, and cropped the frames to do so.
 	 */
-	function spanClass(photo: Photo, index: number): string {
-		const portrait = photo.width && photo.height ? photo.height > photo.width : false;
-		if (portrait) return 'is-portrait';
-		return index % 7 === 0 ? 'is-wide' : '';
+	function aspectRatio(photo: Photo): string {
+		const ratio = photo.width && photo.height ? photo.width / photo.height : 3 / 2;
+		return ratio.toFixed(4);
 	}
 
 	/** Grouped by day, so the scroll always has a date attached. */
@@ -176,16 +175,20 @@
 				{#each group.photos as { photo, index } (photo.id)}
 					{@const delay = Math.min((index % 8) * 40, 320)}
 					<div
-						class="photo-cell animate-section-reveal {spanClass(photo, index)}"
+						class="photo-cell animate-section-reveal"
 						use:reveal
-						style="transition-delay: {delay}ms"
+						style="--ratio: {aspectRatio(photo)}; transition-delay: {delay}ms"
 					>
 						<button
 							type="button"
 							class="photo-card"
 							onclick={() => openLightbox(index)}
 							bind:this={gridButtonRefs[index]}
-							aria-label="View {photoPositionLabel(index, filteredPhotos.length, photo.category)}"
+							aria-label="View {photoPositionLabel(
+								index,
+								filteredPhotos.length,
+								photo.category
+							)}: {photo.alt}"
 						>
 							<img
 								src={resolveAssetPath(photo.thumbnail ?? photo.src)}
@@ -276,23 +279,27 @@
 		color: var(--text-subtle);
 	}
 
-	/* Mixed-span grid */
+	/* Justified rows. A cell's basis and its share of the row's spare width are
+	   both proportional to its photo's ratio, so all cells in a row end up the
+	   same height. The pseudo-element absorbs the spare width of the last row,
+	   whose few photos would otherwise be blown up to fill it. */
 	.photo-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		--row-height: clamp(8.5rem, 24vw, 15rem);
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--space-2xs);
 	}
 
-	.photo-cell {
-		min-width: 0;
-		content-visibility: auto;
-		contain-intrinsic-size: auto 18rem;
+	.photo-grid::after {
+		content: '';
+		flex: 1e4 1 0;
 	}
 
-	@media (min-width: 768px) {
-		.photo-cell.is-wide {
-			grid-column: span 2;
-		}
+	.photo-cell {
+		flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+		min-width: 0;
+		content-visibility: auto;
+		contain-intrinsic-size: auto calc(var(--ratio) * var(--row-height)) auto var(--row-height);
 	}
 
 	/* Card — no border, no radius, no shadow: the photograph is the object */
@@ -306,15 +313,7 @@
 		border: none;
 		background: var(--bg-sunken);
 		text-align: left;
-		aspect-ratio: 4 / 3;
-	}
-
-	.is-portrait .photo-card {
-		aspect-ratio: 3 / 4;
-	}
-
-	.is-wide .photo-card {
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--ratio);
 	}
 
 	.photo-card-image {

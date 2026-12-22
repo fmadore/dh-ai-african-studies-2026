@@ -31,7 +31,8 @@
 		if (headings.length === 0) return;
 
 		return observeActiveSection(headings, (id) => {
-			activeId = id;
+			// The masthead is in no section, so nothing is marked there
+			activeId = id ?? '';
 		});
 	});
 

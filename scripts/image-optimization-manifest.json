@@ -154,6 +154,474 @@
       },
       "adopted": true
     },
+    "participant-thumbs/agata-bloch": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/agata-bloch.webp",
+        "sha256": "d03746e221d9dca0230a612c534ed4f388bdee07c121a52808d1c76fc492ebe3"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/agata-bloch.webp": "8cb93280eb56de1b47aee7f71a4dcbc88be2a4175c599f8cfbb8eeeae1d57c50"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/albrecht-hofheinz": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/albrecht-hofheinz.webp",
+        "sha256": "13b39336f4a93de9860bc35aebf0826533a0a9f0fb22219856cd15ad65d8b0f9"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/albrecht-hofheinz.webp": "0d6fd2dec4b01fb56d1913f6237bea34c04f8349c24c962943068b39eb13c1b4"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/ashleigh-harris": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/ashleigh-harris.webp",
+        "sha256": "2380fec6c330dca758fb2f1cc3525acace2f6bb6210a2aeb8b8506ca8f91117d"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/ashleigh-harris.webp": "04856c48925b54757f1628a457b7bdf774c16a82619d126b96d5a01edd959a22"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/augustin-ndione": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/augustin-ndione.webp",
+        "sha256": "ff4e3a56620a11350bcc27ebe446050378d189d36bb143ae5e37d431623b1722"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/augustin-ndione.webp": "d3619b9dffab62a9cbdf7e51a36fa821776de9293aa220cc18676846a79a61ec"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/calum-houston": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/calum-houston.webp",
+        "sha256": "854614d33df291122bb63969d6173968164c9fc13476131db39076c1e369cfe2"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/calum-houston.webp": "49c904002f14821c34281fb5dc4178f890e131d5e4840411e8c8e59196b06c4f"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/cassandra-mark-thiesen": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/cassandra-mark-thiesen.webp",
+        "sha256": "9e1210a7a8e97a075f33f0792e34edc32195855caf6eec28e1b167ff89b7c1ab"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/cassandra-mark-thiesen.webp": "9e83f6066a080e8940b05206b659665206ffa1c8dac9804e0a8295570f440bdf"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/eline-marie-holm": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/eline-marie-holm.webp",
+        "sha256": "9d36e13d003e34ddb08c80f5c73bc8126f7dad1d8404d62ef00e9631ca70f5d7"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/eline-marie-holm.webp": "373c9596ca31b3ed97a98dda90fb37402f114380abb653fc27db95d70abf862c"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/emmanuel-ngue-um": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/emmanuel-ngue-um.webp",
+        "sha256": "a6c8a04647fcc3c319cd28c00a24f901000615fc80a9b917f77fb58454dc6cdf"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/emmanuel-ngue-um.webp": "8e9f878dc8569661f527e8ca1a6db90cfc7f35ea3e4fbe027672934e5f1e1316"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/erika-melek-delgado": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/erika-melek-delgado.webp",
+        "sha256": "db31ec6a29cf617deb423cfb7019099460dfc36924f9c3713b923851f852cfdc"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/erika-melek-delgado.webp": "a9c63a4f9ed7afccd14da01987b0b6dbcd55a66c37b208202911d43d1089ca5a"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/fallou-ngom": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/fallou-ngom.webp",
+        "sha256": "6f70fee42d4037dc326c92a3a2a5360fd398fbae6d1d8443116c7681e1e194d4"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/fallou-ngom.webp": "a8a0eec9b38a935acdd2bf9baa61f6c8c90e31f068cb499db032caacea67cff2"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/frederick-madore": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/frederick-madore.webp",
+        "sha256": "7f693f09d8b9dbb00f3a1313dcbc0e3679567427f78ff4fe64d09aa767f84a3c"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/frederick-madore.webp": "abdc118a1466dca37780b7d7ef8ea184256837f429f5f2caa2db2e2640deb08e"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/fuad-lawal": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/fuad-lawal.webp",
+        "sha256": "02bf268651be1737ad0a4c0cd2431af57b4d3a20396b335301bafbb3388882a0"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/fuad-lawal.webp": "ba747981258685257f91c40e64e14ab2b162b18725d3eea623c3bde915099d32"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/irene-mwendwa": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/irene-mwendwa.webp",
+        "sha256": "5996fa91baef8147e090dfc8992c220db47328b5827dd5211bab84e37cfab771"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/irene-mwendwa.webp": "f58c26f452d81580b05957379dfecb36431d6c492cb9230ed9dca9b7604c8dfe"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/james-yeku": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/james-yeku.webp",
+        "sha256": "5aeb7a736e5a59bc92646b6383aaa21b49049619eb00385fadcfcad822e6e57c"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/james-yeku.webp": "eecdb78246d6a2ddaf1d6ac146b29804c5c77b905498fb2aa8a568f7fce1d032"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/janeth-david-nzenga": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/janeth-david-nzenga.webp",
+        "sha256": "0a0cf8c173765ce606441c3027c524281677f656045a030cb0391464e24e1514"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/janeth-david-nzenga.webp": "095e20a55d12757eaf9c62e256b71e569bc19180ac992914c20db76f2f64b570"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/johannes-sibeko": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/johannes-sibeko.webp",
+        "sha256": "e9af78ef6359994a080503a18f9cae7ec966c9619f60c4e28774d4efe13694c8"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/johannes-sibeko.webp": "96793d4d14a5d0676980d64b3393e31c1771f0a8982be326ba8f02cb1d622cf9"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/karen-byera-ijumba": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/karen-byera-ijumba.webp",
+        "sha256": "882f8face6474d67cafc4ec015970a977cca7cee27afe68eff19fd92dd72eff5"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/karen-byera-ijumba.webp": "fcb902667baddd71140ec239c8d9502ca2b9e23766f6f755f69c6ff1f7a2dd42"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/kola-tubosun": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/kola-tubosun.webp",
+        "sha256": "146ea524a63e25d1062b07cf642d092b715b7889275297bb18ec4343b7defebb"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/kola-tubosun.webp": "40db1b34c81418fb3c260b32fe41902dbc40b266bf68851c15ab931104a77289"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/leah-junck": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/leah-junck.webp",
+        "sha256": "58e90fbaa9d9f0a8409d99cfbb303c89d8ea0cdb5a8a85aa29c81166d82bf46c"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/leah-junck.webp": "17df2b934201a2d79dc72251750cc31fcaaa5282c4ee1ad8648c7d89e3ac0b55"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/menno-van-zaanen": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/menno-van-zaanen.webp",
+        "sha256": "86d989515d2432c82ee2595bcf805e2379673c0f9a9171c7ab61fc3f6e9f3b3d"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/menno-van-zaanen.webp": "0694e53c6f891613b57d4d03c05bff20d845bb319f2412ec3c27758ed5a893e9"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/nuraddin-aman": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/nuraddin-aman.webp",
+        "sha256": "7ddf4d956a25d2143f79331836c6437d0a12fc386a4df9b4e416a4c90033d362"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/nuraddin-aman.webp": "6bb491ef77689ad311c7550ac631d969e21b0c481923872be8669c19cdd24728"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/oumou-sidibe": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/oumou-sidibe.webp",
+        "sha256": "2b7c3505ac06893aced33674c9bdbc036a4d5940c16156169420a1e28d40fb08"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/oumou-sidibe.webp": "355a8c1a4aa3211503904a871617144f78c4d44824987c246aff91794dd142f8"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/susan-elizabeth-gagliardi": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/susan-elizabeth-gagliardi.webp",
+        "sha256": "2c19c3c43f375f34cbb68cc2ea30e8a1d85a8fe1900344fdc1e228e1fcf1e3f3"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/susan-elizabeth-gagliardi.webp": "0a4238cad02e4e95bc44d656b96ccf9ee95520c4cef0fecd80cb961c19c04bba"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/thompson-gyedu-kwarkye": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/thompson-gyedu-kwarkye.webp",
+        "sha256": "12f30de85986aff2d7f8247a503c6c61eb533bf5d9ffdef4805e992df686bcc9"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/thompson-gyedu-kwarkye.webp": "3c67814da03dd8efbee91251348bde146544eff71c3836d7444aad1fed955cb2"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/vera-breitner": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/vera-breitner.webp",
+        "sha256": "b46874007aa65e7a46d7ca3d68d44ce5c6aa641d4b4c6d2a14f90cd62f385c2c"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/vera-breitner.webp": "1545e8161deeac1777acaa21eb45d0a4d626fe4853d5ac5b658e83e875145087"
+      },
+      "adopted": false
+    },
+    "participant-thumbs/vincent-hiribarren": {
+      "settingsHash": "920db21f1794a2de7825c94a59e764353607bf7581decd4435d221c9548ce3ac",
+      "settings": {
+        "version": 1,
+        "format": "webp",
+        "size": 192,
+        "quality": 80,
+        "fit": "cover"
+      },
+      "source": {
+        "path": "static/images/participants/vincent-hiribarren.webp",
+        "sha256": "fb997af743ca1d8a48556b401e5d615e5522dc084a63532b4c1a107a3292438b"
+      },
+      "outputs": {
+        "static/images/participants/thumbs/vincent-hiribarren.webp": "1add2f5b7d64ca907383829d0ff3f82d49fcb8bda377d233e4012113a8aefa91"
+      },
+      "adopted": false
+    },
     "participants/agata-bloch": {
       "settingsHash": "6c54464ad4f28414a261f001fd708e1ffbfaa387f4ffeed8922d46c99045b034",
       "settings": {

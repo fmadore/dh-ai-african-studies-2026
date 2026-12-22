@@ -302,3 +302,52 @@ test('Escape in the search dismisses only the search', async ({ page }) => {
 	});
 	expect(ring).toEqual({ outline: 'solid', shadow: 'none' });
 });
+
+test('opening labels are readable, uncut and clear of one another', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(sitePath('/concepts'));
+	await expect(page.locator('.node-group').first()).toBeAttached();
+	await waitForStableFrames(page.locator('.graph-svg > g'), 'transform');
+	const labels = page.locator('.node-label:visible');
+	await expect.poll(() => labels.count()).toBeGreaterThan(8);
+	const result = await page.locator('.graph-canvas').evaluate((stage) => {
+		const bounds = stage.getBoundingClientRect();
+		const scale = stage.querySelector<SVGGElement>('.graph-svg > g')!.getCTM()!.a;
+		const visible = [...stage.querySelectorAll<SVGTextElement>('.node-label')].filter(
+			(label) => label.style.display !== 'none'
+		);
+		const boxes = visible.map((label) => label.getBoundingClientRect());
+		const overlapping = boxes.filter((a, i) =>
+			boxes.some(
+				(b, j) =>
+					i !== j &&
+					Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+					// The line box is taller than the letters: allow its empty margins to touch
+					Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > a.height * 0.25
+			)
+		).length;
+		return {
+			overlapping,
+			cut: boxes.filter((box) => box.left < bounds.left || box.right > bounds.right).length,
+			smallest: Math.min(...visible.map((label) => Number(label.getAttribute('font-size')) * scale))
+		};
+	});
+	expect(result.overlapping).toBe(0);
+	expect(result.cut).toBe(0);
+	expect(result.smallest).toBeGreaterThanOrEqual(10.9);
+});
+
+test('the layout fills most of a wide stage', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'a phone stage is nearly square');
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(sitePath('/concepts'));
+	await expect(page.locator('.node-group').first()).toBeAttached();
+	await waitForStableFrames(page.locator('.graph-svg > g'), 'transform');
+	const share = await page.locator('.graph-canvas').evaluate((stage) => {
+		const boxes = [...stage.querySelectorAll('.node-group')].map((n) => n.getBoundingClientRect());
+		const width = Math.max(...boxes.map((b) => b.right)) - Math.min(...boxes.map((b) => b.left));
+		return width / stage.getBoundingClientRect().width;
+	});
+	expect(share).toBeGreaterThan(0.75);
+});

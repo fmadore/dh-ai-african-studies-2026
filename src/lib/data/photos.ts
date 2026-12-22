@@ -10,8 +10,7 @@ export const mediaCredit = {
 
 /**
  * A position-based name for a gallery photo, e.g. "photo 12 of 65, Day 1".
- * Every photo of a day shares one descriptive `alt`, so a control or dialog
- * named from it alone gave ~20 identical buttons per day.
+ * It says where a photo sits in the gallery; its `alt` says what it shows.
  */
 export function photoPositionLabel(index: number, total: number, category: string): string {
 	return `photo ${index + 1} of ${total}, ${category}`;

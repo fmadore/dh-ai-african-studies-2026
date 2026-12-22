@@ -227,10 +227,6 @@
 		color: var(--text-subtle);
 	}
 
-	.text-accent {
-		color: var(--text-accent);
-	}
-
 	/* Accent-coloured icon button (the theme toggle): --accent at rest,
 	   deepening to --text-accent on hover (600 → 700 light, 400 → 300 dark).
 	   Lives in the utilities layer, after Tailwind's own utilities, because
@@ -315,6 +311,12 @@
 		color: var(--text-muted);
 		letter-spacing: var(--tracking-wider);
 		text-transform: uppercase;
+	}
+
+	/* After the type roles above, each of which sets its own colour: declared
+	   before them, `text-label text-accent` rendered muted. */
+	.text-accent {
+		color: var(--text-accent);
 	}
 
 	/* Heading sizes — decoupled from semantic heading classes */

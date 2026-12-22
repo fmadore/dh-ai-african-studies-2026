@@ -89,12 +89,17 @@ export class ReferenceFilterState {
 			: [...this.selectedTags, tag];
 	}
 
-	/** Adopt whatever the query string specifies; anything absent keeps its default. */
-	readFrom(params: URLSearchParams) {
+	/**
+	 * Adopt whatever the query string specifies; anything absent keeps its default.
+	 * `tagAliases` redirects a keyword spelling that has been merged into another.
+	 */
+	readFrom(params: URLSearchParams, tagAliases: Record<string, string> = {}) {
 		this.searchQuery = params.get(PARAMS.search) ?? '';
 		this.selectedTypes = distinctValues(params, PARAMS.types);
 		this.selectedYears = distinctValues(params, PARAMS.years);
-		this.selectedTags = distinctValues(params, PARAMS.tags);
+		this.selectedTags = distinctValues(params, PARAMS.tags)
+			.map((tag) => (Object.hasOwn(tagAliases, tag) ? tagAliases[tag] : tag))
+			.filter((tag, index, tags) => tags.indexOf(tag) === index);
 		this.selectedLanguages = distinctValues(params, PARAMS.languages);
 		const sort = params.get(PARAMS.sort);
 		this.selectedSort = isSort(sort) ? sort : DEFAULT_SORT;

@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import graphJson from '#lib/data/concept-graph.json';
-import { toConceptGraphData } from '#lib/utils/concept-graph-data';
+import { conceptGraphBuiltOn, toConceptGraphData } from '#lib/utils/concept-graph-data';
+import { formatLongDate } from '#lib/utils/formatters';
 
 // Only the workshop's own groups: the graph also buckets nodes as
 // "Cross-cutting" and "Extended", which are not thematic groups.
@@ -18,6 +19,7 @@ export const load: PageServerLoad = () => {
 
 	return {
 		graph,
+		builtOn: formatLongDate(conceptGraphBuiltOn),
 		nodeCount,
 		seedCount,
 		extendedCount: nodeCount - seedCount,

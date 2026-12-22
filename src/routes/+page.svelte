@@ -110,7 +110,7 @@
 		},
 		{
 			title: 'References',
-			description: 'The bibliography the workshop read from, kept as an open Zotero library.',
+			description: 'A bibliography begun for the workshop and still growing, exportable to Zotero.',
 			href: referencesHref,
 			media: 'references' as const
 		}
@@ -120,10 +120,12 @@
 <SeoHead {seo} jsonLd={[webSiteJsonLd, eventJsonLd, webPageJsonLd]} />
 
 <!-- Hero -->
-<section class="gradient-hero-future hero-viewport relative flex items-center overflow-hidden">
+<section
+	class="gradient-hero-future hero-viewport padding-inline-section relative flex items-center overflow-hidden"
+>
 	<div class="bg-radial-glow animate-pulse-glow"></div>
 
-	<div class="content-width-wide padding-inline-section relative py-16 md:py-24">
+	<div class="content-width-wide relative py-16 md:py-24">
 		<div class="gap-2xl grid items-center lg:grid-cols-12">
 			<div class="stack-xl lg:col-span-7">
 				<div class="stack-sm">

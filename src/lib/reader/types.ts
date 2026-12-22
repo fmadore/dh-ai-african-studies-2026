@@ -1,8 +1,5 @@
 import type { Author } from '#lib/utils/seo';
-import type { CslReference } from '#lib/types/csl';
 import type { CitationReport } from './citations';
-
-export type { CslReference };
 
 export interface TocItem {
 	level: 2 | 3;
@@ -10,26 +7,11 @@ export interface TocItem {
 	text: string;
 }
 
-export interface ResolvedReference {
-	/** Zotero/CSL id, e.g. "3005271/NGAA6PM6" */
-	refId: string;
-	/** URL-safe slug (slashes replaced with `--`) */
-	slug: string;
-	/** Short author-date form, e.g. "Madore 2023, 45" */
-	short: string;
-	/** Full Chicago citation */
-	full: string;
-	/** Raw CSL entry, for downstream use if needed */
-	csl: CslReference;
-}
-
 export interface ProcessedPaper {
 	/** Server-rendered HTML string. */
 	html: string;
 	/** Headings (H2/H3) flattened for TOC rendering. */
 	toc: TocItem[];
-	/** Map of ref slug → resolved reference, for popover rendering. */
-	resolvedRefs: Record<string, ResolvedReference>;
 	/** How the author-date citation linker fared; logged at build time. */
 	citations: CitationReport;
 }

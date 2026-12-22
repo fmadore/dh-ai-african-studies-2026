@@ -1,9 +1,14 @@
-import { expect, type Locator } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** The same origin-relative URL in root previews and GitHub Pages builds. */
 export function sitePath(path = '/'): string {
 	const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
 	return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/** Ask for the participants map, which phones load only on request. */
+export async function showMap(page: Page, isMobile: boolean): Promise<void> {
+	if (isMobile) await page.getByRole('button', { name: 'Show map' }).click();
 }
 
 /**

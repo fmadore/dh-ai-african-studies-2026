@@ -13,6 +13,7 @@ import { join, extname } from 'node:path';
 import exifr from 'exifr';
 import type { Photo, PhotoCategory } from '#lib/types/photo';
 import { mediaCredit } from '#lib/data/photos';
+import { photoDescriptions } from '#lib/data/photo-descriptions';
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 
@@ -122,7 +123,11 @@ async function indexWorkshopPhotos(): Promise<Photo[]> {
 			id,
 			src: `/images/photos/${file}`,
 			thumbnail: existsSync(thumbPath) ? `/images/photos/thumbs/${id}.webp` : undefined,
-			alt: `Workshop participants during ${category} of Digital Humanities and AI in African Studies`,
+			// The fallback only covers a photo added without a description, which
+			// tests/unit/photo-descriptions.test.ts reports.
+			alt:
+				photoDescriptions[id] ??
+				`Workshop participants during ${category} of Digital Humanities and AI in African Studies`,
 			category,
 			photographer: mediaCredit.name,
 			photographerUrl: mediaCredit.url,

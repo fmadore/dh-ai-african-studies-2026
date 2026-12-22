@@ -7,7 +7,9 @@ import {
 	formatPersonName,
 	getAccessLink,
 	sortReferences,
-	stripReadingStatusTags
+	stripReadingStatusTags,
+	summariseFacets,
+	unifyTagVariants
 } from '#lib/utils/references';
 import { toReferenceListItem } from '#lib/utils/reference-index';
 
@@ -102,6 +104,78 @@ describe('reference utilities', () => {
 			'one',
 			'three'
 		]);
+	});
+
+	it('orders works of one year by month and day, the less precise dates after', () => {
+		const dated = (id: string, ...parts: [number, number?, number?]): CslReference => ({
+			id,
+			type: 'book',
+			issued: { 'date-parts': [parts] }
+		});
+		const works = [
+			dated('year', 2026),
+			dated('march', 2026, 3),
+			dated('nov-20', 2026, 11, 20),
+			dated('nov', 2026, 11),
+			dated('nov-3', 2026, 11, 3),
+			dated('older', 2025, 12, 31)
+		];
+		expect(sortReferences(works, 'newest').map((ref) => ref.id)).toEqual([
+			'nov-20',
+			'nov-3',
+			'nov',
+			'march',
+			'year',
+			'older'
+		]);
+		expect(sortReferences(works, 'oldest').map((ref) => ref.id)).toEqual([
+			'older',
+			'march',
+			'nov-3',
+			'nov-20',
+			'nov',
+			'year'
+		]);
+	});
+
+	it('finds works without a language through a facet value of their own', () => {
+		const byLanguage = (...selectedLanguages: string[]) =>
+			filterReferences(references, {
+				searchQuery: '',
+				selectedTypes: [],
+				selectedYears: [],
+				selectedTags: [],
+				selectedLanguages
+			}).map((ref) => ref.id);
+		expect(byLanguage('unspecified')).toEqual(['three']);
+		expect(byLanguage('en', 'unspecified')).toEqual(['one', 'three']);
+	});
+
+	it('merges keywords that differ in case or hyphenation, keeping the most used', () => {
+		const tagged = (id: string, ...tags: string[]): CslReference => ({ id, type: 'book', tags });
+		const { references: unified, tagAliases } = unifyTagVariants([
+			tagged('a', 'generative AI', 'low resource'),
+			tagged('b', 'generative ai', 'low-resource'),
+			tagged('c', 'low resource', 'generative AI', 'generative ai')
+		]);
+		expect(unified.map((ref) => ref.tags)).toEqual([
+			['generative AI', 'low resource'],
+			['generative AI', 'low resource'],
+			['low resource', 'generative AI']
+		]);
+		expect(tagAliases).toEqual({
+			'generative ai': 'generative AI',
+			'low-resource': 'low resource'
+		});
+	});
+
+	it('summarises facets, limiting the keywords but not their total', () => {
+		const summary = summariseFacets(references, 1);
+		expect(summary.types).toEqual(['book', 'article-journal', 'report']);
+		expect(summary.years).toEqual(['2024', '2022']);
+		expect(summary.languages).toEqual(['en', 'fr', 'unspecified']);
+		expect(summary.tagCounts).toEqual({ AI: 1 });
+		expect(summary.tagTotal).toBe(3);
 	});
 
 	it('sorts by the first author, falling back to an editor or an institution', () => {

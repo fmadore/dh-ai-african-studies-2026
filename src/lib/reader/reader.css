@@ -555,7 +555,7 @@
 		font-family: var(--font-family-reader-accessible);
 	}
 
-	/* ---- Footnote popover panel ---- */
+	/* ---- Citation popover panel ---- */
 	/* Native <dialog>: the UA gives us centring, the top layer, focus trapping
 	   and Escape-to-close, so only presentation is set here. */
 	.footnote-popover-panel {
@@ -617,11 +617,6 @@
 	.footnote-popover-panel__close:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
-	}
-	.footnote-popover-panel__short {
-		font-weight: var(--font-weight-semibold);
-		color: var(--text-primary);
-		margin-block-end: var(--space-xs);
 	}
 	.footnote-popover-panel__full {
 		color: var(--text-secondary);

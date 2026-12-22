@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { createMarkdownIt } from '#lib/reader/markdown';
 
 it('opens external project and note links in new tabs without changing internal navigation', () => {
-	const html = createMarkdownIt([]).render(
+	const html = createMarkdownIt().render(
 		'[Project](https://almedaresearch.org/) [section](#intro) [site](https://fmadore.github.io/dh-ai-african-studies-2026/participants) [relative](/position-paper) [email](mailto:example@example.org)\n\nNote[^1]\n\n[^1]: https://example.org/'
 	);
 	expect(html).toContain(

@@ -6,9 +6,11 @@ https://www.zotero.org/support/dev/web_api/v3/basics
 """
 
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import time
@@ -240,6 +242,30 @@ def merge_references(csl_data, zotero_data):
     return cleaned
 
 
+def keyword_variants(references):
+    """Groups of keywords that differ only in case or hyphenation, most used first.
+
+    The site merges them at build time (unifyTagVariants in src/lib/utils/references.ts);
+    reporting them lets the spelling be settled in Zotero, where they stay separate.
+    """
+    counts = Counter(tag for item in references for tag in item.get('tags', []))
+    groups = {}
+    for tag in counts:
+        groups.setdefault(re.sub(r'[\s\-\u2010-\u2015_]+', ' ', tag.lower()).strip(), []).append(tag)
+    return sorted(
+        [(tag, counts[tag]) for tag in sorted(tags, key=lambda tag: (-counts[tag], tag))]
+        for tags in groups.values() if len(tags) > 1
+    )
+
+
+def report_keyword_variants(references):
+    variants = keyword_variants(references)
+    if variants:
+        print('Keywords that differ only in case or hyphenation (merged on the site, separate in Zotero):')
+        for group in variants:
+            print('  ' + ' / '.join(f'{tag} ({count})' for tag, count in group))
+
+
 def atomic_write(output, data):
     atomic_write_json(output, data)
 
@@ -253,6 +279,7 @@ def fetch_references(config, output=OUTPUT_FILE, *, allow_empty=False,
     if not cleaned and not allow_empty:
         raise RefreshError('Refusing an empty bibliography; use --allow-empty only for an intentionally empty collection')
     atomic_write(output, cleaned)
+    report_keyword_variants(cleaned)
     return len(cleaned)
 
 

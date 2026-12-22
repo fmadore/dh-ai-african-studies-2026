@@ -32,7 +32,13 @@ export default defineConfig({
 			paths: { base: (process.env.BASE_PATH || '') as '' | `/${string}` },
 			prerender: {
 				// Endpoints not linked from prerendered pages need explicit entries.
-				entries: ['*', '/sitemap.xml', '/references/data.json']
+				entries: [
+					'*',
+					'/sitemap.xml',
+					'/references/data.json',
+					'/references/index.json',
+					'/references/bibliography.bib'
+				]
 			}
 		})
 	],

@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import type { Participant } from '#lib/types/participant';
 import { coOrganizers, studentAssistants } from '#lib/data/participants';
 import { paperPublicationDate } from '#lib/data/position-paper-meta';
+import { portraitThumbnail } from '#lib/utils/portraits';
 import { loadPhotoSample } from '#lib/server/photos';
 import { formatLongDate } from '#lib/utils/formatters';
 
@@ -13,7 +14,7 @@ function toPersonCard(participant: Participant) {
 		bio: participant.bio,
 		website: participant.website,
 		// As written: the component resolves it against the page's base path.
-		photoUrl: participant.photoUrl,
+		photoUrl: portraitThumbnail(participant.photoUrl),
 		researchRegions: participant.researchRegions.toSorted()
 	};
 }

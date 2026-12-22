@@ -68,4 +68,11 @@ describe('reference filter state', () => {
 		expect(filters.selectedTags).toEqual(['AI']);
 		expect(filters.activeCount).toBe(2);
 	});
+	it('redirects a merged keyword spelling, so links shared before still work', () => {
+		const filters = new ReferenceFilterState();
+		filters.readFrom(new URLSearchParams('tag=generative+ai&tag=generative+AI&tag=constructor'), {
+			'generative ai': 'generative AI'
+		});
+		expect(filters.selectedTags).toEqual(['generative AI', 'constructor']);
+	});
 });

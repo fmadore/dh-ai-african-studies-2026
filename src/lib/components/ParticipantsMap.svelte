@@ -4,6 +4,7 @@
 	import type * as Leaflet from 'leaflet';
 	import type { Map as MaplibreMap } from 'maplibre-gl';
 	import { useDarkMode } from '#lib/utils/dark-mode.svelte';
+	import { whenVisibleAndIdle } from '#lib/utils/when-visible';
 	import 'leaflet/dist/leaflet.css';
 
 	interface Props {
@@ -35,6 +36,21 @@
 	let mapFailed = $state(false);
 	let tilesUnavailable = $state(false);
 	let attempt = $state(0);
+	/** Leaflet and MapLibre are ~330 KB compressed and WebGL start-up blocks the
+	 *  main thread, so they wait until the map is near the viewport and the
+	 *  browser has finished with the page itself. */
+	let wanted = $state(false);
+	/** On a phone the map is always near the viewport, so it waits for a tap. */
+	let asksFirst = $state(false);
+	/** Keep in step with the media query on `.map-frame` below, which sizes the
+	 *  prerendered panel before this runs. */
+	const PHONE_QUERY = '(max-width: 639px), (max-height: 500px) and (pointer: coarse)';
+
+	function showMap() {
+		wanted = true;
+		// The button is about to go; the map takes its focus.
+		mapContainer?.focus({ preventScroll: true });
+	}
 	let styleTimeout: ReturnType<typeof setTimeout> | undefined;
 
 	function failMap() {
@@ -96,10 +112,19 @@
 		return groups;
 	});
 
-	// Initialize map
 	$effect(() => {
-		// Dynamically import Leaflet only on client side
-		if (typeof window === 'undefined') return;
+		if (!mapContainer || untrack(() => wanted)) return;
+		// Read once: turning the phone must not start the download by itself.
+		asksFirst = window.matchMedia(PHONE_QUERY).matches;
+		if (untrack(() => asksFirst)) return;
+		return whenVisibleAndIdle(mapContainer, () => {
+			wanted = true;
+		});
+	});
+
+	// Initialize map (dynamic imports: client side only, and only once wanted)
+	$effect(() => {
+		if (!wanted) return;
 
 		// Snapshot reactive values synchronously so the effect tracks them
 		const groups = markerGroups;
@@ -297,7 +322,26 @@
 	});
 </script>
 
-<div bind:this={mapContainer} class="map-canvas" hidden={mapFailed}></div>
+<div class="map-frame" class:is-waiting={!wanted}>
+	<div
+		bind:this={mapContainer}
+		class="map-canvas"
+		role="group"
+		aria-label="Map of participants"
+		tabindex="-1"
+		hidden={mapFailed}
+	></div>
+	{#if asksFirst && !mapReady && !mapFailed}
+		<div class="map-prompt">
+			{#if wanted}
+				<p role="status">Loading the map…</p>
+			{:else}
+				<button type="button" class="map-button tap-target" onclick={showMap}>Show map</button>
+				<p>Downloads about 1.5 MB</p>
+			{/if}
+		</div>
+	{/if}
+</div>
 
 {#if mapFailed}
 	<div class="map-canvas map-canvas--failed" role="status">
@@ -305,12 +349,12 @@
 		<p class="map-failed__body">
 			The directory below lists every participant with their affiliation and country.
 		</p>
-		<button type="button" class="map-retry tap-target" onclick={() => attempt++}>Retry map</button>
+		<button type="button" class="map-button tap-target" onclick={() => attempt++}>Retry map</button>
 	</div>
 {:else if tilesUnavailable}
 	<div class="map-notice" role="status">
 		<p>Some map tiles could not be loaded. Participant pins and the directory remain available.</p>
-		<button type="button" class="map-retry tap-target" onclick={() => attempt++}>Retry map</button>
+		<button type="button" class="map-button tap-target" onclick={() => attempt++}>Retry map</button>
 	</div>
 {/if}
 <noscript>
@@ -325,7 +369,26 @@
 		color: var(--text-muted);
 		font-size: var(--text-sm);
 	}
-	.map-retry {
+	.map-frame {
+		position: relative;
+	}
+	.map-prompt {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: var(--space-2xs);
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+	}
+	/* Until it is asked for, the map gives most of its height to the directory */
+	@media (max-width: 639px), (max-height: 500px) and (pointer: coarse) {
+		.map-frame.is-waiting .map-canvas {
+			height: 9rem;
+		}
+	}
+	.map-button {
 		margin-top: var(--space-xs);
 		padding-inline: var(--space-md);
 		border: 1px solid var(--border-accent);

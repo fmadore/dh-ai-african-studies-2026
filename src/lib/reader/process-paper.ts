@@ -1,18 +1,17 @@
 import { createMarkdownIt } from './markdown';
 import { extractToc } from './toc-extractor';
 import type { CitationReport } from './citations';
-import type { CslReference, ProcessedPaper, ResolvedReference } from './types';
+import type { ProcessedPaper } from './types';
 
 /**
- * Parses the markdown source, resolves `[^ref:KEY]` footnotes against the
- * CSL-JSON reference database, links author-date citations to the paper's own
- * reference list, and returns the SSR HTML + TOC + resolved reference map.
+ * Parses the markdown source, links author-date citations to the paper's own
+ * reference list, and returns the SSR HTML + TOC.
  *
  * Run at build time from the +page.server.ts load() function.
  */
-export function processPaper(source: string, references: CslReference[]): ProcessedPaper {
+export function processPaper(source: string): ProcessedPaper {
 	let citations: CitationReport = { linked: 0, issues: [] };
-	const md = createMarkdownIt(references, (report) => {
+	const md = createMarkdownIt((report) => {
 		citations = report;
 	});
 
@@ -20,10 +19,7 @@ export function processPaper(source: string, references: CslReference[]): Proces
 	// custom inline rule works on raw character codes, so be safe.
 	const normalised = source.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-	const env: {
-		resolvedRefs?: Record<string, ResolvedReference>;
-	} = {};
-
+	const env = {};
 	const tokens = md.parse(normalised, env);
 	const toc = extractToc(tokens);
 	const html = md.renderer.render(tokens, md.options, env);
@@ -31,7 +27,6 @@ export function processPaper(source: string, references: CslReference[]): Proces
 	return {
 		html,
 		toc,
-		resolvedRefs: env.resolvedRefs ?? {},
 		citations
 	};
 }

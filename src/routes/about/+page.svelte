@@ -62,7 +62,7 @@
 
 <SeoHead {seo} jsonLd={[eventJsonLd, webPageJsonLd]} />
 
-<PageHero eyebrow="The workshop" title="About the Workshop" lede={heroLede} />
+<PageHero eyebrow="The workshop" title="About the Workshop" lede={heroLede} width="wide" />
 
 <!-- One card for both people sections; the size of the portrait is the only
      difference between an organiser and an assistant. -->

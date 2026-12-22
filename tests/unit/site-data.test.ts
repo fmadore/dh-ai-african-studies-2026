@@ -5,6 +5,7 @@ import { participants } from '#lib/data/participants';
 import { paperPublicationDate, positionPaperMeta } from '#lib/data/position-paper-meta';
 import { workshopInfo } from '#lib/data/workshop-info';
 import { interviews } from '#lib/data/interviews';
+import { portraitThumbnail } from '#lib/utils/portraits';
 import { interviewPosterPath, interviewPosters } from '#lib/server/interview-posters';
 import { GET as sitemap } from '../../src/routes/sitemap.xml/+server';
 
@@ -122,5 +123,17 @@ describe('interview posters', () => {
 
 	it('include the homepage feature, so the front page never calls YouTube', () => {
 		expect(interviewPosterPath(interviews[0].youtubeId)).toBeDefined();
+	});
+});
+
+describe('participant portraits', () => {
+	it('each have the avatar thumbnail the pages show', () => {
+		const portraits = participants.flatMap(({ photoUrl }) => photoUrl ?? []);
+		expect(portraits.length).toBeGreaterThan(0);
+		const missing = portraits
+			.map((photoUrl) => portraitThumbnail(photoUrl)!)
+			.filter((thumb) => !existsSync(join('static', thumb)));
+		// Run `npm run optimize:images`
+		expect(missing).toEqual([]);
 	});
 });
