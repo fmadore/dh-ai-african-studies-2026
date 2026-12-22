@@ -96,7 +96,8 @@ pages 1–24 (DOI: 10.58144/20260827-000).
   basemap. WebGL2 is required; unsupported browsers show the directory fallback.
   Run the map browser regressions and inspect real rendered tiles on dependency bumps.
   The libraries load only when the map nears the viewport and the page is idle
-  (`whenVisibleAndIdle`); `tests/bundle-budget.mjs` budgets them separately.
+  (`whenVisibleAndIdle`), and on phones only on the "Show map" button;
+  `tests/bundle-budget.mjs` budgets them separately.
 - **Graph:** D3 force layout (dynamically imported)
 - **Fonts:** Self-hosted via @fontsource-variable (no Google Fonts requests) —
   Outfit (display), Plus Jakarta Sans (UI), Source Serif 4 (reading voice)

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { sitePath } from './helpers';
+import { showMap, sitePath } from './helpers';
 import sharp from 'sharp';
 import type { Locator } from '@playwright/test';
 
@@ -17,7 +17,10 @@ async function fillShare(canvas: Locator, channel: 1 | 2): Promise<number> {
 	return colored / (info.width * info.height);
 }
 
-test('basemap worker renders geometry through theme, zoom and resize changes', async ({ page }) => {
+test('basemap worker renders geometry through theme, zoom and resize changes', async ({
+	page,
+	isMobile
+}) => {
 	const errors: string[] = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	// A GeoJSON source exercises the real bundled worker without depending on
@@ -61,6 +64,7 @@ test('basemap worker renders geometry through theme, zoom and resize changes', a
 		});
 	});
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	const map = page.locator('.map-canvas');
 	await map.scrollIntoViewIfNeeded();
 	const canvas = map.locator('canvas');
@@ -81,7 +85,7 @@ test('basemap worker renders geometry through theme, zoom and resize changes', a
 	expect(errors).toEqual([]);
 });
 
-test('missing WebGL2 shows the participant directory fallback', async ({ page }) => {
+test('missing WebGL2 shows the participant directory fallback', async ({ page, isMobile }) => {
 	await page.addInitScript(() => {
 		const getContext = HTMLCanvasElement.prototype.getContext;
 		HTMLCanvasElement.prototype.getContext = function (
@@ -93,6 +97,7 @@ test('missing WebGL2 shows the participant directory fallback', async ({ page })
 		} as typeof getContext;
 	});
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	await expect(page.getByText('The interactive map could not be loaded.')).toBeVisible();
 	await expect(
 		page.getByText(
@@ -102,7 +107,8 @@ test('missing WebGL2 shows the participant directory fallback', async ({ page })
 });
 
 test('a theme flipped while the map chunks load is the only basemap requested', async ({
-	page
+	page,
+	isMobile
 }) => {
 	const styleRequests: string[] = [];
 	await page.route('https://tiles.openfreemap.org/styles/*', async (route) => {
@@ -138,6 +144,7 @@ test('a theme flipped while the map chunks load is the only basemap requested', 
 	});
 
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	// The map effect requested its chunks only after hydration, and one of
 	// them is now in flight: the flip below lands mid-import for certain.
 	await expect
@@ -161,8 +168,9 @@ test('a theme flipped while the map chunks load is the only basemap requested', 
 	await expect(page.getByText('The interactive map could not be loaded.')).toHaveCount(0);
 });
 
-test('a pin keeps the directory search and leaves a clean URL', async ({ page }) => {
+test('a pin keeps the directory search and leaves a clean URL', async ({ page, isMobile }) => {
 	await page.goto(sitePath('/participants'));
+	await showMap(page, isMobile);
 	await expect(page.getByLabel('Search participants')).toBeVisible();
 	const marker = page.locator('.custom-map-marker').first();
 	await marker.scrollIntoViewIfNeeded();
@@ -174,7 +182,11 @@ test('a pin keeps the directory search and leaves a clean URL', async ({ page })
 	await expect(page.getByRole('status').filter({ hasText: 'of' })).toContainText('participants');
 });
 
-test('the map libraries load only once the map is near the viewport', async ({ page }) => {
+test('the map libraries load only once the map is near the viewport', async ({
+	page,
+	isMobile
+}) => {
+	test.skip(isMobile, 'phones load the map on request');
 	// A short window keeps the map well below the fold.
 	await page.setViewportSize({ width: 900, height: 90 });
 	const styles: string[] = [];
@@ -193,5 +205,35 @@ test('the map libraries load only once the map is near the viewport', async ({ p
 	await expect(page.locator('.custom-map-marker')).toHaveCount(0);
 	await map.scrollIntoViewIfNeeded();
 	await expect(page.locator('.custom-map-marker').first()).toBeAttached();
+	await expect.poll(() => styles.length).toBeGreaterThan(0);
+});
+
+test('a phone loads the map only when asked, and hands it the focus', async ({
+	page,
+	isMobile
+}) => {
+	test.skip(!isMobile, 'wider screens load the map by themselves');
+	const styles: string[] = [];
+	await page.route('https://tiles.openfreemap.org/styles/*', async (route) => {
+		styles.push(route.request().url());
+		await route.fulfill({ json: { version: 8, sources: {}, layers: [] } });
+	});
+	await page.goto(sitePath('/participants'));
+	const button = page.getByRole('button', { name: 'Show map' });
+	await expect(button).toBeInViewport();
+	const map = page.locator('.map-canvas');
+	const waiting = (await map.boundingBox())!.height;
+	// Neither time nor turning the phone counts as asking.
+	await page.setViewportSize({ width: 844, height: 390 });
+	await page.waitForLoadState('networkidle');
+	expect(styles).toEqual([]);
+	await expect(page.locator('.leaflet-container')).toHaveCount(0);
+
+	await page.setViewportSize({ width: 390, height: 664 });
+	await button.click();
+	await expect(map).toBeFocused();
+	await expect(page.locator('.custom-map-marker').first()).toBeAttached();
+	await expect(page.locator('.map-prompt')).toHaveCount(0);
+	expect((await map.boundingBox())!.height).toBeGreaterThan(waiting);
 	await expect.poll(() => styles.length).toBeGreaterThan(0);
 });
