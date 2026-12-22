@@ -2,14 +2,19 @@
 	import { Button } from 'flowbite-svelte';
 	import { SearchOutline, CloseOutline, FilterOutline } from 'flowbite-svelte-icons';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { createSeoMeta, createWebPageJsonLd } from '#lib/utils/seo';
 	import { fade, slide } from 'svelte/transition';
-	import type { CslReference } from '#lib/types/csl';
+	import type { CslReference, ReferenceListItem } from '#lib/types/csl';
 	import type { PageData } from './$types';
-	import { filterReferences, sortReferences } from '#lib/utils/references';
+	import {
+		DEFAULT_PAGE_SIZE,
+		filterReferences,
+		sortReferences,
+		summariseFacets
+	} from '#lib/utils/references';
 	import { ReferenceFilterState } from '#lib/utils/reference-filters.svelte';
 	import { resolveAppPath } from '#lib/utils/paths';
 	import SeoHead from '#lib/components/SeoHead.svelte';
@@ -24,7 +29,7 @@
 	const seo = createSeoMeta({
 		title: 'References',
 		description:
-			'A curated bibliography on Digital Humanities, AI and African Studies, compiled for the Charting New Territory workshop in Hanover.',
+			'A curated, growing bibliography on Digital Humanities, AI and African Studies, begun for the Charting New Territory workshop in Hanover.',
 		path: '/references',
 		keywords: [
 			'Bibliography',
@@ -46,9 +51,43 @@
 
 	let { data }: { data: PageData } = $props();
 
-	// The lean index, derived at prerender time in +page.server.ts — the full
-	// CSL records (over 500 KB) never enter the client bundle.
-	let references = $derived(data.referenceIndex);
+	/**
+	 * The lean index of every work, fetched from the prerendered
+	 * /references/index.json as soon as the page has hydrated. The page itself
+	 * carries only the newest works, which is all the first paint shows. A failed
+	 * fetch resets the promise so the next attempt retries.
+	 */
+	let index = $state.raw<ReferenceListItem[] | null>(null);
+	let indexFailed = $state(false);
+	let indexPromise: Promise<void> | null = null;
+
+	function ensureIndex(): Promise<void> {
+		indexFailed = false;
+		indexPromise ??= fetch(resolveAppPath('/references/index.json'))
+			.then((res) => {
+				if (!res.ok) throw new Error(`references index: HTTP ${res.status}`);
+				return res.json() as Promise<ReferenceListItem[]>;
+			})
+			.then((records) => {
+				index = records;
+			})
+			.catch((error) => {
+				indexPromise = null;
+				indexFailed = true;
+				throw error;
+			});
+		return indexPromise;
+	}
+
+	function loadIndex() {
+		// The failure is shown beside the results, with a retry.
+		ensureIndex().catch(() => {});
+	}
+
+	onMount(loadIndex);
+
+	let references = $derived(index ?? data.newest);
+	let facets = $derived(index ? summariseFacets(index) : data.facets);
 
 	/**
 	 * The complete records, fetched once from the prerendered
@@ -82,7 +121,7 @@
 
 	/** Export needs every field, in the filtered list's own order. */
 	async function getExportRecords(): Promise<CslReference[]> {
-		const map = await ensureFullRecords();
+		const [map] = await Promise.all([ensureFullRecords(), ensureIndex()]);
 		return filteredReferences
 			.map((r) => map.get(r.id))
 			.filter((r): r is CslReference => Boolean(r));
@@ -102,13 +141,14 @@
 	 * fastest tool, and pagination defeats it — so "All" is a first-class option.
 	 */
 	const PAGE_SIZE_OPTIONS = [20, 50, 0] as const;
-	const DEFAULT_PAGE_SIZE = 20;
 	let pageSize = $state<number>(DEFAULT_PAGE_SIZE);
 	let resultsEl: HTMLDivElement | undefined = $state();
 
 	let filteredReferences = $derived(
 		sortReferences(filterReferences(references, filters.criteria), filters.selectedSort)
 	);
+	/** Until the index arrives, the unfiltered total is the only count known. */
+	let resultCount = $derived(index ? filteredReferences.length : data.total);
 
 	/** One accent for every filter chip; the label carries the category. */
 	let activeFilters = $derived([
@@ -153,19 +193,24 @@
 	let currentPage = $derived(chosenPage.key === resultsKey ? chosenPage.page : 1);
 
 	let paginated = $derived(pageSize > 0);
-	let totalPages = $derived(
-		paginated ? Math.max(1, Math.ceil(filteredReferences.length / pageSize)) : 1
-	);
+	let totalPages = $derived(paginated ? Math.max(1, Math.ceil(resultCount / pageSize)) : 1);
 	let clampedPage = $derived(Math.min(currentPage, totalPages));
 	let pageStart = $derived(paginated ? (clampedPage - 1) * pageSize : 0);
-	let pageEnd = $derived(
-		paginated
-			? Math.min(pageStart + pageSize, filteredReferences.length)
-			: filteredReferences.length
+	let pageEnd = $derived(paginated ? Math.min(pageStart + pageSize, resultCount) : resultCount);
+
+	/** The view asks for works the page does not hold yet: anything but the
+	 *  opening one, reached through a shared link or a very quick click. */
+	let awaitingIndex = $derived(
+		!index &&
+			(filters.activeCount > 0 ||
+				filters.selectedSort !== 'newest' ||
+				pageSize !== DEFAULT_PAGE_SIZE ||
+				clampedPage > 1)
 	);
-	let pagedReferences = $derived(
-		paginated ? filteredReferences.slice(pageStart, pageEnd) : filteredReferences
-	);
+	let pagedReferences = $derived.by(() => {
+		if (awaitingIndex) return [];
+		return paginated ? filteredReferences.slice(pageStart, pageEnd) : filteredReferences;
+	});
 
 	function goToPage(p: number) {
 		const target = Math.max(1, Math.min(totalPages, p));
@@ -226,7 +271,7 @@
 		// own state; reading them back could undo a keystroke typed meanwhile.
 		if (navigation.shallow) return;
 		const params = page.url.searchParams;
-		filters.readFrom(new URLSearchParams(params.toString()));
+		filters.readFrom(new URLSearchParams(params.toString()), data.tagAliases);
 		const size = params.get('per');
 		pageSize = DEFAULT_PAGE_SIZE;
 		// `?per=` is empty, not 0 ("All"): Number('') would read it as 0.
@@ -302,7 +347,7 @@
 <PageHero
 	eyebrow="Resources"
 	title="References"
-	lede="A curated bibliography of works at the intersection of Digital Humanities, Artificial Intelligence and African Studies, compiled to inform the workshop's discussions and position paper."
+	lede="A curated bibliography of works at the intersection of Digital Humanities, Artificial Intelligence and African Studies, begun for the workshop and its position paper and extended since."
 	width="wide"
 	size="compact"
 />
@@ -344,8 +389,9 @@
 				aria-label="Filters"
 			>
 				<ReferenceFacets
-					{references}
+					{facets}
 					{filters}
+					allKeywordsLoaded={index !== null}
 					fillHeight
 					showCloseButton
 					onclose={closeMobileFilters}
@@ -365,11 +411,13 @@
 						<!-- A polite status, as the keyword hint in the facets panel is: the
 						     count is how a screen-reader user learns what a filter did. -->
 						<p class="text-body-sm" role="status" aria-atomic="true">
-							{#if paginated && filteredReferences.length > pageSize}
+							{#if awaitingIndex}
+								{indexFailed ? 'The full list is not available yet' : 'Loading references…'}
+							{:else if paginated && resultCount > pageSize}
 								Showing <span class="results-toolbar__figure">{pageStart + 1}–{pageEnd}</span>
-								of <span class="results-toolbar__figure">{filteredReferences.length}</span> references
+								of <span class="results-toolbar__figure">{resultCount}</span> references
 							{:else}
-								Showing <span class="results-toolbar__figure">{filteredReferences.length}</span>
+								Showing <span class="results-toolbar__figure">{resultCount}</span>
 								references
 							{/if}
 						</p>
@@ -390,7 +438,7 @@
 								{/each}
 							</div>
 							<ExportReferences
-								count={filteredReferences.length}
+								count={resultCount}
 								getRecords={getExportRecords}
 								filename="dh-ai-african-studies-references"
 							/>
@@ -415,11 +463,37 @@
 						</div>
 					{/if}
 
+					{#if indexFailed}
+						<div class="index-failed" role="alert">
+							<p class="text-body-sm">
+								The full bibliography could not be loaded, so search, filters and further pages are
+								not available. Check your connection and try again.
+							</p>
+							<Button color="light" size="sm" onclick={loadIndex}>Try again</Button>
+						</div>
+					{/if}
+
+					<noscript>
+						<p class="text-body-sm prose-measure">
+							Without JavaScript, this page lists the {data.newest.length} most recent of {data.total}
+							works.
+							<a
+								href={resolveAppPath('/references/bibliography.bib')}
+								class="link-secondary"
+								download
+							>
+								Download the whole bibliography (BibTeX)
+							</a>.
+						</p>
+					</noscript>
+
 					<!-- `stack-lg`, not `stack-md`: the interval between two records has to
 					     beat the 24px inside one, or twenty cards read as a single block. -->
 					<!-- Focusable (not tabbable) so a page turn can move focus here. -->
 					<div
 						class="stack-lg"
+						class:is-loading={awaitingIndex}
+						aria-busy={awaitingIndex && !indexFailed}
 						role="region"
 						aria-labelledby="reference-results-heading"
 						tabindex="-1"
@@ -440,14 +514,14 @@
 							</div>
 						{/each}
 
-						{#if filteredReferences.length === 0}
+						{#if index && filteredReferences.length === 0}
 							<div class="empty-state">
 								<div class="empty-state__icon">
 									<SearchOutline class="size-icon-md" />
 								</div>
 								<h3 class="body-text-strong text-lg font-medium">No references match</h3>
 								<p class="body-text-muted mx-auto max-w-xs text-sm">
-									Adjust the search or filters, or clear them to see all {references.length} references.
+									Adjust the search or filters, or clear them to see all {data.total} references.
 								</p>
 								<Button color="primary" outline size="sm" onclick={resetFilters}>
 									Clear all filters
@@ -456,7 +530,7 @@
 						{/if}
 					</div>
 
-					{#if paginated && totalPages > 1}
+					{#if paginated && totalPages > 1 && (index || filters.activeCount === 0)}
 						<Pagination
 							currentPage={clampedPage}
 							{totalPages}
@@ -594,6 +668,23 @@
 	.reference-result {
 		content-visibility: auto;
 		contain-intrinsic-size: auto 22rem;
+	}
+
+	/* Holds the results' place while the index is on its way, so the footer does
+	   not jump up under a shared link and back down. */
+	.is-loading {
+		min-height: 60vh;
+	}
+
+	.index-failed {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-sm);
+		padding: var(--space-md);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-card);
 	}
 
 	.active-filters {

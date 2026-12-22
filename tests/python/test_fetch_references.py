@@ -253,6 +253,19 @@ class ReferenceRefreshTests(unittest.TestCase):
         self.assertEqual(self.sleep.call_args_list, [mock.call(1), mock.call(2), mock.call(4)])
         self.assert_preserved()
 
+    def test_keyword_variants_are_reported_with_their_counts(self):
+        references = [{'tags': ['generative AI', 'low-resource']}, {'tags': ['generative AI']},
+                      {'tags': ['generative ai', 'low resource', 'Swahili']}, {}]
+        self.assertEqual(refresh.keyword_variants(references), [
+            [('generative AI', 2), ('generative ai', 1)],
+            [('low resource', 1), ('low-resource', 1)],
+        ])
+        with contextlib.redirect_stdout(io.StringIO()) as stdout:
+            refresh.report_keyword_variants(references)
+            refresh.report_keyword_variants([{'tags': ['Swahili']}])
+        self.assertIn('generative AI (2) / generative ai (1)', stdout.getvalue())
+        self.assertNotIn('Swahili', stdout.getvalue())
+
     def test_cli_failure_is_nonzero_without_replacing_output(self):
         with mock.patch.object(refresh, 'load_config', side_effect=refresh.RefreshError('missing key')):
             with contextlib.redirect_stderr(io.StringIO()) as stderr:

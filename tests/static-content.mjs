@@ -20,4 +20,21 @@ for (const [route, expected] of [
 		assert.ok(text.includes(phrase), `${route}: missing prerendered content: ${phrase}`);
 	}
 }
-console.log('Programme, directory and paper content are present before hydration.');
+
+// The references page prerenders its first 20 works; the index it fetches and
+// the .bib a visitor without JavaScript downloads must each hold all of them.
+const records = JSON.parse(await readFile('src/lib/data/references.json', 'utf8'));
+const index = JSON.parse(await readFile('build/references/index.json', 'utf8'));
+assert.equal(index.length, records.length, 'references/index.json: incomplete');
+const bibliography = await readFile('build/references/bibliography.bib', 'utf8');
+assert.equal(
+	bibliography.match(/^@\w+\{/gm)?.length,
+	records.length,
+	'references/bibliography.bib: incomplete'
+);
+const referencesPage = await readFile('build/references.html', 'utf8');
+assert.ok(
+	referencesPage.includes('/references/bibliography.bib'),
+	'references: no link to the complete bibliography'
+);
+console.log('Programme, directory, paper and bibliography are present before hydration.');

@@ -91,3 +91,59 @@ test('turning a page keeps the clicked button and moves focus to the results', a
 	expect(await pageFive!.textContent()).toContain('5');
 	await expect(page.getByRole('region', { name: 'Results' })).toBeFocused();
 });
+
+test('works without a language have a filter of their own', async ({ page }) => {
+	await page.goto(sitePath('/references?lang=unspecified'));
+	await expect(page.locator('.filter-chip').first()).toContainText('Not specified');
+	const expected = records.filter((record) => !('language' in record && record.language)).length;
+	expect(expected).toBeGreaterThan(0);
+	await expect(page.getByRole('status').filter({ hasText: 'Showing' })).toContainText(
+		new RegExp(`(of|Showing) ${expected}\\b`)
+	);
+});
+
+test('a link to a merged keyword spelling shows the works of both', async ({ page }) => {
+	const spellings = ['generative AI', 'generative ai'];
+	const expected = records.filter((record) =>
+		record.tags.some((tag) => spellings.includes(tag))
+	).length;
+	for (const spelling of spellings) {
+		await page.goto(sitePath(`/references?tag=${encodeURIComponent(spelling)}`));
+		await expect(page.locator('.filter-chip')).toHaveCount(1);
+		await expect(page.getByRole('status').filter({ hasText: 'Showing' })).toContainText(
+			new RegExp(`(of|Showing) ${expected}\\b`)
+		);
+	}
+});
+
+test('a failed index keeps the first works readable and can be retried', async ({ page }) => {
+	let requests = 0;
+	await page.route('**/references/index.json', async (route) => {
+		requests++;
+		if (requests === 1) await route.abort();
+		else await route.continue();
+	});
+	await page.goto(sitePath('/references'));
+	const retry = page.getByRole('button', { name: 'Try again' });
+	await expect(retry).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Results' }).getByRole('article')).toHaveCount(20);
+	await retry.click();
+	await expect(retry).toHaveCount(0);
+	await page.getByRole('button', { name: 'Page 2', exact: true }).click();
+	await expect(page).toHaveURL(/[?&]page=2$/);
+	expect(requests).toBe(2);
+});
+
+test.describe('without JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+	test('the whole bibliography can still be downloaded', async ({ page, request }) => {
+		await page.goto(sitePath('/references'));
+		const link = page.locator('a[href$="/references/bibliography.bib"]').first();
+		await expect(link).toBeVisible();
+		const response = await request.get(
+			(await link.getAttribute('href'))!.replace(/^\.\//, sitePath('/'))
+		);
+		expect(response.ok()).toBe(true);
+		expect((await response.text()).match(/^@\w+\{/gm)).toHaveLength(records.length);
+	});
+});

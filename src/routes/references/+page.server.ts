@@ -1,18 +1,18 @@
 import type { PageServerLoad } from './$types';
-import type { CslReference } from '#lib/types/csl';
-import referencesData from '#lib/data/references.json';
-import { stripReadingStatusTags } from '#lib/utils/references';
+import { references, tagAliases } from '#lib/server/references';
+import { DEFAULT_PAGE_SIZE, sortReferences, summariseFacets } from '#lib/utils/references';
 import { toReferenceListItem } from '#lib/utils/reference-index';
 
 /**
- * The full bibliography is over 500 KB of JSON, half of it abstracts the collapsed
- * list only ever clamps to three lines. This load runs at prerender time, so
- * the page ships a lean index instead of bundling the whole file; the complete
- * records stay in the prerendered /references/data.json and are fetched once,
- * on the first abstract expansion or export.
+ * Only what the first paint shows: the newest works and the facets with their
+ * most-used keywords. The page used to inline the index of every work, close
+ * to 400 KB of HTML that grew with each discovery run to display twenty cards;
+ * the rest now arrives from /references/index.json once the page is up.
  */
 export const load: PageServerLoad = () => ({
-	referenceIndex: stripReadingStatusTags(referencesData as unknown as CslReference[]).map(
-		toReferenceListItem
-	)
+	total: references.length,
+	newest: sortReferences(references, 'newest').slice(0, DEFAULT_PAGE_SIZE).map(toReferenceListItem),
+	facets: summariseFacets(references, 16),
+	/** Spellings merged into another, so older shared links keep working. */
+	tagAliases
 });

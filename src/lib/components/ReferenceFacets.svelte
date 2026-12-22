@@ -2,17 +2,14 @@
 	import { Label, Checkbox, Select, Accordion, AccordionItem } from 'flowbite-svelte';
 	import { FilterOutline, SearchOutline, CloseOutline } from 'flowbite-svelte-icons';
 	import { formatType, formatLanguage } from '#lib/utils/formatters';
-	import { getCslYear } from '#lib/utils/citation-export';
 	import { foldForSearch } from '#lib/utils/text';
 	import { SORT_OPTIONS, type ReferenceFilterState } from '#lib/utils/reference-filters.svelte';
-	import type { CslReference } from '#lib/types/csl';
-
-	/* Structural: the facets only read classification fields, so both the full
-	 * CSL records and the lean list index satisfy this. */
-	type FacetSource = Pick<CslReference, 'type' | 'issued' | 'tags' | 'language'>;
+	import type { ReferenceFacetSummary } from '#lib/utils/references';
 
 	interface Props {
-		references: FacetSource[];
+		facets: ReferenceFacetSummary;
+		/** False until the full index has loaded: only the most-used keywords are known. */
+		allKeywordsLoaded?: boolean;
 		/** Shared with the page, which owns it and mirrors it into the URL. */
 		filters: ReferenceFilterState;
 		/**
@@ -27,8 +24,9 @@
 	}
 
 	let {
-		references,
+		facets,
 		filters,
+		allKeywordsLoaded = true,
 		fillHeight = false,
 		showCloseButton = false,
 		onclose
@@ -37,34 +35,12 @@
 	// Keyword search filter
 	let keywordSearch = $state('');
 
-	let availableTypes = $derived.by(() => {
-		const types = new Set(references.map((r) => r.type).filter(Boolean));
-		return Array.from(types).sort((a, b) => formatType(a).localeCompare(formatType(b)));
-	});
-
-	let availableYears = $derived.by(() => {
-		const years = new Set(
-			references.map((r) => getCslYear(r.issued)).filter((y): y is string => y !== null)
-		);
-		return Array.from(years).sort().reverse();
-	});
-
-	let availableLanguages = $derived.by(() => {
-		const languages = new Set(
-			references.map((r) => r.language).filter((l): l is string => Boolean(l))
-		);
-		return Array.from(languages).sort();
-	});
-
-	let tagCounts = $derived.by(() => {
-		const counts: Record<string, number> = Object.create(null) as Record<string, number>;
-		references.forEach((r) => {
-			if (r.tags && Array.isArray(r.tags)) {
-				r.tags.forEach((tag) => (counts[tag] = (counts[tag] ?? 0) + 1));
-			}
-		});
-		return counts;
-	});
+	let availableTypes = $derived(
+		[...facets.types].sort((a, b) => formatType(a).localeCompare(formatType(b)))
+	);
+	let availableYears = $derived(facets.years);
+	let availableLanguages = $derived(facets.languages);
+	let tagCounts = $derived(facets.tagCounts);
 
 	let availableTags = $derived(
 		Object.keys(tagCounts).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
@@ -89,7 +65,7 @@
 	);
 
 	/**
-	 * A checkbox for every one of the 944 keywords created a very large hidden
+	 * A checkbox for every keyword (over a thousand) created a very large hidden
 	 * DOM tree on every route visit. Keep chosen keywords visible, then offer a
 	 * bounded useful starting set or a bounded type-ahead result set instead.
 	 */
@@ -237,9 +213,11 @@
 									<span class="text-muted-ink truncate text-xs">{tag}</span>
 								</Checkbox>
 							{:else}
-								<p class="text-subtle-ink py-1 text-xs italic">
-									No keywords match "{keywordSearch.trim()}"
-								</p>
+								{#if allKeywordsLoaded}
+									<p class="text-subtle-ink py-1 text-xs italic">
+										No keywords match "{keywordSearch.trim()}"
+									</p>
+								{/if}
 							{/each}
 						</div>
 						<p class="text-subtle-ink text-xs" aria-live="polite">
@@ -252,6 +230,8 @@
 										Showing all {matchingTags.length} matching
 										{matchingTags.length === 1 ? 'keyword' : 'keywords'}.
 									{/if}
+								{:else if !allKeywordsLoaded}
+									Loading the other keywords…
 								{:else}
 									No additional keywords match this search.
 								{/if}
@@ -259,9 +239,9 @@
 								{#if filters.selectedTags.length > 0}
 									Showing {visibleTags.length} selected and frequently used keywords.
 								{:else}
-									Showing the {Math.min(DEFAULT_TAG_LIMIT, availableTags.length)} most-used keywords.
+									Showing the {Math.min(DEFAULT_TAG_LIMIT, facets.tagTotal)} most-used keywords.
 								{/if}
-								Search all {availableTags.length} keywords to find another.
+								Search all {facets.tagTotal} keywords to find another.
 							{/if}
 						</p>
 					</div>
