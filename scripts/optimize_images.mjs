@@ -103,6 +103,21 @@ export async function optimizeImages({ root = ROOT, adoptExisting = false, offli
 			counts[status]++;
 		}
 	}
+	// Avatar thumbnails come from the published portrait, so they follow the loop
+	// above, which may just have written a new one.
+	for (const file of listImages(join(root, 'static/images/participants'))) {
+		const slug = basename(file, extname(file));
+		const status = await optimizeAsset({
+			root,
+			manifest,
+			key: `participant-thumbs/${slug}`,
+			input: `static/images/participants/${file}`,
+			outputs: [`static/images/participants/thumbs/${slug}.webp`],
+			settings: SETTINGS.participantThumbs,
+			keepInput: true
+		});
+		counts[status]++;
+	}
 	for (const { file, slug } of LOGO_SOURCES) {
 		const source = `static/images/logo/${file}`;
 		if (!existsSync(join(root, source))) continue;

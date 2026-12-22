@@ -4,6 +4,7 @@
 	import type * as Leaflet from 'leaflet';
 	import type { Map as MaplibreMap } from 'maplibre-gl';
 	import { useDarkMode } from '#lib/utils/dark-mode.svelte';
+	import { whenVisibleAndIdle } from '#lib/utils/when-visible';
 	import 'leaflet/dist/leaflet.css';
 
 	interface Props {
@@ -35,6 +36,10 @@
 	let mapFailed = $state(false);
 	let tilesUnavailable = $state(false);
 	let attempt = $state(0);
+	/** Leaflet and MapLibre are ~330 KB compressed and WebGL start-up blocks the
+	 *  main thread, so they wait until the map is near the viewport and the
+	 *  browser has finished with the page itself. */
+	let wanted = $state(false);
 	let styleTimeout: ReturnType<typeof setTimeout> | undefined;
 
 	function failMap() {
@@ -96,10 +101,16 @@
 		return groups;
 	});
 
-	// Initialize map
 	$effect(() => {
-		// Dynamically import Leaflet only on client side
-		if (typeof window === 'undefined') return;
+		if (!mapContainer || untrack(() => wanted)) return;
+		return whenVisibleAndIdle(mapContainer, () => {
+			wanted = true;
+		});
+	});
+
+	// Initialize map (dynamic imports: client side only, and only once wanted)
+	$effect(() => {
+		if (!wanted) return;
 
 		// Snapshot reactive values synchronously so the effect tracks them
 		const groups = markerGroups;

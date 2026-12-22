@@ -15,6 +15,7 @@
 	import SearchFilter from '#lib/components/SearchFilter.svelte';
 	import UrlTabs from '#lib/components/UrlTabs.svelte';
 	import { resolveAssetPath } from '#lib/utils/paths';
+	import { portraitThumbnail } from '#lib/utils/portraits';
 	import { foldForSearch } from '#lib/utils/text';
 
 	let searchQuery = $state('');
@@ -50,10 +51,10 @@
 		{ id: 'groups', label: 'By Thematic Group', icon: UsersGroupSolid }
 	];
 
-	// Photo paths resolved once, for the directory, the groups and the map alike
+	// Avatar-sized photo paths resolved once, for the directory, the groups and the map alike
 	const baseParticipants = attendees.map((participant) => ({
 		...participant,
-		photoUrl: resolveAssetPath(participant.photoUrl)
+		photoUrl: resolveAssetPath(portraitThumbnail(participant.photoUrl))
 	}));
 	const totalParticipants = baseParticipants.length;
 	const totalCountries = new Set(baseParticipants.map((participant) => participant.country)).size;
@@ -137,6 +138,7 @@
 	eyebrow="Who was there"
 	title="Participants"
 	lede="The {totalParticipants} researchers from {totalCountries} countries who took part in this scoping workshop."
+	width="wide"
 	size="compact"
 />
 
@@ -144,9 +146,11 @@
      to sit below roughly ten screens of cards. -->
 <section class="participants-map band-bleed" aria-label="Global distribution of participants">
 	<ParticipantsMap participants={mapParticipants} onselectlocation={filterByLocation} />
-	<p class="participants-map__hint text-caption padding-inline-section content-width-wide">
-		Select a pin to filter the directory below by institution.
-	</p>
+	<div class="padding-inline-section">
+		<p class="participants-map__hint text-caption content-width-wide">
+			Select a pin to filter the directory below by institution.
+		</p>
+	</div>
 </section>
 
 <section class="band-tight padding-inline-section" data-scroll-target bind:this={directoryEl}>

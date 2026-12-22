@@ -173,3 +173,25 @@ test('a pin keeps the directory search and leaves a clean URL', async ({ page })
 	await expect(page).toHaveURL(new RegExp(`${sitePath('/participants')}$`));
 	await expect(page.getByRole('status').filter({ hasText: 'of' })).toContainText('participants');
 });
+
+test('the map libraries load only once the map is near the viewport', async ({ page }) => {
+	// A short window keeps the map well below the fold.
+	await page.setViewportSize({ width: 900, height: 90 });
+	const styles: string[] = [];
+	await page.route('https://tiles.openfreemap.org/styles/*', async (route) => {
+		styles.push(route.request().url());
+		await route.fulfill({ json: { version: 8, sources: {}, layers: [] } });
+	});
+	await page.goto(sitePath('/participants'));
+	const map = page.locator('.map-canvas');
+	const top = await map.evaluate((element) => element.getBoundingClientRect().top);
+	expect(top, 'the map must start out of range for this test to mean anything').toBeGreaterThan(
+		290
+	);
+	await page.waitForLoadState('networkidle');
+	expect(styles).toEqual([]);
+	await expect(page.locator('.custom-map-marker')).toHaveCount(0);
+	await map.scrollIntoViewIfNeeded();
+	await expect(page.locator('.custom-map-marker').first()).toBeAttached();
+	await expect.poll(() => styles.length).toBeGreaterThan(0);
+});
