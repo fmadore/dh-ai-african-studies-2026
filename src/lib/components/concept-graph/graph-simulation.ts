@@ -72,6 +72,10 @@ export async function createGraphSimulation(
 	const { data, getNodeRadius } = options;
 	const { width, height } = options.getSize();
 	let reducedMotion = options.reducedMotion ?? false;
+	// With equal pulls the layout settles into a disc, which filled 40% of a wide
+	// stage and pushed the opening zoom down to 0.57. Pulling harder along the
+	// shorter side shapes it like the stage instead (95% and about 1.0).
+	const aspect = Math.max(0.5, Math.min(2.2, width / height || 1));
 
 	const nodes: ConceptNode[] = data.nodes.map((n) => ({ ...n }));
 	const edges: ConceptEdge[] = data.edges.map((e) => ({ ...e }));
@@ -98,8 +102,8 @@ export async function createGraphSimulation(
 				.radius((d) => getNodeRadius(d.degree) + 12)
 				.strength(0.8)
 		)
-		.force('x', d3Force.forceX(width / 2).strength(0.02))
-		.force('y', d3Force.forceY(height / 2).strength(0.02));
+		.force('x', d3Force.forceX(width / 2).strength(0.02 / aspect ** 2))
+		.force('y', d3Force.forceY(height / 2).strength(0.1 * aspect ** 2.6));
 
 	// A tick only moves nodes; it never changes which nodes or edges exist.
 	simulation.on('tick', options.onTick);

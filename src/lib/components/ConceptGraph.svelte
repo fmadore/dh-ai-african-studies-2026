@@ -12,15 +12,16 @@
 		getNodeRadius,
 		LABEL_COLOR
 	} from './concept-graph/graph-config';
-	import { Spinner } from 'flowbite-svelte';
-	import GraphSearch from './concept-graph/GraphSearch.svelte';
+	import './concept-graph/graph-stage.css';
+	import GraphToolbar from './concept-graph/GraphToolbar.svelte';
+	import GraphStageStatus from './concept-graph/GraphStageStatus.svelte';
 	import GraphDetailPanel from './concept-graph/GraphDetailPanel.svelte';
-	import GraphFilters from './concept-graph/GraphFilters.svelte';
 	import GraphTextView from './concept-graph/GraphTextView.svelte';
 	import GraphControls from './concept-graph/GraphControls.svelte';
 	import GraphTooltip from './concept-graph/GraphTooltip.svelte';
 	import GraphSelectionPill from './concept-graph/GraphSelectionPill.svelte';
 	import { GraphFullscreen } from './concept-graph/graph-fullscreen.svelte';
+	import { GraphTooltipPosition } from './concept-graph/graph-tooltip.svelte';
 	import { fitGraphView, viewAfterResize } from './concept-graph/graph-viewport';
 	import { nextGraphNode, type GraphNavigationKey } from './concept-graph/graph-navigation';
 	import {
@@ -67,12 +68,7 @@
 	let prefersReducedMotion = $state(false);
 	let focusedNodeId = $state<string | null>(null);
 
-	// --- Tooltip state ---
-	let tooltipX = $state(0);
-	let tooltipY = $state(0);
-	// Read once per hovered node rather than on every pointermove; dropped
-	// when the stage resizes or anything scrolls.
-	let stageRect: DOMRect | null = null;
+	const tooltip = new GraphTooltipPosition(() => stageEl);
 
 	// The renderer owns DOM writes and the non-reactive view transform, keeping
 	// high-frequency D3 ticks out of Svelte's reactive graph.
@@ -231,25 +227,10 @@
 		}
 	}
 
-	// --- Tooltip positioning ---
 	function onNodePointerEnter(node: ConceptNode) {
 		hoveredNode = node;
-		stageRect = stageEl?.getBoundingClientRect() ?? null;
+		tooltip.begin();
 	}
-
-	function onNodePointerMove(event: PointerEvent) {
-		stageRect ??= stageEl?.getBoundingClientRect() ?? null;
-		if (!stageRect) return;
-		tooltipX = event.clientX - stageRect.left;
-		tooltipY = event.clientY - stageRect.top;
-	}
-
-	$effect(() => {
-		const invalidate = () => (stageRect = null);
-		// Capture: a scroll inside any ancestor (the expanded stage scrolls) moves it too
-		window.addEventListener('scroll', invalidate, { capture: true, passive: true });
-		return () => window.removeEventListener('scroll', invalidate, { capture: true });
-	});
 
 	// --- Responsive sizing ---
 	$effect(() => {
@@ -266,7 +247,7 @@
 						? Math.max(240, Math.min(w * 0.65, window.innerHeight * 0.55))
 						: Math.max(400, Math.min(w * 0.65, 700));
 				}
-				stageRect = null;
+				tooltip.invalidate();
 				// Only an untouched fit-all view follows the stage. In fullscreen the
 				// stage is `flex: 1`, so opening the detail panel shrinks it; refitting
 				// unconditionally threw away the user's zoom and cut zoomToNode's
@@ -435,9 +416,7 @@
 	function onNodeFocus(node: ConceptNode) {
 		focusedNodeId = node.id;
 		hoveredNode = node;
-		// Position the tooltip at the node itself (no pointer coords on focus)
-		tooltipX = (node.x ?? 0) * view.k + view.x;
-		tooltipY = (node.y ?? 0) * view.k + view.y;
+		tooltip.anchorTo(node, view);
 	}
 
 	function focusGraphNode(node: ConceptNode) {
@@ -503,39 +482,25 @@
 	data-viewport-overlay={fullscreen.expanded ? '' : undefined}
 	bind:this={containerEl}
 >
-	<!-- Toolbar: stats + search + group filters -->
-	<div class="graph-toolbar">
-		<GraphFilters
-			groups={ALL_GROUPS}
-			{activeGroups}
-			filteredNodeCount={displayCounts.filtered}
-			totalNodeCount={displayCounts.total}
-			filteredEdgeCount={displayCounts.edges}
-			ontoggle={toggleGroup}
-			onactivateall={activateAllGroups}
-		/>
-		<GraphSearch nodes={filteredNodes} onselect={zoomToNode} />
-	</div>
+	<GraphToolbar
+		groups={ALL_GROUPS}
+		{activeGroups}
+		filteredNodeCount={displayCounts.filtered}
+		totalNodeCount={displayCounts.total}
+		filteredEdgeCount={displayCounts.edges}
+		ontoggle={toggleGroup}
+		onactivateall={activateAllGroups}
+		nodes={filteredNodes}
+		onselect={zoomToNode}
+	/>
 
 	<!-- Graph canvas -->
 	<div class="graph-canvas card-surface" bind:this={stageEl}>
 		<p id={graphInstructionsId} class="sr-only">
 			Use the arrow keys to move between concepts. Press Enter or Space to show a concept's details.
 		</p>
-		{#if graphFailed}
-			<div class="loading-overlay graph-error" role="status">
-				<p>The interactive graph could not be loaded.</p>
-				<p>All concepts and connections are available in the text directory below.</p>
-				<!-- A new document clears failed module imports retained by some browsers. -->
-				<button class="graph-retry" onclick={() => window.location.reload()}>
-					Reload page and retry
-				</button>
-			</div>
-		{:else if !simulationReady}
-			<div class="loading-overlay">
-				<Spinner size="8" color="teal" />
-				<p class="body-text-muted">Building concept network...</p>
-			</div>
+		{#if graphFailed || !simulationReady}
+			<GraphStageStatus failed={graphFailed} />
 		{/if}
 
 		<!-- Edges: purely decorative, so they are rasterised rather than kept as
@@ -569,7 +534,7 @@
 						aria-pressed={selectedNode?.id === node.id}
 						data-node-id={node.id}
 						onpointerenter={() => onNodePointerEnter(node)}
-						onpointermove={onNodePointerMove}
+						onpointermove={tooltip.followPointer}
 						onpointerleave={() => {
 							if (hoveredNode?.id === node.id) hoveredNode = null;
 						}}
@@ -608,7 +573,7 @@
 
 				<!-- Labels (separate top layer, always rendered above all nodes).
 				     All of them stay in the DOM and are shown or hidden by render(),
-				     so zooming past a threshold no longer creates ~100 text nodes. -->
+				     so zooming in no longer creates ~100 text nodes. -->
 				{#each filteredNodes as node (node.id)}
 					<text
 						text-anchor="middle"
@@ -650,8 +615,8 @@
 		{#if hoveredNode && !draggedNode && !(asSheet && selectedNode)}
 			<GraphTooltip
 				node={hoveredNode}
-				x={tooltipX}
-				y={tooltipY}
+				x={tooltip.x}
+				y={tooltip.y}
 				boundsWidth={containerWidth}
 				boundsHeight={containerHeight}
 			/>
@@ -672,105 +637,6 @@
 </div>
 
 <style>
-	/* The graph carries its own dark stage rather than borrowing the page's
-	 * surfaces. Two reasons:
-	 *
-	 * 1. It is always painted on ink — inside `.band-ink` on /concepts, and
-	 *    standalone on /concepts/embed. Reading the *page* theme meant that in
-	 *    light mode the light palette landed on a near-black band: labels at
-	 *    1.05:1, edges at 1.39:1.
-	 * 2. `.band-ink` redefines --bg-raised to rgba(255,255,255,0.05), so every
-	 *    piece of chrome built on it — tooltip, controls, selection pill, search
-	 *    field and its results, filter chips, detail panel — was 95%
-	 *    transparent, with nodes and edges showing straight through.
-	 *
-	 * Declaring the on-ink token set here makes the graph self-contained, so it
-	 * looks the same in both themes, on both routes, and in fullscreen. */
-	.concept-graph-wrapper {
-		/* Fixed, not mixed from --surface-ink: that token is #1c1917 in light mode
-		 * but pure black in dark, and an oklab mix off black barely moves (11%
-		 * white gave #040404), leaving the tooltip indistinguishable from the
-		 * stage. Explicit steps keep the stage identical in both themes. Warm
-		 * darks, to sit with the site's stone ramp rather than against it. */
-		--graph-ink: #171514;
-		--graph-surface: #201d1b;
-		--graph-raised: #2c2926;
-		--graph-sunken: #1a1817;
-
-		--bg-page: var(--graph-ink);
-		--bg-raised: var(--graph-raised);
-		--bg-sunken: var(--graph-sunken);
-		--bg-overlay: #3a3633;
-		/* `.card-surface` paints with --surface-2, which `.band-ink` also sets to
-		 * 5% white. The mobile detail sheet overlays the graph, so it showed the
-		 * nodes and labels straight through its text. */
-		--surface-2: var(--graph-surface);
-
-		--text-primary: var(--color-gray-50);
-		--text-secondary: var(--color-gray-200);
-		--text-muted: var(--color-gray-300);
-		--text-subtle: var(--color-gray-400);
-		--text-accent: var(--color-secondary-300);
-		--text-link: var(--color-secondary-300);
-		--text-link-hover: var(--color-secondary-200);
-
-		--border-subtle: rgba(255, 255, 255, 0.1);
-		--border-default: rgba(255, 255, 255, 0.18);
-		--border-strong: rgba(255, 255, 255, 0.3);
-		--accent: var(--color-secondary-400);
-
-		color: var(--text-primary);
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-		width: 100%;
-	}
-
-	/* Toolbar: stats + search on one row, filters below */
-	.graph-toolbar {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: var(--space-xs);
-		align-items: center;
-	}
-
-	.graph-toolbar :global(.stats-bar) {
-		grid-column: 1;
-		grid-row: 1;
-		justify-content: flex-start;
-	}
-
-	.graph-toolbar :global(.search-bar) {
-		grid-column: 2;
-		grid-row: 1;
-	}
-
-	.graph-toolbar :global(.group-filters) {
-		grid-column: 1 / -1;
-		grid-row: 2;
-	}
-
-	@media (max-width: 640px) {
-		.graph-toolbar {
-			grid-template-columns: 1fr;
-		}
-
-		.graph-toolbar :global(.search-bar) {
-			grid-column: 1;
-			grid-row: 1;
-			max-width: 100%;
-		}
-
-		.graph-toolbar :global(.stats-bar) {
-			grid-row: 2;
-		}
-
-		.graph-toolbar :global(.group-filters) {
-			grid-column: 1;
-			grid-row: 3;
-		}
-	}
-
 	.graph-canvas {
 		position: relative;
 		overflow: hidden;
@@ -824,110 +690,11 @@
 		stroke-width: 3;
 	}
 
-	/* Fullscreen mode. The ink, not --bg-page: the ancestor band stops painting
-	 * once this element is in the top layer, and --bg-page is the *page*
-	 * background, so fullscreen used to swap the dark stage for a near-white
-	 * one in light mode. A class rather than :fullscreen, so the expanded
-	 * fallback below shares every rule. */
-	.concept-graph-wrapper.is-fullscreen {
-		background: var(--graph-ink);
-		padding: var(--space-md);
-		display: flex;
-		flex-direction: column;
-		overflow-y: auto;
-	}
-
-	.concept-graph-wrapper:fullscreen::backdrop {
-		background: var(--graph-ink);
-	}
-
-	.is-fullscreen .graph-canvas {
-		flex: 1;
-		min-height: 240px;
-	}
-
-	/* Nothing behind the stage to scroll, so every gesture belongs to the graph */
-	.is-fullscreen .graph-svg {
-		width: 100%;
-		height: 100%;
-		touch-action: none;
-	}
-
-	/* Expanded: the Fullscreen API stand-in, fixed over the viewport. */
-	.concept-graph-wrapper.is-expanded {
-		position: fixed;
-		inset: 0;
-		z-index: var(--z-modal);
-		overscroll-behavior: contain;
-	}
-
-	/* <main> is `relative z-10`, a stacking context under the sticky header
-	 * (--z-overlay), so no z-index inside it can clear the header. While the
-	 * stage is expanded, <main> stops being one. */
-	:global(html.concept-graph-expanded) {
-		overflow: hidden;
-	}
-
-	:global(html.concept-graph-expanded #main-content) {
-		z-index: auto;
-	}
-
-	/* On a phone the toolbar wraps to nearly half the screen, which left the
-	 * fullscreen graph 240px tall. Fullscreen keeps search and the filters, as
-	 * one swipeable row, and leaves the counts and directory to the page. */
-	@media (max-width: 640px) {
-		.is-fullscreen :global(.stats-bar),
-		.is-fullscreen :global(.graph-text-view) {
-			display: none;
-		}
-
-		.is-fullscreen :global(.group-filters) {
-			flex-wrap: nowrap;
-			justify-content: flex-start;
-			overflow-x: auto;
-			scrollbar-width: none;
-			margin-inline: calc(var(--space-md) * -1);
-			padding-inline: var(--space-md);
-		}
-
-		.is-fullscreen :global(.filter-btn) {
-			flex-shrink: 0;
-			white-space: nowrap;
-		}
-	}
-
-	.loading-overlay {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-sm);
-		z-index: 2;
-	}
-
-	.graph-error {
-		padding: var(--space-lg);
-		text-align: center;
-		background: var(--graph-surface);
-	}
-
-	.graph-retry {
-		min-height: 2.75rem;
-		padding: var(--space-xs) var(--space-md);
-		border: 1px solid var(--border-strong);
-		border-radius: var(--radius-control);
-		background: var(--graph-raised);
-		color: var(--text-primary);
-		cursor: pointer;
-	}
-
 	.interaction-hint {
 		position: absolute;
+		/* In the corner the oval layout leaves empty: centred, it covered a concept */
 		bottom: var(--space-sm);
-		left: 50%;
-		transform: translateX(-50%);
+		left: var(--space-sm);
 		font-size: var(--text-xs);
 		background: var(--bg-raised);
 		color: var(--text-muted);

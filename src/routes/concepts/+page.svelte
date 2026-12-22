@@ -28,7 +28,7 @@
 	let steps = $derived([
 		{
 			title: 'Reading & annotation',
-			body: 'Every reference in the bibliography was read and annotated in an Obsidian vault, capturing key themes as interlinked concept notes.'
+			body: 'References in the bibliography were read and annotated in an Obsidian vault, capturing key themes as interlinked concept notes. Works added since the map was built are not in it.'
 		},
 		{
 			title: 'Seed concepts',
@@ -71,7 +71,7 @@
 <PageHero
 	eyebrow="Resources"
 	title="Concept Map"
-	lede="An interactive network of the ideas behind the workshop, extracted from reading notes on its bibliography."
+	lede="An interactive network of the ideas behind the workshop, extracted from reading notes on its bibliography. A snapshot of the bibliography as it stood on {data.builtOn}."
 	width="wide"
 	size="compact"
 >
@@ -92,7 +92,7 @@
 	<div class="graph-stage__inner">
 		<ConceptGraph data={graph} />
 	</div>
-	<p class="graph-stage__hint content-width-wide padding-inline-section">
+	<p class="graph-stage__hint content-width-wide">
 		Select a node to see its connections and to find it in the
 		<a href={referencesHref} class="link-secondary">bibliography</a>.
 	</p>
@@ -129,7 +129,8 @@
 			<a href={referencesHref} class="link-secondary">bibliography</a>.
 		</p>
 		<p class="text-body-sm prose-measure mt-sm">
-			The downloadable snapshot records its export and correction history. The current correction
+			The map was built from the notes on {data.builtOn}, and the bibliography has kept growing
+			since. The downloadable snapshot records its correction history. The current correction
 			removed concepts that did not meet the expansion threshold; it did not re-extract the private
 			reading vault. Connections represent links between notes, not the strength of evidence or
 			agreement in the literature.

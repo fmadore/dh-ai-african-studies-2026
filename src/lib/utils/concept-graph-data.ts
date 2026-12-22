@@ -12,6 +12,13 @@ interface RawConceptGraph {
 }
 
 /**
+ * When the published map was last extracted from the reading vault. Update it
+ * with every new extraction, not when a published snapshot is only repaired:
+ * the page uses it to say which state of the bibliography the map describes.
+ */
+export const conceptGraphBuiltOn = '2026-07-29';
+
+/**
  * Narrows the exported JSON to what the graph actually consumes, so the
  * prerendered page data carries no dead fields.
  */
