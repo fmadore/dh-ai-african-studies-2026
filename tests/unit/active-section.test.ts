@@ -36,7 +36,7 @@ describe('observeActiveSection', () => {
 	it('keeps state across batches and falls back to the last heading above the band', () => {
 		const a = heading('a', 100);
 		const b = heading('b', 900);
-		const seen: string[] = [];
+		const seen: (string | null)[] = [];
 		const stop = observeActiveSection([a, b], (id) => seen.push(id));
 		expect(options.rootMargin).toBe('-20% 0px -70% 0px');
 
@@ -58,10 +58,12 @@ describe('observeActiveSection', () => {
 		expect(disconnect).toHaveBeenCalled();
 	});
 
-	it('reports nothing above the first heading', () => {
-		const seen: string[] = [];
+	// It used to stay silent, so the About menu kept its last entry highlighted
+	// after a jump back to the top of the page.
+	it('reports null above the first heading, so a stale entry is cleared', () => {
+		const seen: (string | null)[] = [];
 		observeActiveSection([heading('a', 600)], (id) => seen.push(id));
 		callback([{ target: heading('x', 0), isIntersecting: false }]);
-		expect(seen).toEqual([]);
+		expect(seen).toEqual([null]);
 	});
 });

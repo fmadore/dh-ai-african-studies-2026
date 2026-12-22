@@ -8,10 +8,14 @@
  * — a short heading has left the band and the next has not reached it — the
  * current section is the last target that starts above the band. Without that
  * fallback, scrolling up out of section B into the tail of A left B marked.
+ *
+ * Above the first target there is no current section, reported as `null` so the
+ * caller can choose what to show; staying silent left the last one marked after
+ * a jump back to the top.
  */
 export function observeActiveSection(
 	targets: HTMLElement[],
-	onChange: (id: string) => void,
+	onChange: (id: string | null) => void,
 	band: { top: number; bottom: number } = { top: 0.2, bottom: 0.7 }
 ): () => void {
 	if (targets.length === 0) return () => {};
@@ -34,7 +38,7 @@ export function observeActiveSection(
 				if (target.getBoundingClientRect().top < bandTop) above = target;
 				else break;
 			}
-			if (above) onChange(above.id);
+			onChange(above?.id ?? null);
 		},
 		{
 			rootMargin: `-${Math.round(band.top * 100)}% 0px -${Math.round(band.bottom * 100)}% 0px`,

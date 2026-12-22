@@ -6,7 +6,7 @@ describe('position-paper citation detection', () => {
 		'## References\n\nSmith, John. 2023. *Earlier*.\n\nSmith, John. 2024. *One*.\n\nSmith, Jane. 2024. *Two*.';
 
 	it('reports ambiguous citations without guessing a bibliography target', () => {
-		const paper = processPaper(`Claim (Smith 2024).\n\n${smithReferences}`, []);
+		const paper = processPaper(`Claim (Smith 2024).\n\n${smithReferences}`);
 		expect(paper.citations).toEqual({
 			linked: 0,
 			issues: [{ text: 'Smith 2024', reason: 'ambiguous' }]
@@ -17,8 +17,7 @@ describe('position-paper citation detection', () => {
 
 	it('reports ambiguity and missing works in a second cited year', () => {
 		const paper = processPaper(
-			`Claim (Smith 2023, 2024). Another (Smith 2023, 2025).\n\n${smithReferences}`,
-			[]
+			`Claim (Smith 2023, 2024). Another (Smith 2023, 2025).\n\n${smithReferences}`
 		);
 		expect(paper.citations).toEqual({
 			linked: 2,
@@ -31,7 +30,7 @@ describe('position-paper citation detection', () => {
 	});
 
 	it('checks every year when the same author has more than two cited works', () => {
-		const paper = processPaper(`Claim (Smith 2023, 2024, 2025).\n\n${smithReferences}`, []);
+		const paper = processPaper(`Claim (Smith 2023, 2024, 2025).\n\n${smithReferences}`);
 		expect(paper.citations).toEqual({
 			linked: 1,
 			issues: [
@@ -44,8 +43,7 @@ describe('position-paper citation detection', () => {
 	it('does not take the author of an ordinary date from the preceding block', () => {
 		for (const separator of ['\n\n', '\n\n- ']) {
 			const paper = processPaper(
-				`Smith studied archives.${separator}The unrelated project (2023) is available.\n\n${smithReferences}`,
-				[]
+				`Smith studied archives.${separator}The unrelated project (2023) is available.\n\n${smithReferences}`
 			);
 			expect(paper.citations).toEqual({ linked: 0, issues: [] });
 		}
@@ -53,16 +51,14 @@ describe('position-paper citation detection', () => {
 
 	it('keeps narrative references across inline emphasis and links within a paragraph', () => {
 		const paper = processPaper(
-			`Smith argues in *Earlier* (2023). [Smith](https://example.org/) (2023) agrees.\n\n${smithReferences}`,
-			[]
+			`Smith argues in *Earlier* (2023). [Smith](https://example.org/) (2023) agrees.\n\n${smithReferences}`
 		);
 		expect(paper.citations).toEqual({ linked: 2, issues: [] });
 	});
 
 	it('links diacritics, compound surnames, and distinct consecutive years', () => {
 		const paper = processPaper(
-			'Claim (Ngué Um 2022; Błoch 2024, 2025).\n\n## References\n\nNgué Um, Emmanuel. 2022. *One*.\n\nBłoch, Agata. 2024. *Two*.\n\nBłoch, Agata. 2025. *Three*.',
-			[]
+			'Claim (Ngué Um 2022; Błoch 2024, 2025).\n\n## References\n\nNgué Um, Emmanuel. 2022. *One*.\n\nBłoch, Agata. 2024. *Two*.\n\nBłoch, Agata. 2025. *Three*.'
 		);
 		expect(paper.citations).toEqual({ linked: 3, issues: [] });
 		expect(paper.html).toContain('href="#bib-ngue-um-2022"');
@@ -71,8 +67,7 @@ describe('position-paper citation detection', () => {
 
 	it('does not report a standalone publication date as a broken citation', () => {
 		const paper = processPaper(
-			'# Paper\n\nThe linked archive project (2025) is available online.\n\n## References\n\nAdebara, Ife. 2025. *A Reference Work*.',
-			[]
+			'# Paper\n\nThe linked archive project (2025) is available online.\n\n## References\n\nAdebara, Ife. 2025. *A Reference Work*.'
 		);
 
 		expect(paper.citations).toEqual({ linked: 0, issues: [] });
@@ -80,8 +75,7 @@ describe('position-paper citation detection', () => {
 
 	it('continues to report explicit author-date citations that cannot be resolved', () => {
 		const paper = processPaper(
-			'# Paper\n\nThe claim remains contested (Missing 2025).\n\n## References\n\nAdebara, Ife. 2025. *A Reference Work*.',
-			[]
+			'# Paper\n\nThe claim remains contested (Missing 2025).\n\n## References\n\nAdebara, Ife. 2025. *A Reference Work*.'
 		);
 
 		expect(paper.citations.issues).toEqual([{ text: 'Missing 2025', reason: 'no-match' }]);
@@ -89,10 +83,7 @@ describe('position-paper citation detection', () => {
 
 	it('links past dotted signal phrases such as "cf." and "e.g.,"', () => {
 		const references = '## References\n\nMadore, Frédérick. 2022. *Title*.';
-		const paper = processPaper(
-			`One (cf. Madore 2022). Two (e.g., Madore 2022).\n\n${references}`,
-			[]
-		);
+		const paper = processPaper(`One (cf. Madore 2022). Two (e.g., Madore 2022).\n\n${references}`);
 		expect(paper.citations).toEqual({ linked: 2, issues: [] });
 		expect(paper.html).not.toMatch(/<a[^>]*>\.\s/);
 		expect(paper.html).toContain('(cf. <a');

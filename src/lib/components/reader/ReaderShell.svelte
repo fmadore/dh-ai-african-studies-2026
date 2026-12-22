@@ -1,10 +1,5 @@
 <script lang="ts">
-	import type {
-		PositionPaperMeta,
-		ProcessedPaper,
-		TocItem,
-		ResolvedReference
-	} from '#lib/reader/types';
+	import type { PositionPaperMeta, ProcessedPaper, TocItem } from '#lib/reader/types';
 	import { readerPrefs } from '#lib/utils/reader-preferences.svelte';
 	import ReaderMasthead from './ReaderMasthead.svelte';
 	import ReaderToolbar from './ReaderToolbar.svelte';
@@ -47,7 +42,6 @@
 			? [...paper.toc, { level: 2, id: 'reader-footnotes-heading', text: 'Notes' }]
 			: paper.toc
 	);
-	let resolvedRefs: Record<string, ResolvedReference> = $derived(paper.resolvedRefs);
 </script>
 
 <ReaderProgressBar target={proseRoot} />
@@ -70,7 +64,7 @@
 				</div>
 
 				<div class="reader-shell__prose-wrap">
-					<ReaderProse html={paper.html} {resolvedRefs} onRootMount={(el) => (proseRoot = el)} />
+					<ReaderProse html={paper.html} onRootMount={(el) => (proseRoot = el)} />
 				</div>
 			</div>
 		</div>

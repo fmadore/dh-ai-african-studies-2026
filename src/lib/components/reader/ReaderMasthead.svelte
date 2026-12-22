@@ -67,8 +67,8 @@
 		class="reader-masthead__abstract card-surface surface-padding-sm"
 		aria-labelledby="abstract-heading"
 	>
-		<Heading tag="h2" id="abstract-heading" class="text-caption">Abstract</Heading>
-		<P class="body-text">{meta.abstract}</P>
+		<Heading tag="h2" id="abstract-heading" class="text-caption mb-2">Abstract</Heading>
+		<P class="body-text prose-measure">{meta.abstract}</P>
 		<PaperKeywords keywords={meta.keywords} />
 	</section>
 

@@ -13,7 +13,7 @@ const python =
 const script = resolve('scripts/package-paper-epub.py');
 const fixture = () => ({
 	meta: { ...positionPaperMeta, language: 'fr', revisedDate: '2026-10-02' },
-	paper: processPaper('## Introduction\n\nA short paper.', []),
+	paper: processPaper('## Introduction\n\nA short paper.'),
 	credit: { name: 'Photographer', url: 'https://example.org' },
 	citation: 'Example citation.'
 });
@@ -59,17 +59,17 @@ with zipfile.ZipFile(io.BytesIO(first)) as z:
 		});
 	});
 
-	it('retains note locators and EPUB note semantics', () => {
+	it('retains note text and EPUB note semantics', () => {
 		const data = fixture();
-		data.paper = processPaper('Note[^ref:ABC, 12].', [{ id: 'ABC', type: 'book', title: 'Book' }]);
+		data.paper = processPaper('Note[^1].\n\n[^1]: See the archive.');
 		const result = inspect(
 			`payload=m.build_epub(data,b'photo')
 with zipfile.ZipFile(io.BytesIO(payload)) as z:
     tree=ET.fromstring(z.read('EPUB/paper.xhtml'))
-    print(json.dumps({'locator':'Cited location: 12.' in ''.join(tree.itertext()),'types':[n.get('{'+m.EPUB+'}type') for n in tree.iter() if n.get('{'+m.EPUB+'}type')]}))`,
+    print(json.dumps({'text':'See the archive.' in ''.join(tree.itertext()),'types':[n.get('{'+m.EPUB+'}type') for n in tree.iter() if n.get('{'+m.EPUB+'}type')]}))`,
 			data
 		);
-		expect(result).toEqual({ locator: true, types: ['noteref', 'footnote'] });
+		expect(result).toEqual({ text: true, types: ['noteref', 'footnote'] });
 	});
 
 	it('rejects invalid internal targets and duplicate IDs before packaging', () => {
